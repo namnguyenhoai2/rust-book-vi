@@ -1,4 +1,5 @@
 book/
+tools/bin/
 *~
 .idea
 .DS_Store
