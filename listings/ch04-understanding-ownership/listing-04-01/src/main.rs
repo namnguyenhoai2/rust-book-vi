@@ -1,9 +1,9 @@
 fn main() {
     // ANCHOR: here
-    {                      // s is not valid here, since it's not yet declared
-        let s = "hello";   // s is valid from this point forward
+    {                      // s chưa hợp lệ ở đây vì nó chưa được khai báo
+        let s = "hello";   // s hợp lệ kể từ thời điểm này
 
-        // do stuff with s
-    }                      // this scope is now over, and s is no longer valid
+        // thực hiện các thao tác với s
+    }                      // phạm vi này đã kết thúc, và s không còn hợp lệ
     // ANCHOR_END: here
 }

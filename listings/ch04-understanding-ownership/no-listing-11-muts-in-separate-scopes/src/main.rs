@@ -4,7 +4,7 @@ fn main() {
 
     {
         let r1 = &mut s;
-    } // r1 goes out of scope here, so we can make a new reference with no problems.
+    } // r1 rời khỏi phạm vi tại đây, nên ta có thể tạo tham chiếu mới mà không gặp vấn đề gì.
 
     let r2 = &mut s;
     // ANCHOR_END: here

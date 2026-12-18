@@ -1,6 +1,6 @@
-/// Adds one to the number given.
+/// Cộng thêm một vào số đã cho.
 ///
-/// # Examples
+/// # Ví dụ
 ///
 /// ```
 /// let arg = 5;

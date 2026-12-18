@@ -3,7 +3,7 @@ fn main() {
     {
         let v = vec![1, 2, 3, 4];
 
-        // do stuff with v
-    } // <- v goes out of scope and is freed here
+        // thực hiện các thao tác với v
+    } // <- v rời khỏi phạm vi và được giải phóng tại đây
     // ANCHOR_END: here
 }

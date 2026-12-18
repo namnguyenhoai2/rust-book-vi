@@ -7,8 +7,8 @@ fn main() {
 }
 
 // ANCHOR: here
-fn calculate_length(s: &String) -> usize { // s is a reference to a String
+fn calculate_length(s: &String) -> usize { // s là một tham chiếu đến String
     s.len()
-} // Here, s goes out of scope. But because s does not have ownership of what
-  // it refers to, the String is not dropped.
+} // Ở đây, s rời khỏi phạm vi. Nhưng vì s không sở hữu giá trị mà nó
+  // tham chiếu đến, String không bị hủy.
 // ANCHOR_END: here

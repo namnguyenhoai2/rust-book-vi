@@ -1,8 +1,7 @@
 static mut COUNTER: u32 = 0;
 
-/// SAFETY: Calling this from more than a single thread at a time is undefined
-/// behavior, so you *must* guarantee you only call it from a single thread at
-/// a time.
+/// AN TOÀN: Gọi hàm này đồng thời từ nhiều luồng sẽ dẫn đến hành vi không xác định,
+/// vì vậy bạn *phải* đảm bảo rằng mỗi lần chỉ gọi hàm này từ một luồng.
 unsafe fn add_to_count(inc: u32) {
     unsafe {
         COUNTER += inc;
@@ -11,7 +10,7 @@ unsafe fn add_to_count(inc: u32) {
 
 fn main() {
     unsafe {
-        // SAFETY: This is only called from a single thread in `main`.
+        // AN TOÀN: Hàm này chỉ được gọi từ một luồng trong `main`.
         add_to_count(3);
         println!("COUNTER: {}", *(&raw const COUNTER));
     }

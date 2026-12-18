@@ -1,14 +1,14 @@
 // ANCHOR: here
-//! # My Crate
+//! # Crate của tôi
 //!
-//! `my_crate` is a collection of utilities to make performing certain
-//! calculations more convenient.
+//! `my_crate` là tập hợp các tiện ích giúp thực hiện một số phép tính
+//! thuận tiện hơn.
 
-/// Adds one to the number given.
+/// Cộng thêm một vào số đã cho.
 // --snip--
 // ANCHOR_END: here
 ///
-/// # Examples
+/// # Ví dụ
 ///
 /// ```
 /// let arg = 5;

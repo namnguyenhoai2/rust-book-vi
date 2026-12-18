@@ -1,23 +1,23 @@
 fn main() {
-    let s = String::from("hello");  // s comes into scope
+    let s = String::from("hello");  // s đi vào phạm vi
 
-    takes_ownership(s);             // s's value moves into the function...
-                                    // ... and so is no longer valid here
+    takes_ownership(s);             // giá trị của s được chuyển vào hàm...
+                                    // ... nên không còn hợp lệ ở đây
 
-    let x = 5;                      // x comes into scope
+    let x = 5;                      // x đi vào phạm vi
 
-    makes_copy(x);                  // Because i32 implements the Copy trait,
-                                    // x does NOT move into the function,
-                                    // so it's okay to use x afterward.
+    makes_copy(x);                  // Vì i32 triển khai trait Copy,
+                                    // x KHÔNG được chuyển vào hàm,
+                                    // nên ta có thể dùng x sau đó.
 
-} // Here, x goes out of scope, then s. However, because s's value was moved,
-  // nothing special happens.
+} // Ở đây, x rời khỏi phạm vi, sau đó đến s. Tuy nhiên, vì giá trị của s đã được chuyển đi,
+  // nên không có điều gì đặc biệt xảy ra.
 
-fn takes_ownership(some_string: String) { // some_string comes into scope
+fn takes_ownership(some_string: String) { // some_string đi vào phạm vi
     println!("{some_string}");
-} // Here, some_string goes out of scope and `drop` is called. The backing
-  // memory is freed.
+} // Ở đây, some_string rời khỏi phạm vi và `drop` được gọi. Bộ nhớ nền
+  // được giải phóng.
 
-fn makes_copy(some_integer: i32) { // some_integer comes into scope
+fn makes_copy(some_integer: i32) { // some_integer đi vào phạm vi
     println!("{some_integer}");
-} // Here, some_integer goes out of scope. Nothing special happens.
+} // Ở đây, some_integer rời khỏi phạm vi. Không có điều gì đặc biệt xảy ra.

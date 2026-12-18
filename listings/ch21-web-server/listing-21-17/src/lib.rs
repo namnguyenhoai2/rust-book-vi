@@ -11,13 +11,13 @@ struct Job;
 impl ThreadPool {
     // --snip--
     // ANCHOR_END: here
-    /// Create a new ThreadPool.
+    /// Tạo một ThreadPool mới.
     ///
-    /// The size is the number of threads in the pool.
+    /// Kích thước là số luồng trong pool.
     ///
-    /// # Panics
+    /// # Hoảng loạn
     ///
-    /// The `new` function will panic if the size is zero.
+    /// Hàm `new` sẽ panic nếu kích thước bằng không.
     // ANCHOR: here
     pub fn new(size: usize) -> ThreadPool {
         assert!(size > 0);

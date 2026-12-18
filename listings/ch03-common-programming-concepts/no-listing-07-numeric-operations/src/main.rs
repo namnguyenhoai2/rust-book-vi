@@ -1,17 +1,17 @@
 fn main() {
-    // addition
+    // phép cộng
     let sum = 5 + 10;
 
-    // subtraction
+    // phép trừ
     let difference = 95.5 - 4.3;
 
-    // multiplication
+    // phép nhân
     let product = 4 * 30;
 
-    // division
+    // phép chia
     let quotient = 56.7 / 32.2;
-    let truncated = -5 / 3; // Results in -1
+    let truncated = -5 / 3; // Kết quả là -1
 
-    // remainder
+    // phép chia lấy dư
     let remainder = 43 % 5;
 }

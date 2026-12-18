@@ -37,8 +37,8 @@ fn main() {
     println!("b rc count after changing a = {}", Rc::strong_count(&b));
     println!("a rc count after changing a = {}", Rc::strong_count(&a));
 
-    // Uncomment the next line to see that we have a cycle;
-    // it will overflow the stack.
+    // Bỏ chú thích dòng tiếp theo để thấy rằng chúng ta có một chu trình;
+    // điều này sẽ gây tràn ngăn xếp.
     // println!("a next item = {:?}", a.tail());
 }
 // ANCHOR_END: here

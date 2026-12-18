@@ -14,11 +14,11 @@ fn first_word(s: &String) -> usize {
 fn main() {
     let mut s = String::from("hello world");
 
-    let word = first_word(&s); // word will get the value 5
+    let word = first_word(&s); // word sẽ nhận giá trị 5
 
-    s.clear(); // this empties the String, making it equal to ""
+    s.clear(); // thao tác này làm rỗng String, khiến nó bằng ""
 
-    // word still has the value 5 here, but s no longer has any content that we
-    // could meaningfully use with the value 5, so word is now totally invalid!
+    // word vẫn có giá trị 5 ở đây, nhưng s không còn nội dung nào để ta có thể
+    // sử dụng hợp lý giá trị 5, vì vậy word giờ hoàn toàn không còn hợp lệ!
 }
 // ANCHOR_END: here
