@@ -1,165 +1,4963 @@
-## Installation
+## Cài đặt
 
-The first step is to install Rust. We’ll download Rust through `rustup`, a
-command line tool for managing Rust versions and associated tools. You’ll need
-an internet connection for the download.
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
 
-> Note: If you prefer not to use `rustup` for some reason, please see the
-> [Other Rust Installation Methods page][otherinstall] for more options.
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
 
-The following steps install the latest stable version of the Rust compiler.
-Rust’s stability guarantees ensure that all the examples in the book that
-compile will continue to compile with newer Rust versions. The output might
-differ slightly between versions because Rust often improves error messages and
-warnings. In other words, any newer, stable version of Rust you install using
-these steps should work as expected with the content of this book.
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
 
-> ### Command Line Notation
+> ### Quy ước dòng lệnh
 >
-> In this chapter and throughout the book, we’ll show some commands used in the
-> terminal. Lines that you should enter in a terminal all start with `$`. You
-> don’t need to type the `$` character; it’s the command line prompt shown to
-> indicate the start of each command. Lines that don’t start with `$` typically
-> show the output of the previous command. Additionally, PowerShell-specific
-> examples will use `>` rather than `$`.
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
 
-### Installing `rustup` on Linux or macOS
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
 
-If you’re using Linux or macOS, open a terminal and enter the following command:
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng __TRANSLATE_TOKEN_13__.
+> Bạn không cần gõ ký tự __TRANSLATE_TOKEN_14__; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng __TRANSLATE_TOKEN_15__ thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho `## Cài đặt
+
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust qua `rustup`, một
+công cụ dòng lệnh dùng để quản lý các phiên bản Rust và những công cụ đi kèm. Bạn
+cần có kết nối internet để tải xuống.
+
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương thức cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Cam kết về tính ổn định của Rust bảo đảm rằng mọi ví dụ trong sách biên dịch được
+sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả đầu ra có thể
+hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và cảnh báo.
+Nói cách khác, bất kỳ phiên bản Rust ổn định mới hơn nào mà bạn cài đặt theo
+các bước này đều sẽ hoạt động như mong đợi khi bạn làm theo nội dung sách.
+
+> ### Quy ước dòng lệnh
+>
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ thấy một số lệnh dùng
+> trong terminal. Những dòng bạn cần nhập vào terminal đều bắt đầu bằng .
+> Bạn không cần gõ ký tự ; đó là dấu nhắc dòng lệnh, dùng để
+> đánh dấu vị trí bắt đầu mỗi lệnh. Những dòng không bắt đầu bằng  thường
+> hiển thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng
+> cho PowerShell sẽ dùng `>` thay cho .
+
+### Cài đặt `rustup` trên Linux hoặc macOS
+
+Nếu bạn dùng Linux hoặc macOS, hãy mở terminal và nhập lệnh sau:
 
 ```console
 $ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 ```
 
-The command downloads a script and starts the installation of the `rustup`
-tool, which installs the latest stable version of Rust. You might be prompted
-for your password. If the install is successful, the following line will appear:
+Lệnh này tải xuống một script và bắt đầu cài đặt công cụ `rustup`.
+Công cụ này sẽ cài đặt phiên bản ổn định mới nhất của Rust. Bạn có thể được yêu cầu
+nhập mật khẩu. Nếu cài đặt thành công, dòng sau sẽ xuất hiện:
 
 ```text
 Rust is installed now. Great!
 ```
 
-You will also need a _linker_, which is a program that Rust uses to join its
-compiled outputs into one file. It is likely you already have one. If you get
-linker errors, you should install a C compiler, which will typically include a
-linker. A C compiler is also useful because some common Rust packages depend on
-C code and will need a C compiler.
+Bạn cũng cần một _trình liên kết_ (linker), tức chương trình mà Rust dùng để
+gộp các đầu ra đã biên dịch thành một tệp. Có thể máy bạn đã có sẵn trình liên kết.
+Nếu gặp lỗi trình liên kết, bạn nên cài đặt một trình biên dịch C, vì trình biên
+dịch C thường đi kèm với trình liên kết. Trình biên dịch C cũng hữu ích vì một số
+gói Rust phổ biến phụ thuộc vào mã C và cần trình biên dịch C.
 
-On macOS, you can get a C compiler by running:
+Trên macOS, bạn có thể cài đặt trình biên dịch C bằng cách chạy:
 
 ```console
 $ xcode-select --install
 ```
 
-Linux users should generally install GCC or Clang, according to their
-distribution’s documentation. For example, if you use Ubuntu, you can install
-the `build-essential` package.
+Trên Linux, bạn thường nên cài đặt GCC hoặc Clang theo tài liệu của bản phân phối
+đang dùng. Ví dụ, nếu dùng Ubuntu, bạn có thể cài đặt gói `build-essential`.
 
-### Installing `rustup` on Windows
+### Cài đặt `rustup` trên Windows
 
-On Windows, go to [https://www.rust-lang.org/tools/install][install]<!-- ignore
---> and follow the instructions for installing Rust. At some point in the
-installation, you’ll be prompted to install Visual Studio. This provides a
-linker and the native libraries needed to compile programs. If you need more
-help with this step, see
+Trên Windows, hãy truy cập [https://www.rust-lang.org/tools/install][install]<!-- ignore
+--> rồi làm theo hướng dẫn cài đặt Rust. Trong quá trình cài đặt, bạn sẽ được
+yêu cầu cài đặt Visual Studio. Visual Studio cung cấp trình liên kết và các
+thư viện native cần thiết để biên dịch chương trình. Nếu cần thêm trợ giúp
+ở bước này, hãy xem
 [https://rust-lang.github.io/rustup/installation/windows-msvc.html][msvc]<!--
 ignore -->.
 
-The rest of this book uses commands that work in both _cmd.exe_ and PowerShell.
-If there are specific differences, we’ll explain which to use.
+Phần còn lại của cuốn sách dùng các lệnh chạy được trong cả _cmd.exe_ lẫn PowerShell.
+Nếu có khác biệt, chúng tôi sẽ giải thích nên dùng lệnh nào.
 
-### Troubleshooting
+### Khắc phục sự cố
 
-To check whether you have Rust installed correctly, open a shell and enter this
-line:
+Để kiểm tra xem Rust đã được cài đặt đúng cách chưa, hãy mở shell và nhập
+dòng sau:
 
 ```console
 $ rustc --version
 ```
 
-You should see the version number, commit hash, and commit date for the latest
-stable version that has been released, in the following format:
+Bạn sẽ thấy số phiên bản, hash của commit và ngày commit của phiên bản ổn định
+mới nhất đã được phát hành, theo định dạng sau:
 
 ```text
 rustc x.y.z (abcabcabc yyyy-mm-dd)
 ```
 
-If you see this information, you have installed Rust successfully! If you don’t
-see this information, check that Rust is in your `%PATH%` system variable as
-follows.
+Nếu thấy thông tin này, bạn đã cài đặt Rust thành công! Nếu không thấy, hãy kiểm
+tra xem Rust có trong biến hệ thống `%PATH%` hay không bằng cách sau.
 
-In Windows CMD, use:
+Trong Windows CMD, dùng:
 
 ```console
 > echo %PATH%
 ```
 
-In PowerShell, use:
+Trong PowerShell, dùng:
 
 ```powershell
 > echo $env:Path
 ```
 
-In Linux and macOS, use:
+Trong Linux và macOS, dùng:
 
 ```console
 $ echo $PATH
 ```
 
-If that’s all correct and Rust still isn’t working, there are a number of
-places you can get help. Find out how to get in touch with other Rustaceans (a
-silly nickname we call ourselves) on [the community page][community].
+Nếu mọi thứ đều đúng mà Rust vẫn không hoạt động, bạn có thể tìm trợ giúp ở
+nhiều nơi. Hãy xem [trang cộng đồng][community] để biết cách liên hệ với các
+Rustacean khác (biệt danh vui mà chúng tôi tự gọi mình).
 
-### Updating and Uninstalling
+### Cập nhật và gỡ cài đặt
 
-Once Rust is installed via `rustup`, updating to a newly released version is
-easy. From your shell, run the following update script:
+Sau khi cài đặt Rust qua `rustup`, bạn có thể dễ dàng cập nhật lên
+phiên bản mới phát hành. Trong shell, hãy chạy script cập nhật sau:
 
 ```console
 $ rustup update
 ```
 
-To uninstall Rust and `rustup`, run the following uninstall script from your
-shell:
+Để gỡ cài đặt Rust và `rustup`, hãy chạy script gỡ cài đặt sau
+trong shell:
 
 ```console
 $ rustup self uninstall
 ```
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Đừng xóa, nếu không các liên kết có thể bị hỏng. -->
 <a id="local-documentation"></a>
 
-### Reading the Local Documentation
+### Đọc tài liệu trên máy
 
-The installation of Rust also includes a local copy of the documentation so
-that you can read it offline. Run `rustup doc` to open the local documentation
-in your browser.
+Khi cài đặt Rust, bạn cũng nhận được một bản tài liệu lưu trên máy để có thể
+đọc ngoại tuyến. Hãy chạy `rustup doc` để mở tài liệu này trong trình
+duyệt.
 
-Any time a type or function is provided by the standard library and you’re not
-sure what it does or how to use it, use the application programming interface
-(API) documentation to find out!
+Khi gặp một kiểu dữ liệu hoặc hàm do thư viện chuẩn cung cấp mà bạn chưa rõ nó
+làm gì hoặc dùng thế nào, hãy tra tài liệu giao diện lập trình ứng dụng (API)
+để tìm hiểu!
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Đừng xóa, nếu không các liên kết có thể bị hỏng. -->
 <a id="text-editors-and-integrated-development-environments"></a>
 
-### Using Text Editors and IDEs
+### Sử dụng trình soạn thảo văn bản và IDE
 
-This book makes no assumptions about what tools you use to author Rust code.
-Just about any text editor will get the job done! However, many text editors and
-integrated development environments (IDEs) have built-in support for Rust. You
-can always find a fairly current list of many editors and IDEs on [the tools
-page][tools] on the Rust website.
+Cuốn sách này không giả định rằng bạn dùng công cụ cụ thể nào để viết mã Rust.
+Hầu như trình soạn thảo văn bản nào cũng dùng được! Tuy nhiên, nhiều trình soạn
+thảo văn bản và môi trường phát triển tích hợp (IDE) có sẵn tính năng hỗ trợ Rust.
+Bạn luôn có thể tìm thấy danh sách khá cập nhật gồm nhiều trình soạn thảo và IDE
+trên [trang công cụ][tools] của website Rust.
 
-### Working Offline with This Book
+### Học ngoại tuyến với cuốn sách này
 
-In several examples, we will use Rust packages beyond the standard library. To
-work through those examples, you will either need to have an internet connection
-or to have downloaded those dependencies ahead of time. To download the
-dependencies ahead of time, you can run the following commands. (We’ll explain
-what `cargo` is and what each of these commands does in detail later.)
+Trong một số ví dụ, chúng ta sẽ dùng các gói Rust ngoài thư viện chuẩn. Để
+thực hành theo các ví dụ đó, bạn cần có kết nối internet hoặc tải trước các gói
+phụ thuộc. Để tải trước các gói phụ thuộc, bạn có thể chạy các lệnh sau. (Chúng tôi
+sẽ giải thích chi tiết ở phần sau `cargo` là gì và mỗi lệnh này làm gì.)
 
-<!-- When updating the version of `rand` used, also update the version of
-`rand` used in these files so they all match:
+<!-- Khi cập nhật phiên bản `rand` đang dùng, hãy cập nhật cả phiên bản
+`rand` trong các tệp sau để tất cả đều khớp nhau:
 
 * ch02-00-guessing-game-tutorial.md
 * ch07-04-bringing-paths-into-scope-with-the-use-keyword.md
@@ -172,11 +4970,11 @@ $ cd get-dependencies
 $ cargo add rand@0.10.1 trpl@0.2.0
 ```
 
-This will cache the downloads for these packages so you will not need to
-download them later. Once you have run this command, you do not need to keep the
-`get-dependencies` folder. If you have run this command, you can use the
-`--offline` flag with all `cargo` commands in the rest of the book to use these
-cached versions instead of attempting to use the network.
+Thao tác này sẽ lưu các gói đã tải vào bộ nhớ đệm (cache) để bạn không phải
+tải lại về sau. Sau khi chạy lệnh này, bạn không cần giữ lại thư mục
+`get-dependencies`. Nếu đã chạy lệnh này, bạn có thể dùng cờ
+`--offline` với mọi lệnh `cargo` trong phần còn lại của sách để dùng các
+phiên bản đã lưu trong bộ nhớ đệm thay vì kết nối mạng.
 
 [otherinstall]: https://forge.rust-lang.org/infra/other-installation-methods.html
 [install]: https://www.rust-lang.org/tools/install

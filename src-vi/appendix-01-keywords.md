@@ -1,70 +1,58 @@
-## Appendix A: Keywords
+## Phụ lục A: Từ khóa
 
-The following lists contain keywords that are reserved for current or future
-use by the Rust language. As such, they cannot be used as identifiers (except
-as raw identifiers, as we discuss in the [“Raw
-Identifiers”][raw-identifiers]<!-- ignore --> section). _Identifiers_ are names
-of functions, variables, parameters, struct fields, modules, crates, constants,
-macros, static values, attributes, types, traits, or lifetimes.
+Các danh sách sau đây gồm những từ khóa được dành riêng cho mục đích sử dụng hiện tại hoặc trong tương lai của ngôn ngữ Rust. Vì vậy, chúng không thể được dùng làm định danh (ngoại trừ dưới dạng định danh thô, như chúng ta sẽ thảo luận trong phần [“Định danh thô”][raw-identifiers]<!-- ignore -->). _Định danh_ là tên của hàm, biến, tham số, trường của struct, module, crate, hằng số, macro, giá trị static, thuộc tính, kiểu, trait hoặc vòng đời.
 
 [raw-identifiers]: #raw-identifiers
 
-### Keywords Currently in Use
+### Từ khóa hiện đang được sử dụng
 
-The following is a list of keywords currently in use, with their functionality
-described.
+Sau đây là danh sách các từ khóa hiện đang được sử dụng cùng chức năng của chúng.
 
-- **`as`**: Perform primitive casting, disambiguate the specific trait
-  containing an item, or rename items in `use` statements.
-- **`async`**: Return a `Future` instead of blocking the current thread.
-- **`await`**: Suspend execution until the result of a `Future` is ready.
-- **`break`**: Exit a loop immediately.
-- **`const`**: Define constant items or constant raw pointers.
-- **`continue`**: Continue to the next loop iteration.
-- **`crate`**: In a module path, refers to the crate root.
-- **`dyn`**: Dynamic dispatch to a trait object.
-- **`else`**: Fallback for `if` and `if let` control flow constructs.
-- **`enum`**: Define an enumeration.
-- **`extern`**: Link an external function or variable.
-- **`false`**: Boolean false literal.
-- **`fn`**: Define a function or the function pointer type.
-- **`for`**: Loop over items from an iterator, implement a trait, or specify a
-  higher ranked lifetime.
-- **`if`**: Branch based on the result of a conditional expression.
-- **`impl`**: Implement inherent or trait functionality.
-- **`in`**: Part of `for` loop syntax.
-- **`let`**: Bind a variable.
-- **`loop`**: Loop unconditionally.
-- **`match`**: Match a value to patterns.
-- **`mod`**: Define a module.
-- **`move`**: Make a closure take ownership of all its captures.
-- **`mut`**: Denote mutability in references, raw pointers, or pattern bindings.
-- **`pub`**: Denote public visibility in struct fields, `impl` blocks, or
-  modules.
-- **`ref`**: Bind by reference.
-- **`return`**: Return from function.
-- **`Self`**: A type alias for the type we are defining or implementing.
-- **`self`**: Method subject or current module.
-- **`static`**: Global variable or lifetime lasting the entire program
-  execution.
-- **`struct`**: Define a structure.
-- **`super`**: Parent module of the current module.
-- **`trait`**: Define a trait.
-- **`true`**: Boolean true literal.
-- **`type`**: Define a type alias or associated type.
-- **`union`**: Define a [union][union]<!-- ignore -->; is a keyword only when
-  used in a union declaration.
-- **`unsafe`**: Denote unsafe code, functions, traits, or implementations.
-- **`use`**: Bring symbols into scope.
-- **`where`**: Denote clauses that constrain a type.
-- **`while`**: Loop conditionally based on the result of an expression.
+- **`as`**: Thực hiện ép kiểu nguyên thủy, phân định trait cụ thể chứa một mục hoặc đổi tên các mục trong câu lệnh `use`.
+- **`async`**: Trả về một `Future` thay vì chặn thread hiện tại.
+- **`await`**: Tạm dừng thực thi cho đến khi có kết quả của một `Future`.
+- **`break`**: Thoát khỏi vòng lặp ngay lập tức.
+- **`const`**: Định nghĩa các mục hằng hoặc con trỏ thô hằng.
+- **`continue`**: Tiếp tục lần lặp tiếp theo của vòng lặp.
+- **`crate`**: Trong đường dẫn module, tham chiếu đến crate gốc.
+- **`dyn`**: Điều phối động đến một đối tượng trait.
+- **`else`**: Phương án dự phòng cho các cấu trúc điều khiển luồng `if` và `if let`.
+- **`enum`**: Định nghĩa một enum.
+- **`extern`**: Liên kết một hàm hoặc biến bên ngoài.
+- **`false`**: Literal giá trị boolean false.
+- **`fn`**: Định nghĩa một hàm hoặc kiểu con trỏ hàm.
+- **`for`**: Lặp qua các mục của một iterator, triển khai một trait hoặc chỉ định vòng đời có thứ hạng cao hơn.
+- **`if`**: Rẽ nhánh dựa trên kết quả của biểu thức điều kiện.
+- **`impl`**: Triển khai chức năng vốn có hoặc chức năng của trait.
+- **`in`**: Một phần của cú pháp vòng lặp `for`.
+- **`let`**: Gán một biến.
+- **`loop`**: Lặp vô điều kiện.
+- **`match`**: Đối chiếu một giá trị với các mẫu.
+- **`mod`**: Định nghĩa một module.
+- **`move`**: Khiến closure nhận quyền sở hữu tất cả các giá trị được capture.
+- **`mut`**: Biểu thị tính khả biến trong tham chiếu, con trỏ thô hoặc liên kết mẫu.
+- **`pub`**: Biểu thị khả năng hiển thị công khai trong các trường của struct, khối `impl` hoặc module.
+- **`ref`**: Liên kết bằng tham chiếu.
+- **`return`**: Trả về từ hàm.
+- **`Self`**: Bí danh kiểu cho kiểu mà chúng ta đang định nghĩa hoặc triển khai.
+- **`self`**: Đối tượng của phương thức hoặc module hiện tại.
+- **`static`**: Biến toàn cục hoặc vòng đời kéo dài trong toàn bộ thời gian thực thi chương trình.
+- **`struct`**: Định nghĩa một struct.
+- **`super`**: Module cha của module hiện tại.
+- **`trait`**: Định nghĩa một trait.
+- **`true`**: Literal giá trị boolean true.
+- **`type`**: Định nghĩa bí danh kiểu hoặc kiểu liên kết.
+- **`union`**: Định nghĩa một [union][union]<!-- ignore -->; chỉ là từ khóa khi được dùng trong khai báo union.
+- **`unsafe`**: Biểu thị mã, hàm, trait hoặc phần triển khai không an toàn.
+- **`use`**: Đưa các ký hiệu vào phạm vi.
+- **`where`**: Biểu thị các mệnh đề ràng buộc một kiểu.
+- **`while`**: Lặp có điều kiện dựa trên kết quả của một biểu thức.
 
 [union]: ../reference/items/unions.html
 
-### Keywords Reserved for Future Use
+### Từ khóa được dành riêng cho tương lai
 
-The following keywords do not yet have any functionality but are reserved by
-Rust for potential future use:
+Các từ khóa sau đây hiện chưa có chức năng nào, nhưng được Rust dành riêng để có thể sử dụng trong tương lai:
 
 - `abstract`
 - `become`
@@ -81,13 +69,11 @@ Rust for potential future use:
 - `virtual`
 - `yield`
 
-### Raw Identifiers
+### Định danh thô
 
-_Raw identifiers_ are the syntax that lets you use keywords where they wouldn’t
-normally be allowed. You use a raw identifier by prefixing a keyword with `r#`.
+_Định danh thô_ là cú pháp cho phép bạn dùng từ khóa ở những vị trí mà bình thường từ khóa không được phép xuất hiện. Bạn tạo định danh thô bằng cách thêm tiền tố `r#` trước từ khóa.
 
-For example, `match` is a keyword. If you try to compile the following function
-that uses `match` as its name:
+Ví dụ, `match` là một từ khóa. Nếu bạn thử biên dịch hàm sau, trong đó dùng `match` làm tên hàm:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -97,7 +83,7 @@ fn match(needle: &str, haystack: &str) -> bool {
 }
 ```
 
-you’ll get this error:
+bạn sẽ nhận được lỗi sau:
 
 ```text
 error: expected identifier, found keyword `match`
@@ -107,9 +93,7 @@ error: expected identifier, found keyword `match`
   |    ^^^^^ expected identifier, found keyword
 ```
 
-The error shows that you can’t use the keyword `match` as the function
-identifier. To use `match` as a function name, you need to use the raw
-identifier syntax, like this:
+Lỗi cho thấy bạn không thể dùng từ khóa `match` làm định danh hàm. Để dùng `match` làm tên hàm, bạn cần dùng cú pháp định danh thô như sau:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -123,18 +107,8 @@ fn main() {
 }
 ```
 
-This code will compile without any errors. Note the `r#` prefix on the function
-name in its definition as well as where the function is called in `main`.
+Đoạn mã này sẽ biên dịch mà không có lỗi. Hãy lưu ý tiền tố `r#` trong tên hàm ở phần định nghĩa cũng như tại nơi hàm được gọi trong `main`.
 
-Raw identifiers allow you to use any word you choose as an identifier, even if
-that word happens to be a reserved keyword. This gives us more freedom to choose
-identifier names, as well as lets us integrate with programs written in a
-language where these words aren’t keywords. In addition, raw identifiers allow
-you to use libraries written in a different Rust edition than your crate uses.
-For example, `try` isn’t a keyword in the 2015 edition but is in the 2018, 2021,
-and 2024 editions. If you depend on a library that is written using the 2015
-edition and has a `try` function, you’ll need to use the raw identifier syntax,
-`r#try` in this case, to call that function from your code on later editions.
-See [Appendix E][appendix-e]<!-- ignore --> for more information on editions.
+Định danh thô cho phép bạn dùng bất kỳ từ nào mình chọn làm định danh, ngay cả khi từ đó là một từ khóa dành riêng. Điều này giúp chúng ta tự do hơn trong việc chọn tên định danh, đồng thời cho phép tích hợp với các chương trình được viết bằng một ngôn ngữ mà những từ này không phải là từ khóa. Ngoài ra, định danh thô cho phép bạn dùng các thư viện được viết bằng một phiên bản Rust edition khác với phiên bản mà crate của bạn sử dụng. Ví dụ, `try` không phải là từ khóa trong edition 2015, nhưng lại là từ khóa trong các edition 2018, 2021 và 2024. Nếu bạn phụ thuộc vào một thư viện được viết bằng edition 2015 và có hàm `try`, bạn sẽ cần dùng cú pháp định danh thô, cụ thể là `r#try`, để gọi hàm đó trong mã của mình ở các edition mới hơn. Xem [Phụ lục E][appendix-e]<!-- ignore --> để biết thêm thông tin về các edition.
 
 [appendix-e]: appendix-05-editions.html

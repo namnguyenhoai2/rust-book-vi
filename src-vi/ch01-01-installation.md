@@ -1,125 +1,132 @@
-## Installation
+## Cài đặt
 
-The first step is to install Rust. We’ll download Rust through `rustup`, a
-command line tool for managing Rust versions and associated tools. You’ll need
-an internet connection for the download.
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust thông qua `rustup`, một công cụ dòng lệnh để quản lý các phiên bản Rust và những công cụ liên quan. Bạn cần có kết nối internet để tải xuống.
 
-> Note: If you prefer not to use `rustup` for some reason, please see the
-> [Other Rust Installation Methods page][otherinstall] for more options.
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương pháp cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
 
-The following steps install the latest stable version of the Rust compiler.
-Rust’s stability guarantees ensure that all the examples in the book that
-compile will continue to compile with newer Rust versions. The output might
-differ slightly between versions because Rust often improves error messages and
-warnings. In other words, any newer, stable version of Rust you install using
-these steps should work as expected with the content of this book.
+Các bước sau đây sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Các đảm bảo về tính ổn định của Rust đồng nghĩa với việc mọi ví dụ trong sách này
+biên dịch được sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả
+có thể hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và
+cảnh báo. Nói cách khác, mọi phiên bản Rust ổn định mới hơn mà bạn cài đặt bằng
+các bước này đều sẽ hoạt động như mong đợi với nội dung của sách.
 
-> ### Command Line Notation
+
+
+> ### Quy ước dòng lệnh
 >
-> In this chapter and throughout the book, we’ll show some commands used in the
-> terminal. Lines that you should enter in a terminal all start with `$`. You
-> don’t need to type the `$` character; it’s the command line prompt shown to
-> indicate the start of each command. Lines that don’t start with `$` typically
-> show the output of the previous command. Additionally, PowerShell-specific
-> examples will use `>` rather than `$`.
+> Trong chương này và xuyên suốt cuốn sách, chúng ta sẽ trình bày một số lệnh dùng
+> trong terminal. Các dòng bạn cần nhập vào terminal đều bắt đầu bằng . Bạn
+> không cần gõ ký tự `## Cài đặt
 
-### Installing `rustup` on Linux or macOS
+Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust thông qua `rustup`, một công cụ dòng lệnh để quản lý các phiên bản Rust và những công cụ liên quan. Bạn cần có kết nối internet để tải xuống.
 
-If you’re using Linux or macOS, open a terminal and enter the following command:
+> Lưu ý: Nếu vì lý do nào đó bạn không muốn dùng `rustup`, hãy xem
+> [trang Các phương pháp cài đặt Rust khác][otherinstall] để biết thêm lựa chọn.
+
+Các bước sau đây sẽ cài đặt phiên bản ổn định mới nhất của trình biên dịch Rust.
+Các đảm bảo về tính ổn định của Rust đồng nghĩa với việc mọi ví dụ trong sách này
+biên dịch được sẽ tiếp tục biên dịch được với các phiên bản Rust mới hơn. Kết quả
+có thể hơi khác giữa các phiên bản vì Rust thường cải thiện thông báo lỗi và
+cảnh báo. Nói cách khác, mọi phiên bản Rust ổn định mới hơn mà bạn cài đặt bằng
+các bước này đều sẽ hoạt động như mong đợi với nội dung của sách.
+
+### Cài đặt `rustup` trên Linux hoặc macOS
+
+Nếu đang dùng Linux hoặc macOS, hãy mở terminal và nhập lệnh sau:
 
 ```console
 $ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 ```
 
-The command downloads a script and starts the installation of the `rustup`
-tool, which installs the latest stable version of Rust. You might be prompted
-for your password. If the install is successful, the following line will appear:
+Lệnh này tải xuống một tập lệnh và bắt đầu cài đặt công cụ `rustup`,
+công cụ cài đặt phiên bản ổn định mới nhất của Rust. Có thể bạn sẽ được yêu cầu
+nhập mật khẩu. Nếu cài đặt thành công, dòng sau sẽ xuất hiện:
 
 ```text
 Rust is installed now. Great!
 ```
 
-You will also need a _linker_, which is a program that Rust uses to join its
-compiled outputs into one file. It is likely you already have one. If you get
-linker errors, you should install a C compiler, which will typically include a
-linker. A C compiler is also useful because some common Rust packages depend on
-C code and will need a C compiler.
+Bạn cũng sẽ cần một _trình liên kết (linker)_, là chương trình Rust dùng để kết hợp
+các đầu ra đã biên dịch thành một tệp. Có thể máy bạn đã có sẵn trình liên kết.
+Nếu gặp lỗi linker, bạn nên cài đặt trình biên dịch C, vốn thường đi kèm với một
+trình liên kết. Trình biên dịch C cũng hữu ích vì một số gói Rust phổ biến phụ
+thuộc vào mã C và sẽ cần trình biên dịch C.
 
-On macOS, you can get a C compiler by running:
+Trên macOS, bạn có thể cài đặt trình biên dịch C bằng cách chạy:
 
 ```console
 $ xcode-select --install
 ```
 
-Linux users should generally install GCC or Clang, according to their
-distribution’s documentation. For example, if you use Ubuntu, you can install
-the `build-essential` package.
+Người dùng Linux thường nên cài đặt GCC hoặc Clang theo tài liệu hướng dẫn của
+bản phân phối đang dùng. Ví dụ, nếu dùng Ubuntu, bạn có thể cài đặt gói
+`build-essential`.
 
-### Installing `rustup` on Windows
+### Cài đặt `rustup` trên Windows
 
-On Windows, go to [https://www.rust-lang.org/tools/install][install]<!-- ignore
---> and follow the instructions for installing Rust. At some point in the
-installation, you’ll be prompted to install Visual Studio. This provides a
-linker and the native libraries needed to compile programs. If you need more
-help with this step, see
+Trên Windows, hãy truy cập [https://www.rust-lang.org/tools/install][install]<!-- ignore
+--> và làm theo hướng dẫn cài đặt Rust. Trong quá trình cài đặt, bạn sẽ được yêu
+cầu cài đặt Visual Studio. Phần mềm này cung cấp linker và các thư viện gốc cần
+thiết để biên dịch chương trình. Nếu cần thêm trợ giúp về bước này, hãy xem
 [https://rust-lang.github.io/rustup/installation/windows-msvc.html][msvc]<!--
 ignore -->.
 
-The rest of this book uses commands that work in both _cmd.exe_ and PowerShell.
-If there are specific differences, we’ll explain which to use.
+Phần còn lại của cuốn sách sử dụng các lệnh hoạt động trong cả _cmd.exe_ lẫn PowerShell.
+Nếu có khác biệt cụ thể, chúng tôi sẽ giải thích nên dùng lệnh nào.
 
-### Troubleshooting
+### Khắc phục sự cố
 
-To check whether you have Rust installed correctly, open a shell and enter this
-line:
+Để kiểm tra xem Rust đã được cài đặt đúng cách hay chưa, hãy mở shell và nhập
+dòng sau:
 
 ```console
 $ rustc --version
 ```
 
-You should see the version number, commit hash, and commit date for the latest
-stable version that has been released, in the following format:
+Bạn sẽ thấy số phiên bản, hash commit và ngày commit của phiên bản ổn định mới
+nhất đã được phát hành, theo định dạng sau:
 
 ```text
 rustc x.y.z (abcabcabc yyyy-mm-dd)
 ```
 
-If you see this information, you have installed Rust successfully! If you don’t
-see this information, check that Rust is in your `%PATH%` system variable as
-follows.
+Nếu thấy thông tin này, bạn đã cài đặt Rust thành công! Nếu không thấy, hãy kiểm
+tra xem Rust có nằm trong biến hệ thống `%PATH%` hay không bằng cách sau.
 
-In Windows CMD, use:
+Trong Windows CMD, dùng:
 
 ```console
 > echo %PATH%
 ```
 
-In PowerShell, use:
+Trong PowerShell, dùng:
 
 ```powershell
 > echo $env:Path
 ```
 
-In Linux and macOS, use:
+Trong Linux và macOS, dùng:
 
 ```console
 $ echo $PATH
 ```
 
-If that’s all correct and Rust still isn’t working, there are a number of
-places you can get help. Find out how to get in touch with other Rustaceans (a
-silly nickname we call ourselves) on [the community page][community].
+Nếu mọi thứ đều chính xác mà Rust vẫn không hoạt động, bạn có thể tìm trợ giúp ở
+một số nơi. Hãy tìm hiểu cách liên hệ với những Rustacean khác (biệt danh vui mà
+chúng tôi tự gọi mình) trên [trang cộng đồng][community].
 
-### Updating and Uninstalling
+### Cập nhật và gỡ cài đặt
 
-Once Rust is installed via `rustup`, updating to a newly released version is
-easy. From your shell, run the following update script:
+Sau khi cài đặt Rust bằng `rustup`, việc cập nhật lên phiên bản mới phát hành
+rất dễ dàng. Từ shell, hãy chạy tập lệnh cập nhật sau:
 
 ```console
 $ rustup update
 ```
 
-To uninstall Rust and `rustup`, run the following uninstall script from your
+Để gỡ cài đặt Rust và `rustup`, hãy chạy tập lệnh gỡ cài đặt sau từ
 shell:
 
 ```console
@@ -129,34 +136,31 @@ $ rustup self uninstall
 <!-- Old headings. Do not remove or links may break. -->
 <a id="local-documentation"></a>
 
-### Reading the Local Documentation
+### Đọc tài liệu trên máy
 
-The installation of Rust also includes a local copy of the documentation so
-that you can read it offline. Run `rustup doc` to open the local documentation
-in your browser.
+Rust cũng được cài đặt kèm một bản sao tài liệu trên máy để bạn có thể đọc khi
+không có mạng. Chạy `rustup doc` để mở tài liệu trên máy bằng trình duyệt.
 
-Any time a type or function is provided by the standard library and you’re not
-sure what it does or how to use it, use the application programming interface
-(API) documentation to find out!
+Bất cứ khi nào một kiểu hoặc hàm do thư viện chuẩn cung cấp mà bạn không chắc nó
+làm gì hoặc cách sử dụng ra sao, hãy tra cứu tài liệu API để tìm hiểu!
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="text-editors-and-integrated-development-environments"></a>
 
-### Using Text Editors and IDEs
+### Sử dụng trình soạn thảo văn bản và IDE
 
-This book makes no assumptions about what tools you use to author Rust code.
-Just about any text editor will get the job done! However, many text editors and
-integrated development environments (IDEs) have built-in support for Rust. You
-can always find a fairly current list of many editors and IDEs on [the tools
-page][tools] on the Rust website.
+Cuốn sách này không giả định bạn sử dụng công cụ nào để viết mã Rust.
+Hầu như trình soạn thảo văn bản nào cũng có thể đáp ứng nhu cầu! Tuy nhiên, nhiều
+trình soạn thảo văn bản và môi trường phát triển tích hợp (IDE) có hỗ trợ Rust
+tích hợp sẵn. Bạn luôn có thể tìm thấy danh sách khá cập nhật gồm nhiều trình
+soạn thảo và IDE trên [trang công cụ][tools] của trang web Rust.
 
-### Working Offline with This Book
+### Làm việc với cuốn sách khi không có mạng
 
-In several examples, we will use Rust packages beyond the standard library. To
-work through those examples, you will either need to have an internet connection
-or to have downloaded those dependencies ahead of time. To download the
-dependencies ahead of time, you can run the following commands. (We’ll explain
-what `cargo` is and what each of these commands does in detail later.)
+Trong một số ví dụ, chúng ta sẽ sử dụng các gói Rust ngoài thư viện chuẩn. Để
+thực hành các ví dụ đó, bạn cần có kết nối internet hoặc tải trước các phần phụ
+thuộc này. Để tải trước các phần phụ thuộc, bạn có thể chạy các lệnh sau. (Chúng
+ta sẽ giải thích chi tiết `cargo` là gì và từng lệnh này thực hiện những gì ở phần sau.)
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -172,11 +176,11 @@ $ cd get-dependencies
 $ cargo add rand@0.10.1 trpl@0.2.0
 ```
 
-This will cache the downloads for these packages so you will not need to
-download them later. Once you have run this command, you do not need to keep the
-`get-dependencies` folder. If you have run this command, you can use the
-`--offline` flag with all `cargo` commands in the rest of the book to use these
-cached versions instead of attempting to use the network.
+Lệnh này sẽ lưu vào bộ nhớ đệm các gói đã tải xuống để bạn không cần tải chúng
+lần nữa. Sau khi chạy lệnh này, bạn không cần giữ thư mục `get-dependencies`. Nếu đã chạy
+lệnh này, bạn có thể dùng cờ `--offline` với tất cả các lệnh `cargo` trong
+phần còn lại của cuốn sách để sử dụng các phiên bản đã lưu trong bộ nhớ đệm thay
+vì thử kết nối mạng.
 
 [otherinstall]: https://forge.rust-lang.org/infra/other-installation-methods.html
 [install]: https://www.rust-lang.org/tools/install

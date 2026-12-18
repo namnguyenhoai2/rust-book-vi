@@ -1,8 +1,7 @@
-# Getting Started
+# Bắt đầu
 
-Let’s start your Rust journey! There’s a lot to learn, but every journey starts
-somewhere. In this chapter, we’ll discuss:
+Hãy bắt đầu hành trình khám phá Rust! Có rất nhiều điều cần học, nhưng mọi hành trình đều bắt đầu từ đâu đó. Trong chương này, chúng ta sẽ tìm hiểu:
 
-- Installing Rust on Linux, macOS, and Windows
-- Writing a program that prints `Hello, world!`
-- Using `cargo`, Rust’s package manager and build system
+- Cách cài đặt Rust trên Linux, macOS và Windows
+- Cách viết chương trình in ra `Hello, world!`
+- Cách sử dụng `cargo`, trình quản lý gói và hệ thống build của Rust

@@ -1,27 +1,22 @@
-## Comments
+## Chú thích
 
-All programmers strive to make their code easy to understand, but sometimes
-extra explanation is warranted. In these cases, programmers leave _comments_ in
-their source code that the compiler will ignore but that people reading the
-source code may find useful.
+Tất cả lập trình viên đều cố gắng viết code sao cho dễ hiểu, nhưng đôi khi cần giải thích thêm. Trong những trường hợp này, lập trình viên thêm _chú thích_ vào mã nguồn. Trình biên dịch sẽ bỏ qua các chú thích này, nhưng chúng có thể hữu ích cho người đọc mã nguồn.
 
-Here’s a simple comment:
+Sau đây là một chú thích đơn giản:
 
 ```rust
-// hello, world
+// xin chào, thế giới
 ```
 
-In Rust, the idiomatic comment style starts a comment with two slashes, and the
-comment continues until the end of the line. For comments that extend beyond a
-single line, you’ll need to include `//` on each line, like this:
+Trong Rust, cách viết chú thích phổ biến là bắt đầu chú thích bằng hai dấu gạch chéo, rồi viết tiếp cho đến hết dòng. Với chú thích dài hơn một dòng, bạn cần thêm `//` vào mỗi dòng, như sau:
 
 ```rust
-// So we're doing something complicated here, long enough that we need
-// multiple lines of comments to do it! Whew! Hopefully, this comment will
-// explain what's going on.
+// Vậy là chúng ta đang làm một việc phức tạp, đủ dài để cần
+// nhiều dòng chú thích mới giải thích được! Phù! Hy vọng chú thích này sẽ
+// giải thích được chuyện gì đang diễn ra.
 ```
 
-Comments can also be placed at the end of lines containing code:
+Chú thích cũng có thể được đặt ở cuối dòng chứa code:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -29,8 +24,7 @@ Comments can also be placed at the end of lines containing code:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-24-comments-end-of-line/src/main.rs}}
 ```
 
-But you’ll more often see them used in this format, with the comment on a
-separate line above the code it’s annotating:
+Tuy nhiên, bạn sẽ thường thấy chúng được viết theo định dạng này hơn, với chú thích nằm trên một dòng riêng, phía trên đoạn code mà nó chú thích:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -38,8 +32,6 @@ separate line above the code it’s annotating:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-25-comments-above-line/src/main.rs}}
 ```
 
-Rust also has another kind of comment, documentation comments, which we’ll
-discuss in the [“Publishing a Crate to Crates.io”][publishing]<!-- ignore -->
-section of Chapter 14.
+Rust còn có một loại chú thích khác, gọi là chú thích tài liệu. Chúng ta sẽ thảo luận về loại chú thích này trong phần [“Xuất bản một crate lên Crates.io”][publishing]<!-- ignore --> ở Chương 14.
 
 [publishing]: ch14-02-publishing-to-crates-io.html

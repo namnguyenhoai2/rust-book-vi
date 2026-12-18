@@ -1,50 +1,31 @@
-## Appendix G - How Rust is Made and “Nightly Rust”
+## Phụ lục G - Rust được tạo ra như thế nào và “Rust Nightly”
 
-This appendix is about how Rust is made and how that affects you as a Rust
-developer.
+Phụ lục này nói về cách Rust được tạo ra và điều đó ảnh hưởng đến bạn với tư cách là nhà phát triển Rust như thế nào.
 
-### Stability Without Stagnation
+### Ổn định mà không trì trệ
 
-As a language, Rust cares a _lot_ about the stability of your code. We want
-Rust to be a rock-solid foundation you can build on, and if things were
-constantly changing, that would be impossible. At the same time, if we can’t
-experiment with new features, we may not find out important flaws until after
-their release, when we can no longer change things.
+Là một ngôn ngữ, Rust rất coi trọng tính ổn định của mã nguồn. Chúng tôi muốn Rust là một nền tảng vững chắc để bạn xây dựng dựa trên đó; nếu mọi thứ liên tục thay đổi thì điều đó sẽ không thể thực hiện được. Đồng thời, nếu không thể thử nghiệm các tính năng mới, chúng ta có thể sẽ không phát hiện ra những lỗi quan trọng cho đến sau khi phát hành, khi đã không thể thay đổi mọi thứ nữa.
 
-Our solution to this problem is what we call “stability without stagnation”,
-and our guiding principle is this: you should never have to fear upgrading to a
-new version of stable Rust. Each upgrade should be painless, but should also
-bring you new features, fewer bugs, and faster compile times.
+Giải pháp của chúng tôi cho vấn đề này được gọi là “ổn định mà không trì trệ”, với nguyên tắc chỉ đạo như sau: bạn không bao giờ phải lo sợ khi nâng cấp lên phiên bản Rust stable mới. Mỗi lần nâng cấp đều không gây phiền toái, đồng thời mang đến cho bạn các tính năng mới, ít lỗi hơn và thời gian biên dịch nhanh hơn.
 
-### Choo, Choo! Release Channels and Riding the Trains
+### Xình xịch, xình xịch! Kênh phát hành và những chuyến tàu
 
-Rust development operates on a _train schedule_. That is, all development is
-done in the main branch of the Rust repository. Releases follow a software
-release train model, which has been used by Cisco IOS and other software
-projects. There are three _release channels_ for Rust:
+Quá trình phát triển Rust vận hành theo _lịch trình tàu_. Nghĩa là mọi hoạt động phát triển đều diễn ra trong nhánh chính của repository Rust. Các bản phát hành tuân theo mô hình tàu phát hành phần mềm, vốn được Cisco IOS và các dự án phần mềm khác sử dụng. Rust có ba _kênh phát hành_:
 
 - Nightly
 - Beta
 - Stable
 
-Most Rust developers primarily use the stable channel, but those who want to
-try out experimental new features may use nightly or beta.
+Phần lớn nhà phát triển Rust chủ yếu dùng kênh stable, nhưng những ai muốn thử các tính năng mới đang trong giai đoạn thử nghiệm có thể dùng nightly hoặc beta.
 
-Here’s an example of how the development and release process works: let’s
-assume that the Rust team is working on the release of Rust 1.5. That release
-happened in December of 2015, but it will provide us with realistic version
-numbers. A new feature is added to Rust: a new commit lands on the main
-branch. Each night, a new nightly version of Rust is produced. Every day is a
-release day, and these releases are created by our release infrastructure
-automatically. So as time passes, our releases look like this, once a night:
+Sau đây là ví dụ về cách quy trình phát triển và phát hành hoạt động: giả sử nhóm Rust đang làm việc để phát hành Rust 1.5. Bản phát hành đó diễn ra vào tháng 12 năm 2015, nhưng sẽ giúp chúng ta có các số phiên bản thực tế. Một tính năng mới được thêm vào Rust: một commit mới được đưa vào nhánh chính. Mỗi đêm, một phiên bản nightly mới của Rust được tạo ra. Ngày nào cũng là ngày phát hành, và các bản phát hành này được hệ thống phát hành của chúng tôi tự động tạo ra. Vì vậy, theo thời gian, mỗi đêm các bản phát hành sẽ trông như thế này:
 
 ```text
 nightly: * - - * - - *
 ```
 
-Every six weeks, it’s time to prepare a new release! The `beta` branch of the
-Rust repository branches off from the main branch used by nightly. Now,
-there are two releases:
+Cứ sáu tuần một lần, đã đến lúc chuẩn bị một bản phát hành mới! Nhánh `beta` của
+repository Rust được tách ra từ nhánh chính dùng cho nightly. Lúc này, có hai bản phát hành:
 
 ```text
 nightly: * - - * - - *
@@ -52,9 +33,7 @@ nightly: * - - * - - *
 beta:                *
 ```
 
-Most Rust users do not use beta releases actively, but test against beta in
-their CI system to help Rust discover possible regressions. In the meantime,
-there’s still a nightly release every night:
+Phần lớn người dùng Rust không chủ động dùng các bản phát hành beta, nhưng kiểm thử với beta trong hệ thống CI của họ để giúp Rust phát hiện các lỗi hồi quy có thể xảy ra. Trong thời gian đó, mỗi đêm vẫn có một bản phát hành nightly:
 
 ```text
 nightly: * - - * - - * - - * - - *
@@ -62,10 +41,7 @@ nightly: * - - * - - * - - * - - *
 beta:                *
 ```
 
-Let’s say a regression is found. Good thing we had some time to test the beta
-release before the regression snuck into a stable release! The fix is applied
-to the main branch, so that nightly is fixed, and then the fix is backported to
-the `beta` branch, and a new release of beta is produced:
+Giả sử phát hiện được một lỗi hồi quy. Thật may là chúng ta đã có thời gian kiểm thử bản beta trước khi lỗi hồi quy lọt vào bản stable! Bản sửa lỗi được áp dụng vào nhánh chính để sửa nightly, sau đó được backport vào nhánh `beta`, rồi một bản beta mới được phát hành:
 
 ```text
 nightly: * - - * - - * - - * - - * - - *
@@ -73,8 +49,7 @@ nightly: * - - * - - * - - * - - * - - *
 beta:                * - - - - - - - - *
 ```
 
-Six weeks after the first beta was created, it’s time for a stable release! The
-`stable` branch is produced from the `beta` branch:
+Sáu tuần sau khi bản beta đầu tiên được tạo, đã đến lúc phát hành bản stable! Nhánh `stable` được tạo từ nhánh `beta`:
 
 ```text
 nightly: * - - * - - * - - * - - * - - * - * - *
@@ -84,10 +59,7 @@ beta:                * - - - - - - - - *
 stable:                                *
 ```
 
-Hooray! Rust 1.5 is done! However, we’ve forgotten one thing: because the six
-weeks have gone by, we also need a new beta of the _next_ version of Rust, 1.6.
-So after `stable` branches off of `beta`, the next version of `beta` branches
-off of `nightly` again:
+Hoan hô! Rust 1.5 đã hoàn tất! Tuy nhiên, chúng ta đã quên mất một điều: vì sáu tuần đã trôi qua, chúng ta cũng cần một bản beta mới cho phiên bản Rust _tiếp theo_, 1.6. Vì vậy, sau khi `stable` được tách ra từ `beta`, phiên bản `beta` tiếp theo lại được tách ra từ `nightly`:
 
 ```text
 nightly: * - - * - - * - - * - - * - - * - * - *
@@ -97,63 +69,33 @@ beta:                * - - - - - - - - *       *
 stable:                                *
 ```
 
-This is called the “train model” because every six weeks, a release “leaves the
-station”, but still has to take a journey through the beta channel before it
-arrives as a stable release.
+Mô hình này được gọi là “mô hình tàu” vì cứ sáu tuần, một bản phát hành “rời nhà ga”, nhưng vẫn phải trải qua hành trình trên kênh beta trước khi đến đích là bản phát hành stable.
 
-Rust releases every six weeks, like clockwork. If you know the date of one Rust
-release, you can know the date of the next one: it’s six weeks later. A nice
-aspect of having releases scheduled every six weeks is that the next train is
-coming soon. If a feature happens to miss a particular release, there’s no need
-to worry: another one is happening in a short time! This helps reduce pressure
-to sneak possibly unpolished features in close to the release deadline.
+Rust phát hành sáu tuần một lần, đều đặn như kim đồng hồ. Nếu biết ngày của một bản phát hành Rust, bạn có thể biết ngày của bản tiếp theo: sau đó sáu tuần. Một ưu điểm của việc lên lịch phát hành sáu tuần một lần là chuyến tàu tiếp theo sẽ sớm đến. Nếu một tính năng lỡ một bản phát hành cụ thể, bạn không cần lo lắng: chỉ một thời gian ngắn sau sẽ có bản phát hành khác! Điều này giúp giảm áp lực phải đưa vào những tính năng có thể chưa hoàn thiện ngay sát hạn phát hành.
 
-Thanks to this process, you can always check out the next build of Rust and
-verify for yourself that it’s easy to upgrade to: if a beta release doesn’t
-work as expected, you can report it to the team and get it fixed before the
-next stable release happens! Breakage in a beta release is relatively rare, but
-`rustc` is still a piece of software, and bugs do exist.
+Nhờ quy trình này, bạn luôn có thể dùng thử bản dựng Rust tiếp theo và tự xác minh rằng việc nâng cấp rất dễ dàng: nếu bản beta không hoạt động như mong đợi, bạn có thể báo cho nhóm và được sửa lỗi trước khi bản stable tiếp theo ra mắt! Lỗi trong bản beta tương đối hiếm, nhưng `rustc` vẫn là phần mềm, và phần mềm thì vẫn có lỗi.
 
-### Maintenance time
+### Thời gian bảo trì
 
-The Rust project supports the most recent stable version. When a new stable
-version is released, the old version reaches its end of life (EOL). This means
-each version is supported for six weeks.
+Dự án Rust hỗ trợ phiên bản stable mới nhất. Khi một phiên bản stable mới được phát hành, phiên bản cũ kết thúc vòng đời (EOL). Điều này có nghĩa là mỗi phiên bản được hỗ trợ trong sáu tuần.
 
-### Unstable Features
+### Các tính năng không ổn định
 
-There’s one more catch with this release model: unstable features. Rust uses a
-technique called “feature flags” to determine what features are enabled in a
-given release. If a new feature is under active development, it lands on the
-main branch, and therefore, in nightly, but behind a _feature flag_. If you, as
-a user, wish to try out the work-in-progress feature, you can, but you must be
-using a nightly release of Rust and annotate your source code with the
-appropriate flag to opt in.
+Mô hình phát hành này còn có một điểm cần lưu ý: các tính năng không ổn định. Rust sử dụng kỹ thuật gọi là “feature flags” để xác định những tính năng nào được bật trong một bản phát hành nhất định. Nếu một tính năng mới đang được tích cực phát triển, nó sẽ được đưa vào nhánh chính, và do đó có trong nightly, nhưng nằm sau một _feature flag_. Nếu bạn là người dùng và muốn thử tính năng đang trong quá trình phát triển, bạn có thể làm vậy, nhưng phải dùng bản phát hành nightly của Rust và chú thích mã nguồn bằng flag phù hợp để bật tính năng đó.
 
-If you’re using a beta or stable release of Rust, you can’t use any feature
-flags. This is the key that allows us to get practical use with new features
-before we declare them stable forever. Those who wish to opt into the bleeding
-edge can do so, and those who want a rock-solid experience can stick with
-stable and know that their code won’t break. Stability without stagnation.
+Nếu bạn dùng bản phát hành beta hoặc stable của Rust, bạn không thể dùng bất kỳ feature flag nào. Đây chính là chìa khóa giúp chúng ta có thể sử dụng các tính năng mới trong thực tế trước khi tuyên bố chúng ổn định mãi mãi. Những ai muốn tiếp cận công nghệ tiên tiến nhất có thể chọn tham gia, còn những ai muốn có trải nghiệm vững chắc có thể dùng stable và yên tâm rằng mã của họ sẽ không bị hỏng. Ổn định mà không trì trệ.
 
-This book only contains information about stable features, as in-progress
-features are still changing, and surely they’ll be different between when this
-book was written and when they get enabled in stable builds. You can find
-documentation for nightly-only features online.
+Cuốn sách này chỉ trình bày các tính năng stable, vì những tính năng đang trong quá trình phát triển vẫn còn thay đổi và chắc chắn sẽ khác giữa thời điểm viết sách này với lúc chúng được bật trong các bản dựng stable. Bạn có thể tìm tài liệu về các tính năng chỉ có trong nightly trên mạng.
 
-### Rustup and the Role of Rust Nightly
+### Rustup và vai trò của Rust Nightly
 
-Rustup makes it easy to change between different release channels of Rust, on a
-global or per-project basis. By default, you’ll have stable Rust installed. To
-install nightly, for example:
+Rustup giúp bạn dễ dàng chuyển đổi giữa các kênh phát hành Rust khác nhau, trên phạm vi toàn cục hoặc cho từng dự án. Theo mặc định, bạn sẽ cài đặt Rust stable. Ví dụ, để cài đặt nightly:
 
 ```console
 $ rustup toolchain install nightly
 ```
 
-You can see all of the _toolchains_ (releases of Rust and associated
-components) you have installed with `rustup` as well. Here’s an example on one
-of your authors’ Windows computer:
+Bạn cũng có thể dùng `rustup` để xem tất cả _toolchain_ (các bản phát hành Rust và những thành phần đi kèm) đã cài đặt. Sau đây là ví dụ trên máy tính Windows của một trong các tác giả:
 
 ```powershell
 > rustup toolchain list
@@ -162,45 +104,22 @@ beta-x86_64-pc-windows-msvc
 nightly-x86_64-pc-windows-msvc
 ```
 
-As you can see, the stable toolchain is the default. Most Rust users use stable
-most of the time. You might want to use stable most of the time, but use
-nightly on a specific project, because you care about a cutting-edge feature.
-To do so, you can use `rustup override` in that project’s directory to set the
-nightly toolchain as the one `rustup` should use when you’re in that directory:
+Như bạn thấy, toolchain stable là mặc định. Phần lớn người dùng Rust thường dùng stable. Bạn có thể muốn dùng stable hầu hết thời gian, nhưng dùng nightly cho một dự án cụ thể vì quan tâm đến một tính năng tiên tiến. Để làm vậy, bạn có thể dùng `rustup override` trong thư mục dự án đó để đặt toolchain nightly làm toolchain mà `rustup` sẽ dùng khi bạn ở trong thư mục này:
 
 ```console
 $ cd ~/projects/needs-nightly
 $ rustup override set nightly
 ```
 
-Now, every time you call `rustc` or `cargo` inside of
-_~/projects/needs-nightly_, `rustup` will make sure that you are using nightly
-Rust, rather than your default of stable Rust. This comes in handy when you
-have a lot of Rust projects!
+Từ giờ, mỗi khi gọi `rustc` hoặc `cargo` bên trong
+_~/projects/needs-nightly_, `rustup` sẽ đảm bảo bạn đang dùng Rust nightly thay vì Rust stable mặc định. Điều này rất hữu ích khi bạn có nhiều dự án Rust!
 
-### The RFC Process and Teams
+### Quy trình RFC và các nhóm
 
-So how do you learn about these new features? Rust’s development model follows
-a _Request For Comments (RFC) process_. If you’d like an improvement in Rust,
-you can write up a proposal, called an RFC.
+Vậy làm thế nào để tìm hiểu về các tính năng mới này? Mô hình phát triển của Rust tuân theo _quy trình Yêu cầu Ý kiến (Request For Comments, RFC)_. Nếu muốn cải thiện Rust, bạn có thể viết một đề xuất, gọi là RFC.
 
-Anyone can write RFCs to improve Rust, and the proposals are reviewed and
-discussed by the Rust team, which is comprised of many topic subteams. There’s
-a full list of the teams [on Rust’s website](https://www.rust-lang.org/governance), which includes teams for
-each area of the project: language design, compiler implementation,
-infrastructure, documentation, and more. The appropriate team reads the
-proposal and the comments, writes some comments of their own, and eventually,
-there’s consensus to accept or reject the feature.
+Bất kỳ ai cũng có thể viết RFC để cải thiện Rust, và các đề xuất sẽ được nhóm Rust xem xét, thảo luận. Nhóm này gồm nhiều nhóm nhỏ phụ trách các chủ đề khác nhau. Có danh sách đầy đủ các nhóm [trên trang web của Rust](https://www.rust-lang.org/governance), bao gồm các nhóm phụ trách từng lĩnh vực của dự án: thiết kế ngôn ngữ, triển khai compiler, cơ sở hạ tầng, tài liệu và nhiều lĩnh vực khác. Nhóm phù hợp sẽ đọc đề xuất và các bình luận, tự viết thêm bình luận, rồi cuối cùng đạt được đồng thuận để chấp nhận hoặc từ chối tính năng.
 
-If the feature is accepted, an issue is opened on the Rust repository, and
-someone can implement it. The person who implements it very well may not be the
-person who proposed the feature in the first place! When the implementation is
-ready, it lands on the main branch behind a feature gate, as we discussed in
-the [“Unstable Features”](#unstable-features)<!-- ignore --> section.
+Nếu tính năng được chấp nhận, một issue sẽ được mở trong repository Rust và có người có thể triển khai tính năng đó. Người triển khai tính năng rất có thể không phải là người đề xuất tính năng ban đầu! Khi phần triển khai sẵn sàng, nó sẽ được đưa vào nhánh chính phía sau một feature gate, như đã thảo luận trong phần [“Các tính năng không ổn định”](#unstable-features)<!-- ignore -->.
 
-After some time, once Rust developers who use nightly releases have been able
-to try out the new feature, team members will discuss the feature, how it’s
-worked out on nightly, and decide if it should make it into stable Rust or not.
-If the decision is to move forward, the feature gate is removed, and the
-feature is now considered stable! It rides the trains into a new stable release
-of Rust.
+Sau một thời gian, khi các nhà phát triển Rust dùng bản nightly đã có thể thử tính năng mới, các thành viên nhóm sẽ thảo luận về tính năng đó, xem nó hoạt động ra sao trên nightly, rồi quyết định có nên đưa vào Rust stable hay không. Nếu quyết định là tiếp tục, feature gate sẽ bị gỡ bỏ và tính năng được xem là ổn định! Tính năng đó sẽ theo những chuyến tàu để đến với một bản phát hành Rust stable mới.
