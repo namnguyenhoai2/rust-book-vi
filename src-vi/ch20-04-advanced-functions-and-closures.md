@@ -1,26 +1,26 @@
-## Advanced Functions and Closures
+## Hàm nâng cao và closure
 
-This section explores some advanced features related to functions and closures,
-including function pointers and returning closures.
+Phần này khám phá một số tính năng nâng cao liên quan đến hàm và closure,
+bao gồm con trỏ hàm và cách trả về closure.
 
-### Function Pointers
+### Con trỏ hàm
 
-We’ve talked about how to pass closures to functions; you can also pass regular
-functions to functions! This technique is useful when you want to pass a
-function you’ve already defined rather than defining a new closure. Functions
-coerce to the type `fn` (with a lowercase _f_), not to be confused with the
-`Fn` closure trait. The `fn` type is called a _function pointer_. Passing
-functions with function pointers will allow you to use functions as arguments
-to other functions.
+Chúng ta đã nói về cách truyền closure cho hàm; bạn cũng có thể truyền các hàm
+thông thường cho hàm! Kỹ thuật này hữu ích khi bạn muốn truyền một hàm đã định
+nghĩa thay vì định nghĩa một closure mới. Hàm được ép kiểu thành
+`fn` (chữ _f_ viết thường), không nên nhầm với trait closure
+`Fn`. Kiểu `fn` được gọi là _con trỏ hàm_. Truyền
+hàm bằng con trỏ hàm cho phép bạn dùng hàm làm đối số cho các hàm khác.
 
-The syntax for specifying that a parameter is a function pointer is similar to
-that of closures, as shown in Listing 20-28, where we’ve defined a function
-`add_one` that adds 1 to its parameter. The function `do_twice` takes two
-parameters: a function pointer to any function that takes an `i32` parameter
-and returns an `i32`, and one `i32` value. The `do_twice` function calls the
-function `f` twice, passing it the `arg` value, then adds the two function call
-results together. The `main` function calls `do_twice` with the arguments
-`add_one` and `5`.
+Cú pháp chỉ định một tham số là con trỏ hàm tương tự cú pháp dùng cho closure,
+như minh họa trong Listing 20-28, nơi chúng ta định nghĩa hàm
+`add_one` để cộng 1 vào tham số của nó. Hàm `do_twice` nhận hai
+tham số: một con trỏ hàm trỏ đến bất kỳ hàm nào nhận tham số kiểu
+`i32` và trả về kiểu `i32`, cùng một giá trị kiểu `i32`. Hàm
+`do_twice` gọi hàm `f` hai lần, truyền cho hàm giá trị
+`arg`, rồi cộng hai kết quả của lời gọi hàm lại với nhau. Hàm
+`main` gọi `do_twice` với các đối số `add_one` và
+`5`.
 
 <Listing number="20-28" file-name="src/main.rs" caption="Using the `fn` type to accept a function pointer as an argument">
 
@@ -30,29 +30,29 @@ results together. The `main` function calls `do_twice` with the arguments
 
 </Listing>
 
-This code prints `The answer is: 12`. We specify that the parameter `f` in
-`do_twice` is an `fn` that takes one parameter of type `i32` and returns an
-`i32`. We can then call `f` in the body of `do_twice`. In `main`, we can pass
-the function name `add_one` as the first argument to `do_twice`.
+Đoạn mã này in ra `The answer is: 12`. Chúng ta chỉ định rằng tham số `f` trong
+`do_twice` là một `fn` nhận một tham số kiểu `i32` và trả về kiểu
+`i32`. Sau đó, chúng ta có thể gọi `f` trong phần thân của
+`do_twice`. Trong `main`, chúng ta có thể truyền tên hàm `add_one` làm đối số
+đầu tiên cho `do_twice`.
 
-Unlike closures, `fn` is a type rather than a trait, so we specify `fn` as the
-parameter type directly rather than declaring a generic type parameter with one
-of the `Fn` traits as a trait bound.
+Khác với closure, `fn` là một kiểu chứ không phải trait, vì vậy chúng ta chỉ định
+`fn` trực tiếp làm kiểu của tham số thay vì khai báo tham số kiểu generic với một
+trong các trait `Fn` làm trait bound.
 
-Function pointers implement all three of the closure traits (`Fn`, `FnMut`, and
-`FnOnce`), meaning you can always pass a function pointer as an argument for a
-function that expects a closure. It’s best to write functions using a generic
-type and one of the closure traits so that your functions can accept either
-functions or closures.
+Con trỏ hàm triển khai cả ba trait closure (`Fn`, `FnMut` và
+`FnOnce`), nghĩa là bạn luôn có thể truyền con trỏ hàm làm đối số cho một
+hàm yêu cầu closure. Tốt nhất là viết hàm bằng kiểu generic và một trong các trait
+closure để hàm của bạn có thể nhận cả hàm lẫn closure.
 
-That said, one example of where you would want to only accept `fn` and not
-closures is when interfacing with external code that doesn’t have closures: C
-functions can accept functions as arguments, but C doesn’t have closures.
+Tuy vậy, có một trường hợp bạn chỉ muốn nhận `fn` chứ không nhận
+closure: khi giao tiếp với mã bên ngoài không hỗ trợ closure. Hàm C có thể nhận
+hàm làm đối số, nhưng C không có closure.
 
-As an example of where you could use either a closure defined inline or a named
-function, let’s look at a use of the `map` method provided by the `Iterator`
-trait in the standard library. To use the `map` method to turn a vector of
-numbers into a vector of strings, we could use a closure, as in Listing 20-29.
+Để xem một ví dụ có thể dùng closure viết trực tiếp hoặc hàm có tên, hãy cùng xem
+cách sử dụng phương thức `map` do trait `Iterator` trong thư viện chuẩn
+cung cấp. Để dùng phương thức `map` chuyển một vector số thành vector
+chuỗi, chúng ta có thể dùng closure như trong Listing 20-29.
 
 <Listing number="20-29" caption="Using a closure with the `map` method to convert numbers to strings">
 
@@ -62,8 +62,8 @@ numbers into a vector of strings, we could use a closure, as in Listing 20-29.
 
 </Listing>
 
-Or we could name a function as the argument to `map` instead of the closure.
-Listing 20-30 shows what this would look like.
+Hoặc chúng ta có thể đặt tên cho một hàm rồi dùng hàm đó làm đối số của
+`map`, thay vì dùng closure. Listing 20-30 minh họa cách viết này.
 
 <Listing number="20-30" caption="Using the `String::to_string` function with the `map` method to convert numbers to strings">
 
@@ -73,19 +73,18 @@ Listing 20-30 shows what this would look like.
 
 </Listing>
 
-Note that we must use the fully qualified syntax that we talked about in the
-[“Advanced Traits”][advanced-traits]<!-- ignore --> section because there are
-multiple functions available named `to_string`.
+Lưu ý rằng chúng ta phải dùng cú pháp định danh đầy đủ đã đề cập trong phần
+[“Trait nâng cao”][advanced-traits]<!-- ignore --> vì có nhiều hàm cùng tên
+`to_string`.
 
-Here, we’re using the `to_string` function defined in the `ToString` trait,
-which the standard library has implemented for any type that implements
-`Display`.
+Ở đây, chúng ta dùng hàm `to_string` được định nghĩa trong trait `ToString`,
+mà thư viện chuẩn đã triển khai cho mọi kiểu triển khai `Display`.
 
-Recall from the [“Enum Values”][enum-values]<!-- ignore --> section in Chapter
-6 that the name of each enum variant that we define also becomes an initializer
-function. We can use these initializer functions as function pointers that
-implement the closure traits, which means we can specify the initializer
-functions as arguments for methods that take closures, as seen in Listing 20-31.
+Hãy nhớ lại phần [“Giá trị enum”][enum-values]<!-- ignore --> trong Chương 6:
+tên của mỗi biến thể enum mà chúng ta định nghĩa cũng trở thành một hàm khởi tạo.
+Chúng ta có thể dùng các hàm khởi tạo này làm con trỏ hàm triển khai các trait
+closure. Điều đó có nghĩa là chúng ta có thể chỉ định các hàm khởi tạo làm đối số
+cho những phương thức nhận closure, như trong Listing 20-31.
 
 <Listing number="20-31" caption="Using an enum initializer with the `map` method to create a `Status` instance from numbers">
 
@@ -95,24 +94,25 @@ functions as arguments for methods that take closures, as seen in Listing 20-31.
 
 </Listing>
 
-Here, we create `Status::Value` instances using each `u32` value in the range
-that `map` is called on by using the initializer function of `Status::Value`.
-Some people prefer this style and some people prefer to use closures. They
-compile to the same code, so use whichever style is clearer to you.
+Ở đây, chúng ta tạo các thực thể `Status::Value` bằng cách dùng từng giá trị
+`u32` trong phạm vi mà `map` được gọi trên, thông qua hàm khởi tạo của
+`Status::Value`. Một số người thích cách viết này, còn một số người thích dùng closure hơn.
+Chúng được biên dịch thành cùng một mã, vì vậy hãy dùng cách nào rõ ràng hơn với bạn.
 
-### Returning Closures
+### Trả về closure
 
-Closures are represented by traits, which means you can’t return closures
-directly. In most cases where you might want to return a trait, you can instead
-use the concrete type that implements the trait as the return value of the
-function. However, you can’t usually do that with closures because they don’t
-have a concrete type that is returnable; you’re not allowed to use the function
-pointer `fn` as a return type if the closure captures any values from its
-scope, for example.
+Closure được biểu diễn bằng trait, nghĩa là bạn không thể trả về closure trực
+tiếp. Trong hầu hết trường hợp muốn trả về một trait, thay vào đó bạn có thể dùng
+kiểu cụ thể triển khai trait đó làm giá trị trả về của hàm. Tuy nhiên, thông
+thường bạn không thể làm vậy với closure vì closure không có kiểu cụ thể có thể
+dùng làm kiểu trả về; chẳng hạn, bạn không được phép dùng con trỏ hàm
+`fn` làm kiểu trả về nếu closure capture bất kỳ giá trị nào từ phạm vi
+của nó.
 
-Instead, you will normally use the `impl Trait` syntax we learned about in
-Chapter 10. You can return any function type, using `Fn`, `FnOnce`, and `FnMut`.
-For example, the code in Listing 20-32 will compile just fine.
+Thay vào đó, thông thường bạn sẽ dùng cú pháp `impl Trait` đã học trong
+Chương 10. Bạn có thể trả về bất kỳ kiểu hàm nào bằng cách dùng `Fn`,
+`FnOnce` và `FnMut`. Ví dụ, mã trong Listing 20-32 sẽ biên dịch bình
+thường.
 
 <Listing number="20-32" caption="Returning a closure from a function using the `impl Trait` syntax">
 
@@ -122,12 +122,11 @@ For example, the code in Listing 20-32 will compile just fine.
 
 </Listing>
 
-However, as we noted in the [“Inferring and Annotating Closure
-Types”][closure-types]<!-- ignore --> section in Chapter 13, each closure is
-also its own distinct type. If you need to work with multiple functions that
-have the same signature but different implementations, you will need to use a
-trait object for them. Consider what happens if you write code like that shown
-in Listing 20-33.
+Tuy nhiên, như đã lưu ý trong phần [“Suy luận và chú thích kiểu
+closure”][closure-types]<!-- ignore --> ở Chương 13, mỗi closure cũng có kiểu
+riêng biệt. Nếu cần làm việc với nhiều hàm có cùng chữ ký nhưng cách triển khai
+khác nhau, bạn sẽ cần dùng đối tượng trait cho chúng. Hãy xem điều gì xảy ra nếu
+bạn viết mã như trong Listing 20-33.
 
 <Listing file-name="src/main.rs" number="20-33" caption="Creating a `Vec<T>` of closures defined by functions that return `impl Fn` types">
 
@@ -137,25 +136,25 @@ in Listing 20-33.
 
 </Listing>
 
-Here we have two functions, `returns_closure` and `returns_initialized_closure`,
-which both return `impl Fn(i32) -> i32`. Notice that the closures that they
-return are different, even though they implement the same type. If we try to
-compile this, Rust lets us know that it won’t work:
+Ở đây, chúng ta có hai hàm, `returns_closure` và `returns_initialized_closure`,
+cả hai đều trả về `impl Fn(i32) -> i32`. Lưu ý rằng các closure mà chúng trả về khác
+nhau, dù chúng triển khai cùng một kiểu. Nếu thử biên dịch đoạn mã này, Rust sẽ
+cho biết rằng cách làm đó không hiệu quả:
 
 ```text
 {{#include ../listings/ch20-advanced-features/listing-20-33/output.txt}}
 ```
 
-The error message tells us that whenever we return an `impl Trait`, Rust
-creates a unique _opaque type_, a type where we cannot see into the details of
-what Rust constructs for us, nor can we guess the type Rust will generate to
-write ourselves. So, even though these functions return closures that implement
-the same trait, `Fn(i32) -> i32`, the opaque types Rust generates for each are
-distinct. (This is similar to how Rust produces different concrete types for
-distinct async blocks even when they have the same output type, as we saw in
-[“The `Pin` Type and the `Unpin` Trait”][future-types]<!-- ignore --> in
-Chapter 17.) We have seen a solution to this problem a few times now: We can
-use a trait object, as in Listing 20-34.
+Thông báo lỗi cho biết mỗi khi trả về một `impl Trait`, Rust sẽ tạo ra một
+_kiểu mờ_ (opaque type) duy nhất. Đây là kiểu mà chúng ta không thể xem chi tiết
+những gì Rust tạo ra cho mình, cũng không thể đoán kiểu Rust sẽ tạo ra để tự viết
+kiểu đó. Vì vậy, dù các hàm này trả về closure triển khai cùng một trait là
+`Fn(i32) -> i32`, các kiểu mờ Rust tạo ra cho mỗi hàm vẫn khác nhau. (Điều này
+tương tự cách Rust tạo ra các kiểu cụ thể khác nhau cho những khối async riêng
+biệt, ngay cả khi chúng có cùng kiểu đầu ra, như đã thấy trong phần
+[“Kiểu `Pin` và trait `Unpin`”][future-types]<!-- ignore --> ở
+Chương 17.) Chúng ta đã thấy cách giải quyết vấn đề này vài lần: dùng đối tượng
+trait như trong Listing 20-34.
 
 <Listing number="20-34" caption="Creating a `Vec<T>` of closures defined by functions that return `Box<dyn Fn>` so that they have the same type">
 
@@ -165,11 +164,11 @@ use a trait object, as in Listing 20-34.
 
 </Listing>
 
-This code will compile just fine. For more about trait objects, refer to the
-section [“Using Trait Objects To Abstract over Shared
-Behavior”][trait-objects]<!-- ignore --> in Chapter 18.
+Đoạn mã này sẽ biên dịch bình thường. Để tìm hiểu thêm về đối tượng trait, hãy
+tham khảo phần [“Dùng đối tượng trait để trừu tượng hóa hành vi
+chung”][trait-objects]<!-- ignore --> ở Chương 18.
 
-Next, let’s look at macros!
+Tiếp theo, hãy cùng tìm hiểu về macro!
 
 [advanced-traits]: ch20-02-advanced-traits.html#advanced-traits
 [enum-values]: ch06-01-defining-an-enum.html#enum-values

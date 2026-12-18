@@ -1,30 +1,14 @@
-## Graceful Shutdown and Cleanup
+## Tắt máy và dọn dẹp một cách êm ái
 
-The code in Listing 21-20 is responding to requests asynchronously through the
-use of a thread pool, as we intended. We get some warnings about the `workers`,
-`id`, and `thread` fields that we’re not using in a direct way that reminds us
-we’re not cleaning up anything. When we use the less elegant
-<kbd>ctrl</kbd>-<kbd>C</kbd> method to halt the main thread, all other threads
-are stopped immediately as well, even if they’re in the middle of serving a
-request.
+Mã trong Listing 21-20 xử lý các yêu cầu bất đồng bộ bằng cách sử dụng thread pool, đúng như dự định. Chúng ta nhận được một số cảnh báo về các trường `workers`, `id` và `thread` mà chúng ta không sử dụng trực tiếp; những cảnh báo này nhắc chúng ta rằng mình chưa dọn dẹp gì cả. Khi dùng phương pháp kém tinh tế hơn là <kbd>ctrl</kbd>-<kbd>C</kbd> để dừng main thread, tất cả các thread khác cũng dừng ngay lập tức, kể cả khi chúng đang xử lý một yêu cầu.
 
-Next, then, we’ll implement the `Drop` trait to call `join` on each of the
-threads in the pool so that they can finish the requests they’re working on
-before closing. Then, we’ll implement a way to tell the threads they should
-stop accepting new requests and shut down. To see this code in action, we’ll
-modify our server to accept only two requests before gracefully shutting down
-its thread pool.
+Tiếp theo, chúng ta sẽ triển khai trait `Drop` để gọi `join` trên từng thread trong pool, nhờ đó chúng có thể hoàn tất các yêu cầu đang xử lý trước khi đóng. Sau đó, chúng ta sẽ triển khai một cách để báo cho các thread biết chúng nên ngừng nhận yêu cầu mới và tắt. Để xem mã này hoạt động, chúng ta sẽ chỉnh sửa server để chỉ nhận hai yêu cầu rồi mới tắt thread pool một cách êm ái.
 
-One thing to notice as we go: None of this affects the parts of the code that
-handle executing the closures, so everything here would be the same if we were
-using a thread pool for an async runtime.
+Có một điều cần lưu ý khi thực hiện: Không phần nào trong số này ảnh hưởng đến các phần mã xử lý việc thực thi các closure, vì vậy mọi thứ ở đây cũng sẽ tương tự nếu chúng ta dùng thread pool cho một async runtime.
 
-### Implementing the `Drop` Trait on `ThreadPool`
+### Triển khai trait `Drop` cho `ThreadPool`
 
-Let’s start with implementing `Drop` on our thread pool. When the pool is
-dropped, our threads should all join to make sure they finish their work.
-Listing 21-22 shows a first attempt at a `Drop` implementation; this code won’t
-quite work yet.
+Hãy bắt đầu bằng cách triển khai `Drop` cho thread pool. Khi pool bị drop, tất cả các thread cần được join để đảm bảo chúng hoàn thành công việc. Listing 21-22 cho thấy nỗ lực đầu tiên để triển khai `Drop`; đoạn mã này vẫn chưa hoạt động hoàn toàn.
 
 <Listing number="21-22" file-name="src/lib.rs" caption="Joining each thread when the thread pool goes out of scope">
 
@@ -34,44 +18,22 @@ quite work yet.
 
 </Listing>
 
-First, we loop through each of the thread pool `workers`. We use `&mut` for this
-because `self` is a mutable reference, and we also need to be able to mutate
-`worker`. For each `worker`, we print a message saying that this particular
-`Worker` instance is shutting down, and then we call `join` on that `Worker`
-instance’s thread. If the call to `join` fails, we use `unwrap` to make Rust
-panic and go into an ungraceful shutdown.
+Trước tiên, chúng ta lặp qua từng `workers` của thread pool. Chúng ta dùng `&mut` vì `self` là một tham chiếu có thể thay đổi, đồng thời chúng ta cũng cần có khả năng thay đổi `worker`. Với mỗi `worker`, chúng ta in một thông báo cho biết instance `Worker` cụ thể này đang tắt, rồi gọi `join` trên thread của instance `Worker` đó. Nếu lời gọi `join` thất bại, chúng ta dùng `unwrap` để khiến Rust panic và tắt máy một cách đột ngột.
 
-Here is the error we get when we compile this code:
+Đây là lỗi chúng ta nhận được khi biên dịch đoạn mã này:
 
 ```console
 {{#include ../listings/ch21-web-server/listing-21-22/output.txt}}
 ```
 
-The error tells us we can’t call `join` because we only have a mutable borrow
-of each `worker` and `join` takes ownership of its argument. To solve this
-issue, we need to move the thread out of the `Worker` instance that owns
-`thread` so that `join` can consume the thread. One way to do this is to take
-the same approach we took in Listing 18-15. If `Worker` held an
-`Option<thread::JoinHandle<()>>`, we could call the `take` method on the
-`Option` to move the value out of the `Some` variant and leave a `None` variant
-in its place. In other words, a `Worker` that is running would have a `Some`
-variant in `thread`, and when we wanted to clean up a `Worker`, we’d replace
-`Some` with `None` so that the `Worker` wouldn’t have a thread to run.
+Lỗi cho biết chúng ta không thể gọi `join` vì chỉ có một mutable borrow của từng `worker`, trong khi `join` nhận quyền sở hữu đối số. Để giải quyết vấn đề này, chúng ta cần chuyển thread ra khỏi instance `Worker` đang sở hữu `thread`, để `join` có thể tiêu thụ thread đó. Một cách là áp dụng cách làm tương tự như trong Listing 18-15. Nếu `Worker` chứa một `Option<thread::JoinHandle<()>>`, chúng ta có thể gọi phương thức `take` trên `Option` để chuyển giá trị ra khỏi biến thể `Some` và thay nó bằng biến thể `None`. Nói cách khác, một `Worker` đang chạy sẽ có biến thể `Some` trong `thread`, và khi muốn dọn dẹp một `Worker`, chúng ta sẽ thay `Some` bằng `None` để `Worker` không còn thread nào để chạy.
 
-However, the _only_ time this would come up would be when dropping the
-`Worker`. In exchange, we’d have to deal with an
-`Option<thread::JoinHandle<()>>` anywhere we accessed `worker.thread`.
-Idiomatic Rust uses `Option` quite a bit, but when you find yourself wrapping
-something you know will always be present in an `Option` as a workaround like
-this, it’s a good idea to look for alternative approaches to make your code
-cleaner and less error-prone.
+Tuy nhiên, việc này _chỉ_ xảy ra khi drop `Worker`. Đổi lại, chúng ta sẽ phải xử lý một `Option<thread::JoinHandle<()>>` ở bất cứ nơi nào truy cập `worker.thread`.
+Rust theo phong cách idiomatic sử dụng `Option` khá nhiều, nhưng khi thấy mình phải bọc một giá trị mà bạn biết chắc luôn hiện diện trong `Option` chỉ để xử lý tình huống như thế này, bạn nên tìm các cách tiếp cận khác để mã sạch hơn và ít có khả năng xảy ra lỗi hơn.
 
-In this case, a better alternative exists: the `Vec::drain` method. It accepts
-a range parameter to specify which items to remove from the vector and returns
-an iterator of those items. Passing the `..` range syntax will remove *every*
-value from the vector.
+Trong trường hợp này, có một lựa chọn tốt hơn: phương thức `Vec::drain`. Phương thức này nhận một tham số range để chỉ định các phần tử cần xóa khỏi vector, rồi trả về một iterator chứa các phần tử đó. Truyền cú pháp range `..` sẽ xóa *mọi* giá trị khỏi vector.
 
-So, we need to update the `ThreadPool` `drop` implementation like this:
+Vì vậy, chúng ta cần cập nhật phần triển khai `ThreadPool` `drop` như sau:
 
 <Listing file-name="src/lib.rs">
 
@@ -81,30 +43,16 @@ So, we need to update the `ThreadPool` `drop` implementation like this:
 
 </Listing>
 
-This resolves the compiler error and does not require any other changes to our
-code. Note that, because drop can be called when panicking, the unwrap
-could also panic and cause a double panic, which immediately crashes the
-program and ends any cleanup in progress. This is fine for an example program,
-but it isn’t recommended for production code.
+Việc này khắc phục lỗi biên dịch và không cần thay đổi gì khác trong mã. Lưu ý rằng vì drop có thể được gọi khi đang panic, unwrap cũng có thể panic và gây ra double panic, khiến chương trình gặp sự cố ngay lập tức và dừng mọi hoạt động dọn dẹp đang diễn ra. Điều này chấp nhận được trong một chương trình ví dụ, nhưng không được khuyến nghị trong mã production.
 
-### Signaling to the Threads to Stop Listening for Jobs
+### Báo cho các thread ngừng chờ job
 
-With all the changes we’ve made, our code compiles without any warnings.
-However, the bad news is that this code doesn’t function the way we want it to
-yet. The key is the logic in the closures run by the threads of the `Worker`
-instances: At the moment, we call `join`, but that won’t shut down the threads,
-because they `loop` forever looking for jobs. If we try to drop our
-`ThreadPool` with our current implementation of `drop`, the main thread will
-block forever, waiting for the first thread to finish.
+Sau tất cả những thay đổi đã thực hiện, mã của chúng ta biên dịch mà không có cảnh báo nào.
+Tuy nhiên, đáng tiếc là mã vẫn chưa hoạt động như mong muốn. Mấu chốt nằm ở logic trong các closure do thread của các instance `Worker` chạy: Hiện tại, chúng ta gọi `join`, nhưng việc đó sẽ không tắt các thread, vì chúng `loop` mãi mãi để tìm job. Nếu thử drop `ThreadPool` với cách triển khai `drop` hiện tại, main thread sẽ bị chặn mãi mãi khi chờ thread đầu tiên hoàn tất.
 
-To fix this problem, we’ll need a change in the `ThreadPool` `drop`
-implementation and then a change in the `Worker` loop.
+Để khắc phục vấn đề này, chúng ta cần thay đổi cách triển khai `ThreadPool` `drop`, rồi thay đổi vòng lặp `Worker`.
 
-First, we’ll change the `ThreadPool` `drop` implementation to explicitly drop
-the `sender` before waiting for the threads to finish. Listing 21-23 shows the
-changes to `ThreadPool` to explicitly drop `sender`. Unlike with the thread,
-here we _do_ need to use an `Option` to be able to move `sender` out of
-`ThreadPool` with `Option::take`.
+Trước tiên, chúng ta sẽ thay đổi cách triển khai `ThreadPool` `drop` để drop `sender` một cách tường minh trước khi đợi các thread hoàn tất. Listing 21-23 cho thấy những thay đổi đối với `ThreadPool` để drop `sender` một cách tường minh. Không giống như với thread, ở đây chúng ta _cần_ dùng một `Option` để có thể chuyển `sender` ra khỏi `ThreadPool` bằng `Option::take`.
 
 <Listing number="21-23" file-name="src/lib.rs" caption="Explicitly dropping `sender` before joining the `Worker` threads">
 
@@ -114,11 +62,7 @@ here we _do_ need to use an `Option` to be able to move `sender` out of
 
 </Listing>
 
-Dropping `sender` closes the channel, which indicates no more messages will be
-sent. When that happens, all the calls to `recv` that the `Worker` instances do
-in the infinite loop will return an error. In Listing 21-24, we change the
-`Worker` loop to gracefully exit the loop in that case, which means the threads
-will finish when the `ThreadPool` `drop` implementation calls `join` on them.
+Drop `sender` sẽ đóng channel, báo hiệu rằng sẽ không còn thông điệp nào được gửi đi. Khi đó, tất cả các lời gọi `recv` mà các instance `Worker` thực hiện trong vòng lặp vô hạn sẽ trả về lỗi. Trong Listing 21-24, chúng ta thay đổi vòng lặp `Worker` để thoát một cách êm ái trong trường hợp đó. Nhờ vậy, các thread sẽ hoàn tất khi phần triển khai `ThreadPool` `drop` gọi `join` trên chúng.
 
 <Listing number="21-24" file-name="src/lib.rs" caption="Explicitly breaking out of the loop when `recv` returns an error">
 
@@ -128,8 +72,7 @@ will finish when the `ThreadPool` `drop` implementation calls `join` on them.
 
 </Listing>
 
-To see this code in action, let’s modify `main` to accept only two requests
-before gracefully shutting down the server, as shown in Listing 21-25.
+Để xem mã này hoạt động, hãy chỉnh sửa `main` để chỉ nhận hai yêu cầu rồi mới tắt server một cách êm ái, như minh họa trong Listing 21-25.
 
 <Listing number="21-25" file-name="src/main.rs" caption="Shutting down the server after serving two requests by exiting the loop">
 
@@ -139,16 +82,11 @@ before gracefully shutting down the server, as shown in Listing 21-25.
 
 </Listing>
 
-You wouldn’t want a real-world web server to shut down after serving only two
-requests. This code just demonstrates that the graceful shutdown and cleanup is
-in working order.
+Bạn sẽ không muốn một web server thực tế tắt sau khi chỉ xử lý hai yêu cầu. Đoạn mã này chỉ minh họa rằng việc tắt máy và dọn dẹp một cách êm ái đang hoạt động đúng như dự định.
 
-The `take` method is defined in the `Iterator` trait and limits the iteration
-to the first two items at most. The `ThreadPool` will go out of scope at the
-end of `main`, and the `drop` implementation will run.
+Phương thức `take` được định nghĩa trong trait `Iterator` và giới hạn số vòng lặp ở tối đa hai phần tử đầu tiên. `ThreadPool` sẽ ra khỏi phạm vi ở cuối `main`, và phần triển khai `drop` sẽ chạy.
 
-Start the server with `cargo run` and make three requests. The third request
-should error, and in your terminal, you should see output similar to this:
+Khởi động server bằng `cargo run` rồi gửi ba yêu cầu. Yêu cầu thứ ba sẽ báo lỗi, và trong terminal, bạn sẽ thấy kết quả tương tự như sau:
 
 <!-- manual-regeneration
 cd listings/ch21-web-server/listing-21-25
@@ -179,28 +117,13 @@ Shutting down worker 2
 Shutting down worker 3
 ```
 
-You might see a different ordering of `Worker` IDs and messages printed. We can
-see how this code works from the messages: `Worker` instances 0 and 3 got the
-first two requests. The server stopped accepting connections after the second
-connection, and the `Drop` implementation on `ThreadPool` starts executing
-before `Worker 3` even starts its job. Dropping the `sender` disconnects all the
-`Worker` instances and tells them to shut down. The `Worker` instances each
-print a message when they disconnect, and then the thread pool calls `join` to
-wait for each `Worker` thread to finish.
+Thứ tự các ID `Worker` và thông báo được in ra có thể khác. Qua các thông báo, chúng ta có thể thấy cách mã này hoạt động: Các instance `Worker` 0 và 3 nhận hai yêu cầu đầu tiên. Server ngừng chấp nhận kết nối sau kết nối thứ hai, và phần triển khai `Drop` trên `ThreadPool` bắt đầu thực thi trước khi `Worker 3` bắt đầu công việc. Drop `sender` ngắt kết nối tất cả các instance `Worker` và báo cho chúng biết cần tắt. Mỗi instance `Worker` in một thông báo khi ngắt kết nối, rồi thread pool gọi `join` để đợi từng thread `Worker` hoàn tất.
 
-Notice one interesting aspect of this particular execution: The `ThreadPool`
-dropped the `sender`, and before any `Worker` received an error, we tried to
-join `Worker 0`. `Worker 0` had not yet gotten an error from `recv`, so the main
-thread blocked, waiting for `Worker 0` to finish. In the meantime, `Worker 3`
-received a job and then all threads received an error. When `Worker 0` finished,
-the main thread waited for the rest of the `Worker` instances to finish. At that
-point, they had all exited their loops and stopped.
+Hãy lưu ý một điểm thú vị trong lần chạy cụ thể này: `ThreadPool` đã drop `sender`, và trước khi bất kỳ `Worker` nào nhận được lỗi, chúng ta đã thử join `Worker 0`. `Worker 0` vẫn chưa nhận được lỗi từ `recv`, nên main thread bị chặn trong khi đợi `Worker 0` hoàn tất. Trong lúc đó, `Worker 3` nhận được một job, rồi tất cả các thread đều nhận được lỗi. Khi `Worker 0` hoàn tất, main thread đợi các instance `Worker` còn lại hoàn tất. Lúc đó, tất cả chúng đã thoát khỏi vòng lặp và dừng lại.
 
-Congrats! We’ve now completed our project; we have a basic web server that uses
-a thread pool to respond asynchronously. We’re able to perform a graceful
-shutdown of the server, which cleans up all the threads in the pool.
+Chúc mừng! Chúng ta đã hoàn thành dự án; giờ đây chúng ta có một web server cơ bản sử dụng thread pool để xử lý các yêu cầu bất đồng bộ. Chúng ta có thể tắt server một cách êm ái, đồng thời dọn dẹp tất cả các thread trong pool.
 
-Here’s the full code for reference:
+Sau đây là toàn bộ mã để tham khảo:
 
 <Listing file-name="src/main.rs">
 
@@ -218,21 +141,19 @@ Here’s the full code for reference:
 
 </Listing>
 
-We could do more here! If you want to continue enhancing this project, here are
-some ideas:
+Chúng ta có thể làm nhiều hơn nữa! Nếu muốn tiếp tục cải tiến dự án này, dưới đây là một số ý tưởng:
 
-- Add more documentation to `ThreadPool` and its public methods.
-- Add tests of the library’s functionality.
-- Change calls to `unwrap` to more robust error handling.
-- Use `ThreadPool` to perform some task other than serving web requests.
-- Find a thread pool crate on [crates.io](https://crates.io/) and implement a
-  similar web server using the crate instead. Then, compare its API and
-  robustness to the thread pool we implemented.
+- Bổ sung thêm tài liệu cho `ThreadPool` và các phương thức công khai của nó.
+- Bổ sung các bài kiểm thử chức năng của thư viện.
+- Thay đổi các lệnh gọi đến `unwrap` để xử lý lỗi một cách vững chắc hơn.
+- Dùng `ThreadPool` để thực hiện một tác vụ khác ngoài việc phục vụ các yêu cầu web.
+- Tìm một crate thread pool trên [crates.io](https://crates.io/) rồi dùng crate đó để triển khai một
+  web server tương tự. Sau đó, so sánh API và độ vững chắc của nó với thread pool mà chúng ta đã triển khai.
 
-## Summary
+## Tóm tắt
 
-Well done! You’ve made it to the end of the book! We want to thank you for
-joining us on this tour of Rust. You’re now ready to implement your own Rust
-projects and help with other people’s projects. Keep in mind that there is a
-welcoming community of other Rustaceans who would love to help you with any
-challenges you encounter on your Rust journey.
+Làm tốt lắm! Bạn đã đi đến cuối cuốn sách! Chúng tôi muốn cảm ơn bạn đã
+cùng tham gia chuyến hành trình khám phá Rust này. Giờ đây, bạn đã sẵn sàng
+triển khai các dự án Rust của riêng mình và hỗ trợ các dự án của người khác. Hãy nhớ rằng
+có một cộng đồng Rustacean thân thiện luôn sẵn lòng giúp đỡ bạn vượt qua mọi thử thách
+trên hành trình khám phá Rust.

@@ -1,50 +1,32 @@
 ## Cargo Workspaces
 
-In Chapter 12, we built a package that included a binary crate and a library
-crate. As your project develops, you might find that the library crate
-continues to get bigger and you want to split your package further into
-multiple library crates. Cargo offers a feature called _workspaces_ that can
-help manage multiple related packages that are developed in tandem.
+Trong Chương 12, chúng ta đã tạo một package gồm một crate nhị phân và một crate thư viện. Khi dự án phát triển, bạn có thể thấy crate thư viện ngày càng lớn và muốn chia package thành nhiều crate thư viện hơn. Cargo cung cấp một tính năng có tên là _workspaces_ để giúp quản lý nhiều package có liên quan, được phát triển song song với nhau.
 
-### Creating a Workspace
+### Tạo một Workspace
 
-A _workspace_ is a set of packages that share the same _Cargo.lock_ and output
-directory. Let’s make a project using a workspace—we’ll use trivial code so
-that we can concentrate on the structure of the workspace. There are multiple
-ways to structure a workspace, so we'll just show one common way. We’ll have a
-workspace containing a binary and two libraries. The binary, which will provide
-the main functionality, will depend on the two libraries. One library will
-provide an `add_one` function and the other library an `add_two` function.
-These three crates will be part of the same workspace. We’ll start by creating
-a new directory for the workspace:
+Một _workspace_ là tập hợp các package dùng chung một tệp _Cargo.lock_ và thư mục đầu ra. Hãy tạo một dự án sử dụng workspace — chúng ta sẽ dùng mã đơn giản để có thể tập trung vào cấu trúc của workspace. Có nhiều cách tổ chức workspace, nên chúng ta sẽ chỉ giới thiệu một cách phổ biến. Workspace của chúng ta sẽ gồm một crate nhị phân và hai crate thư viện. Crate nhị phân, cung cấp chức năng chính, sẽ phụ thuộc vào hai crate thư viện. Một crate thư viện sẽ cung cấp hàm `add_one`, còn crate kia sẽ cung cấp hàm `add_two`. Cả ba crate này sẽ thuộc cùng một workspace. Trước tiên, hãy tạo một thư mục mới cho workspace:
 
 ```console
 $ mkdir add
 $ cd add
 ```
 
-Next, in the _add_ directory, we create the _Cargo.toml_ file that will
-configure the entire workspace. This file won’t have a `[package]` section.
-Instead, it will start with a `[workspace]` section that will allow us to add
-members to the workspace. We also make a point to use the latest and greatest
-version of Cargo’s resolver algorithm in our workspace by setting the
-`resolver` value to `"3"`:
+Tiếp theo, trong thư mục _add_, chúng ta tạo tệp _Cargo.toml_ để cấu hình toàn bộ workspace. Tệp này sẽ không có phần `[package]`. Thay vào đó, tệp sẽ bắt đầu bằng phần `[workspace]`, cho phép chúng ta thêm các thành viên vào workspace. Chúng ta cũng chủ động sử dụng phiên bản mới nhất của thuật toán phân giải của Cargo trong workspace bằng cách đặt giá trị `resolver` thành `"3"`:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Tên tệp: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-01-workspace/add/Cargo.toml}}
 ```
 
-Next, we’ll create the `adder` binary crate by running `cargo new` within the
-_add_ directory:
+Tiếp theo, chúng ta sẽ tạo crate nhị phân `adder` bằng cách chạy `cargo new` trong thư mục _add_:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-01-adder-crate/add
 remove `members = ["adder"]` from Cargo.toml
 rm -rf adder
 cargo new adder
-copy output below
+sao chép kết quả bên dưới
 -->
 
 ```console
@@ -53,16 +35,13 @@ $ cargo new adder
       Adding `adder` as member of workspace at `file:///projects/add`
 ```
 
-Running `cargo new` inside a workspace also automatically adds the newly created
-package to the `members` key in the `[workspace]` definition in the workspace
-_Cargo.toml_, like this:
+Khi chạy `cargo new` bên trong một workspace, package mới được tạo cũng sẽ tự động được thêm vào khóa `members` trong phần định nghĩa `[workspace]` của tệp _Cargo.toml_ trong workspace, như sau:
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/output-only-01-adder-crate/add/Cargo.toml}}
 ```
 
-At this point, we can build the workspace by running `cargo build`. The files
-in your _add_ directory should look like this:
+Đến đây, chúng ta có thể build workspace bằng cách chạy `cargo build`. Các tệp trong thư mục _add_ của bạn sẽ trông như sau:
 
 ```text
 ├── Cargo.lock
@@ -74,28 +53,18 @@ in your _add_ directory should look like this:
 └── target
 ```
 
-The workspace has one _target_ directory at the top level that the compiled
-artifacts will be placed into; the `adder` package doesn’t have its own
-_target_ directory. Even if we were to run `cargo build` from inside the
-_adder_ directory, the compiled artifacts would still end up in _add/target_
-rather than _add/adder/target_. Cargo structures the _target_ directory in a
-workspace like this because the crates in a workspace are meant to depend on
-each other. If each crate had its own _target_ directory, each crate would have
-to recompile each of the other crates in the workspace to place the artifacts
-in its own _target_ directory. By sharing one _target_ directory, the crates
-can avoid unnecessary rebuilding.
+Workspace có một thư mục _target_ ở cấp cao nhất để chứa các tạo phẩm đã biên dịch; package `adder` không có thư mục _target_ riêng. Ngay cả khi chạy `cargo build` từ bên trong thư mục _adder_, các tạo phẩm đã biên dịch vẫn sẽ nằm trong _add/target_ thay vì _add/adder/target_. Cargo tổ chức thư mục _target_ trong workspace theo cách này vì các crate trong workspace được thiết kế để phụ thuộc lẫn nhau. Nếu mỗi crate có thư mục _target_ riêng, mỗi crate sẽ phải biên dịch lại các crate khác trong workspace để đặt các tạo phẩm vào thư mục _target_ của riêng mình. Việc dùng chung một thư mục _target_ giúp các crate tránh phải build lại không cần thiết.
 
-### Creating the Second Package in the Workspace
+### Tạo Package Thứ Hai trong Workspace
 
-Next, let’s create another member package in the workspace and call it
-`add_one`. Generate a new library crate named `add_one`:
+Tiếp theo, hãy tạo một package thành viên khác trong workspace và đặt tên là `add_one`. Tạo một crate thư viện mới có tên `add_one`:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-02-add-one/add
 remove `"add_one"` from `members` list in Cargo.toml
 rm -rf add_one
 cargo new add_one --lib
-copy output below
+sao chép kết quả bên dưới
 -->
 
 ```console
@@ -104,16 +73,15 @@ $ cargo new add_one --lib
       Adding `add_one` as member of workspace at `file:///projects/add`
 ```
 
-The top-level _Cargo.toml_ will now include the _add_one_ path in the `members`
-list:
+Giờ đây, tệp _Cargo.toml_ cấp cao nhất sẽ bao gồm đường dẫn _add_one_ trong danh sách `members`:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Tên tệp: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/Cargo.toml}}
 ```
 
-Your _add_ directory should now have these directories and files:
+Thư mục _add_ của bạn giờ sẽ có các thư mục và tệp sau:
 
 ```text
 ├── Cargo.lock
@@ -129,30 +97,25 @@ Your _add_ directory should now have these directories and files:
 └── target
 ```
 
-In the _add_one/src/lib.rs_ file, let’s add an `add_one` function:
+Trong tệp _add_one/src/lib.rs_, hãy thêm một hàm `add_one`:
 
-<span class="filename">Filename: add_one/src/lib.rs</span>
+<span class="filename">Tên tệp: add_one/src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/add_one/src/lib.rs}}
 ```
 
-Now we can have the `adder` package with our binary depend on the `add_one`
-package that has our library. First, we’ll need to add a path dependency on
-`add_one` to _adder/Cargo.toml_.
+Giờ đây, chúng ta có thể để package `adder` chứa crate nhị phân phụ thuộc vào package `add_one` chứa thư viện. Trước tiên, chúng ta cần thêm phần phụ thuộc theo đường dẫn vào `add_one` trong _adder/Cargo.toml_.
 
-<span class="filename">Filename: adder/Cargo.toml</span>
+<span class="filename">Tên tệp: adder/Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/adder/Cargo.toml:6:7}}
 ```
 
-Cargo doesn’t assume that crates in a workspace will depend on each other, so
-we need to be explicit about the dependency relationships.
+Cargo không giả định rằng các crate trong workspace sẽ phụ thuộc lẫn nhau, vì vậy chúng ta cần khai báo rõ các mối quan hệ phụ thuộc.
 
-Next, let’s use the `add_one` function (from the `add_one` crate) in the
-`adder` crate. Open the _adder/src/main.rs_ file and change the `main`
-function to call the `add_one` function, as in Listing 14-7.
+Tiếp theo, hãy dùng hàm `add_one` (từ crate `add_one`) trong crate `adder`. Mở tệp _adder/src/main.rs_ và sửa hàm `main` để gọi hàm `add_one`, như trong Liệt kê 14-7.
 
 <Listing number="14-7" file-name="adder/src/main.rs" caption="Using the `add_one` library crate from the `adder` crate">
 
@@ -162,13 +125,12 @@ function to call the `add_one` function, as in Listing 14-7.
 
 </Listing>
 
-Let’s build the workspace by running `cargo build` in the top-level _add_
-directory!
+Hãy build workspace bằng cách chạy `cargo build` trong thư mục _add_ cấp cao nhất!
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/listing-14-07/add
 cargo build
-copy output below; the output updating script doesn't handle subdirectories in paths properly
+sao chép kết quả bên dưới; script cập nhật kết quả không xử lý đúng các thư mục con trong đường dẫn
 -->
 
 ```console
@@ -178,14 +140,12 @@ $ cargo build
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
 ```
 
-To run the binary crate from the _add_ directory, we can specify which package
-in the workspace we want to run by using the `-p` argument and the package name
-with `cargo run`:
+Để chạy crate nhị phân từ thư mục _add_, chúng ta có thể chỉ định package trong workspace muốn chạy bằng cách dùng đối số `-p` cùng với tên package bằng `cargo run`:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/listing-14-07/add
 cargo run -p adder
-copy output below; the output updating script doesn't handle subdirectories in paths properly
+sao chép kết quả bên dưới; script cập nhật kết quả không xử lý đúng các thư mục con trong đường dẫn
 -->
 
 ```console
@@ -195,47 +155,35 @@ $ cargo run -p adder
 Hello, world! 10 plus one is 11!
 ```
 
-This runs the code in _adder/src/main.rs_, which depends on the `add_one` crate.
+Lệnh này chạy mã trong _adder/src/main.rs_, vốn phụ thuộc vào crate `add_one`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="depending-on-an-external-package-in-a-workspace"></a>
 
-### Depending on an External Package
+### Phụ Thuộc vào một Package Bên Ngoài
 
-Notice that the workspace has only one _Cargo.lock_ file at the top level,
-rather than having a _Cargo.lock_ in each crate’s directory. This ensures that
-all crates are using the same version of all dependencies. If we add the `rand`
-package to the _adder/Cargo.toml_ and _add_one/Cargo.toml_ files, Cargo will
-resolve both of those to one version of `rand` and record that in the one
-_Cargo.lock_. Making all crates in the workspace use the same dependencies
-means the crates will always be compatible with each other. Let’s add the
-`rand` crate to the `[dependencies]` section in the _add_one/Cargo.toml_ file
-so that we can use the `rand` crate in the `add_one` crate:
+Lưu ý rằng workspace chỉ có một tệp _Cargo.lock_ ở cấp cao nhất, thay vì mỗi thư mục crate có một tệp _Cargo.lock_ riêng. Điều này đảm bảo tất cả các crate đều dùng cùng một phiên bản của mọi phần phụ thuộc. Nếu thêm package `rand` vào các tệp _adder/Cargo.toml_ và _add_one/Cargo.toml_, Cargo sẽ phân giải cả hai thành cùng một phiên bản của `rand` và ghi thông tin đó vào tệp _Cargo.lock_ duy nhất. Việc để tất cả crate trong workspace dùng cùng các phần phụ thuộc giúp chúng luôn tương thích với nhau. Hãy thêm crate `rand` vào phần `[dependencies]` trong tệp _add_one/Cargo.toml_ để chúng ta có thể dùng crate `rand` trong crate `add_one`:
 
-<!-- When updating the version of `rand` used, also update the version of
-`rand` used in these files so they all match:
+<!-- Khi cập nhật phiên bản `rand` được sử dụng, hãy cập nhật cả phiên bản `rand` được sử dụng trong các tệp sau để chúng đồng nhất:
 
 * ch01-01-installation.md
 * ch02-00-guessing-game-tutorial.md
 * ch07-04-bringing-paths-into-scope-with-the-use-keyword.md
 -->
 
-<span class="filename">Filename: add_one/Cargo.toml</span>
+<span class="filename">Tên tệp: add_one/Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-03-workspace-with-external-dependency/add/add_one/Cargo.toml:6:7}}
 ```
 
-We can now add `use rand;` to the _add_one/src/lib.rs_ file, and building the
-whole workspace by running `cargo build` in the _add_ directory will bring in
-and compile the `rand` crate. We will get one warning because we aren’t
-referring to the `rand` we brought into scope:
+Giờ đây, chúng ta có thể thêm `use rand;` vào tệp _add_one/src/lib.rs_. Khi build toàn bộ workspace bằng cách chạy `cargo build` trong thư mục _add_, Cargo sẽ tải về và biên dịch crate `rand`. Chúng ta sẽ nhận được một cảnh báo vì không tham chiếu đến `rand` mà chúng ta đã đưa vào phạm vi:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-03-workspace-with-external-dependency/add
 cargo build
-copy output below; the output updating script doesn't handle subdirectories in paths properly
+sao chép kết quả bên dưới; script cập nhật kết quả không xử lý đúng các thư mục con trong đường dẫn
 -->
 
 ```console
@@ -258,16 +206,12 @@ warning: `add_one` (lib) generated 1 warning (run `cargo fix --lib -p add_one` t
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.95s
 ```
 
-The top-level _Cargo.lock_ now contains information about the dependency of
-`add_one` on `rand`. However, even though `rand` is used somewhere in the
-workspace, we can’t use it in other crates in the workspace unless we add
-`rand` to their _Cargo.toml_ files as well. For example, if we add `use rand;`
-to the _adder/src/main.rs_ file for the `adder` package, we’ll get an error:
+Tệp _Cargo.lock_ cấp cao nhất giờ chứa thông tin về phần phụ thuộc của `add_one` vào `rand`. Tuy nhiên, dù `rand` được dùng ở đâu đó trong workspace, chúng ta không thể dùng nó trong các crate khác của workspace trừ khi cũng thêm `rand` vào tệp _Cargo.toml_ của chúng. Ví dụ, nếu thêm `use rand;` vào tệp _adder/src/main.rs_ của package `adder`, chúng ta sẽ gặp lỗi:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-03-use-rand/add
 cargo build
-copy output below; the output updating script doesn't handle subdirectories in paths properly
+sao chép kết quả bên dưới; script cập nhật kết quả không xử lý đúng các thư mục con trong đường dẫn
 -->
 
 ```console
@@ -281,39 +225,26 @@ error[E0432]: unresolved import `rand`
   |     ^^^^ no external crate `rand`
 ```
 
-To fix this, edit the _Cargo.toml_ file for the `adder` package and indicate
-that `rand` is a dependency for it as well. Building the `adder` package will
-add `rand` to the list of dependencies for `adder` in _Cargo.lock_, but no
-additional copies of `rand` will be downloaded. Cargo will ensure that every
-crate in every package in the workspace using the `rand` package will use the
-same version as long as they specify compatible versions of `rand`, saving us
-space and ensuring that the crates in the workspace will be compatible with
-each other.
+Để khắc phục, hãy chỉnh sửa tệp _Cargo.toml_ của package `adder` và khai báo rằng `rand` cũng là một phần phụ thuộc của package đó. Việc build package `adder` sẽ thêm `rand` vào danh sách phần phụ thuộc của `adder` trong _Cargo.lock_, nhưng sẽ không tải thêm bản sao nào của `rand`. Cargo sẽ đảm bảo mọi crate trong mọi package của workspace có sử dụng package `rand` đều dùng cùng một phiên bản, miễn là chúng khai báo các phiên bản `rand` tương thích. Nhờ vậy, chúng ta tiết kiệm dung lượng và đảm bảo các crate trong workspace tương thích với nhau.
 
-If crates in the workspace specify incompatible versions of the same
-dependency, Cargo will resolve each of them but will still try to resolve as
-few versions as possible.
+Nếu các crate trong workspace khai báo những phiên bản không tương thích của cùng một phần phụ thuộc, Cargo sẽ phân giải từng phiên bản nhưng vẫn cố gắng dùng số phiên bản ít nhất có thể.
 
-### Adding a Test to a Workspace
+### Thêm Bài Kiểm Tra vào Workspace
 
-For another enhancement, let’s add a test of the `add_one::add_one` function
-within the `add_one` crate:
+Để cải thiện thêm, hãy thêm một bài kiểm tra cho hàm `add_one::add_one` trong crate `add_one`:
 
-<span class="filename">Filename: add_one/src/lib.rs</span>
+<span class="filename">Tên tệp: add_one/src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add/add_one/src/lib.rs}}
 ```
 
-Now run `cargo test` in the top-level _add_ directory. Running `cargo test` in
-a workspace structured like this one will run the tests for all the crates in
-the workspace:
+Giờ hãy chạy `cargo test` trong thư mục _add_ cấp cao nhất. Khi chạy `cargo test` trong một workspace có cấu trúc như thế này, Cargo sẽ chạy các bài kiểm tra cho tất cả crate trong workspace:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add
 cargo test
-copy output below; the output updating script doesn't handle subdirectories in
-paths properly
+sao chép kết quả bên dưới; script cập nhật kết quả không xử lý đúng các thư mục con trong đường dẫn
 -->
 
 ```console
@@ -341,14 +272,14 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-The first section of the output shows that the `it_works` test in the `add_one`
-crate passed. The next section shows that zero tests were found in the `adder`
-crate, and then the last section shows that zero documentation tests were found
-in the `add_one` crate.
+Phần đầu tiên của đầu ra cho thấy bài kiểm thử `it_works` trong
+crate `add_one` đã chạy thành công. Phần tiếp theo cho thấy không tìm thấy bài kiểm thử nào trong
+crate `adder`, rồi phần cuối cùng cho thấy không tìm thấy bài kiểm thử tài liệu nào
+trong crate `add_one`.
 
-We can also run tests for one particular crate in a workspace from the
-top-level directory by using the `-p` flag and specifying the name of the crate
-we want to test:
+Chúng ta cũng có thể chạy bài kiểm thử cho một crate cụ thể trong workspace từ
+thư mục cấp cao nhất bằng cách sử dụng flag `-p` và chỉ định tên crate
+mà chúng ta muốn kiểm thử:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add
@@ -373,19 +304,19 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-This output shows `cargo test` only ran the tests for the `add_one` crate and
-didn’t run the `adder` crate tests.
+Đầu ra này cho thấy `cargo test` chỉ chạy các bài kiểm thử cho crate `add_one` và
+không chạy các bài kiểm thử của crate `adder`.
 
-If you publish the crates in the workspace to
-[crates.io](https://crates.io/)<!-- ignore -->, each crate in the workspace
-will need to be published separately. Like `cargo test`, we can publish a
-particular crate in our workspace by using the `-p` flag and specifying the
-name of the crate we want to publish.
+Nếu bạn phát hành các crate trong workspace lên
+[crates.io](https://crates.io/)<!-- ignore -->, bạn sẽ cần phát hành riêng
+từng crate trong workspace. Giống như `cargo test`, chúng ta có thể phát hành một
+crate cụ thể trong workspace bằng cách sử dụng flag `-p` và chỉ định tên
+crate mà chúng ta muốn phát hành.
 
-For additional practice, add an `add_two` crate to this workspace in a similar
-way as the `add_one` crate!
+Để luyện tập thêm, hãy thêm một crate `add_two` vào workspace này theo cách tương tự
+như crate `add_one`!
 
-As your project grows, consider using a workspace: It enables you to work with
-smaller, easier-to-understand components than one big blob of code.
-Furthermore, keeping the crates in a workspace can make coordination between
-crates easier if they are often changed at the same time.
+Khi dự án phát triển, hãy cân nhắc sử dụng workspace: Nó cho phép bạn làm việc với
+các thành phần nhỏ hơn, dễ hiểu hơn thay vì một khối mã lớn.
+Ngoài ra, việc giữ các crate trong một workspace có thể giúp việc phối hợp giữa
+các crate dễ dàng hơn nếu chúng thường được thay đổi cùng lúc.

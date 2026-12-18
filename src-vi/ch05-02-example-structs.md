@@ -1,13 +1,8 @@
-## An Example Program Using Structs
+## Một chương trình ví dụ sử dụng struct
 
-To understand when we might want to use structs, let’s write a program that
-calculates the area of a rectangle. We’ll start by using single variables and
-then refactor the program until we’re using structs instead.
+Để hiểu khi nào chúng ta có thể muốn sử dụng struct, hãy viết một chương trình tính diện tích hình chữ nhật. Trước tiên, chúng ta sẽ dùng các biến riêng lẻ, sau đó tái cấu trúc chương trình cho đến khi dùng struct.
 
-Let’s make a new binary project with Cargo called _rectangles_ that will take
-the width and height of a rectangle specified in pixels and calculate the area
-of the rectangle. Listing 5-8 shows a short program with one way of doing
-exactly that in our project’s _src/main.rs_.
+Hãy tạo một dự án binary mới bằng Cargo có tên _rectangles_. Chương trình sẽ nhận chiều rộng và chiều cao của hình chữ nhật, tính bằng pixel, rồi tính diện tích hình chữ nhật đó. Listing 5-8 trình bày một chương trình ngắn thực hiện chính xác việc này trong tệp _src/main.rs_ của dự án.
 
 <Listing number="5-8" file-name="src/main.rs" caption="Calculating the area of a rectangle specified by separate width and height variables">
 
@@ -17,32 +12,25 @@ exactly that in our project’s _src/main.rs_.
 
 </Listing>
 
-Now, run this program using `cargo run`:
+Bây giờ, hãy chạy chương trình này bằng `cargo run`:
 
 ```console
 {{#include ../listings/ch05-using-structs-to-structure-related-data/listing-05-08/output.txt}}
 ```
 
-This code succeeds in figuring out the area of the rectangle by calling the
-`area` function with each dimension, but we can do more to make this code clear
-and readable.
+Đoạn mã này tính được diện tích hình chữ nhật bằng cách gọi hàm `area` với từng kích thước, nhưng chúng ta có thể làm cho mã rõ ràng và dễ đọc hơn nữa.
 
-The issue with this code is evident in the signature of `area`:
+Vấn đề của đoạn mã này thể hiện rõ trong phần signature của `area`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-08/src/main.rs:here}}
 ```
 
-The `area` function is supposed to calculate the area of one rectangle, but the
-function we wrote has two parameters, and it’s not clear anywhere in our
-program that the parameters are related. It would be more readable and more
-manageable to group width and height together. We’ve already discussed one way
-we might do that in [“The Tuple Type”][the-tuple-type]<!-- ignore --> section
-of Chapter 3: by using tuples.
+Hàm `area` được cho là tính diện tích của một hình chữ nhật, nhưng hàm chúng ta viết lại có hai tham số, và trong chương trình không có chỗ nào cho thấy các tham số này có liên quan với nhau. Việc nhóm chiều rộng và chiều cao lại với nhau sẽ giúp mã dễ đọc và dễ quản lý hơn. Chúng ta đã tìm hiểu một cách để làm điều đó trong phần [“Kiểu tuple”][the-tuple-type]<!-- ignore --> ở Chương 3: sử dụng tuple.
 
-### Refactoring with Tuples
+### Tái cấu trúc bằng tuple
 
-Listing 5-9 shows another version of our program that uses tuples.
+Listing 5-9 trình bày một phiên bản khác của chương trình sử dụng tuple.
 
 <Listing number="5-9" file-name="src/main.rs" caption="Specifying the width and height of the rectangle with a tuple">
 
@@ -52,27 +40,17 @@ Listing 5-9 shows another version of our program that uses tuples.
 
 </Listing>
 
-In one way, this program is better. Tuples let us add a bit of structure, and
-we’re now passing just one argument. But in another way, this version is less
-clear: Tuples don’t name their elements, so we have to index into the parts of
-the tuple, making our calculation less obvious.
+Ở một khía cạnh, chương trình này tốt hơn. Tuple giúp chúng ta tạo thêm một chút cấu trúc, và giờ đây chúng ta chỉ truyền một đối số. Nhưng ở khía cạnh khác, phiên bản này lại kém rõ ràng hơn: Tuple không đặt tên cho các phần tử, vì vậy chúng ta phải truy cập các phần của tuple bằng chỉ mục, khiến phép tính khó hiểu hơn.
 
-Mixing up the width and height wouldn’t matter for the area calculation, but if
-we want to draw the rectangle on the screen, it would matter! We would have to
-keep in mind that `width` is the tuple index `0` and `height` is the tuple
-index `1`. This would be even harder for someone else to figure out and keep in
-mind if they were to use our code. Because we haven’t conveyed the meaning of
-our data in our code, it’s now easier to introduce errors.
+Việc nhầm lẫn chiều rộng với chiều cao không ảnh hưởng đến phép tính diện tích, nhưng sẽ thành vấn đề nếu chúng ta muốn vẽ hình chữ nhật lên màn hình! Chúng ta sẽ phải nhớ rằng `width` là chỉ mục `0` của tuple, còn `height` là chỉ mục `1`. Người khác sẽ càng khó hiểu và ghi nhớ điều này hơn nếu họ sử dụng mã của chúng ta. Vì chưa thể hiện ý nghĩa của dữ liệu trong mã, nên giờ đây chúng ta dễ đưa lỗi vào hơn.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="refactoring-with-structs-adding-more-meaning"></a>
 
-### Refactoring with Structs
+### Tái cấu trúc bằng struct
 
-We use structs to add meaning by labeling the data. We can transform the tuple
-we’re using into a struct with a name for the whole as well as names for the
-parts, as shown in Listing 5-10.
+Chúng ta dùng struct để bổ sung ý nghĩa bằng cách đặt tên cho dữ liệu. Ta có thể chuyển tuple đang sử dụng thành một struct có tên cho toàn bộ giá trị cũng như tên cho từng phần, như minh họa trong Listing 5-10.
 
 <Listing number="5-10" file-name="src/main.rs" caption="Defining a `Rectangle` struct">
 
@@ -82,37 +60,19 @@ parts, as shown in Listing 5-10.
 
 </Listing>
 
-Here, we’ve defined a struct and named it `Rectangle`. Inside the curly
-brackets, we defined the fields as `width` and `height`, both of which have
-type `u32`. Then, in `main`, we created a particular instance of `Rectangle`
-that has a width of `30` and a height of `50`.
+Ở đây, chúng ta đã định nghĩa một struct có tên là `Rectangle`. Bên trong dấu ngoặc nhọn, chúng ta định nghĩa các field là `width` và `height`, cả hai đều có kiểu `u32`. Sau đó, trong `main`, chúng ta tạo một instance cụ thể của `Rectangle` có chiều rộng là `30` và chiều cao là `50`.
 
-Our `area` function is now defined with one parameter, which we’ve named
-`rectangle`, whose type is an immutable borrow of a struct `Rectangle`
-instance. As mentioned in Chapter 4, we want to borrow the struct rather than
-take ownership of it. This way, `main` retains its ownership and can continue
-using `rect1`, which is the reason we use the `&` in the function signature and
-where we call the function.
+Giờ đây, hàm `area` được định nghĩa với một tham số tên là `rectangle`, có kiểu là một immutable borrow của instance struct `Rectangle`. Như đã đề cập ở Chương 4, chúng ta muốn borrow struct thay vì lấy ownership của nó. Bằng cách này, `main` giữ nguyên ownership và có thể tiếp tục sử dụng `rect1`, đó là lý do chúng ta dùng `&` trong function signature và khi gọi hàm.
 
-The `area` function accesses the `width` and `height` fields of the `Rectangle`
-instance (note that accessing fields of a borrowed struct instance does not
-move the field values, which is why you often see borrows of structs). Our
-function signature for `area` now says exactly what we mean: Calculate the area
-of `Rectangle`, using its `width` and `height` fields. This conveys that the
-width and height are related to each other, and it gives descriptive names to
-the values rather than using the tuple index values of `0` and `1`. This is a
-win for clarity.
+Hàm `area` truy cập các field `width` và `height` của instance `Rectangle` (lưu ý rằng việc truy cập các field của một borrowed struct instance không di chuyển giá trị của field, đó là lý do bạn thường thấy các struct được borrow). Function signature của `area` giờ đây thể hiện chính xác ý định của chúng ta: Tính diện tích của `Rectangle`, sử dụng các field `width` và `height` của nó. Điều này cho thấy chiều rộng và chiều cao có liên quan với nhau, đồng thời đặt tên mô tả cho các giá trị thay vì dùng chỉ mục tuple `0` và `1`. Đây là một cải tiến giúp mã rõ ràng hơn.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="adding-useful-functionality-with-derived-traits"></a>
 
-### Adding Functionality with Derived Traits
+### Bổ sung chức năng bằng derived trait
 
-It’d be useful to be able to print an instance of `Rectangle` while we’re
-debugging our program and see the values for all its fields. Listing 5-11 tries
-using the [`println!` macro][println]<!-- ignore --> as we have used in
-previous chapters. This won’t work, however.
+Khi debug chương trình, sẽ rất hữu ích nếu có thể in một instance của `Rectangle` để xem giá trị của tất cả các field. Listing 5-11 thử sử dụng macro [`println!`][println]<!-- ignore --> như chúng ta đã dùng trong các chương trước. Tuy nhiên, cách này sẽ không hoạt động.
 
 <Listing number="5-11" file-name="src/main.rs" caption="Attempting to print a `Rectangle` instance">
 
@@ -122,51 +82,36 @@ previous chapters. This won’t work, however.
 
 </Listing>
 
-When we compile this code, we get an error with this core message:
+Khi biên dịch đoạn mã này, chúng ta nhận được lỗi với thông điệp chính như sau:
 
 ```text
 {{#include ../listings/ch05-using-structs-to-structure-related-data/listing-05-11/output.txt:3}}
 ```
 
-The `println!` macro can do many kinds of formatting, and by default, the curly
-brackets tell `println!` to use formatting known as `Display`: output intended
-for direct end user consumption. The primitive types we’ve seen so far
-implement `Display` by default because there’s only one way you’d want to show
-a `1` or any other primitive type to a user. But with structs, the way
-`println!` should format the output is less clear because there are more
-display possibilities: Do you want commas or not? Do you want to print the
-curly brackets? Should all the fields be shown? Due to this ambiguity, Rust
-doesn’t try to guess what we want, and structs don’t have a provided
-implementation of `Display` to use with `println!` and the `{}` placeholder.
+Macro `println!` có thể định dạng theo nhiều cách, và theo mặc định, dấu ngoặc nhọn cho `println!` biết hãy sử dụng định dạng có tên là `Display`: đầu ra dành cho người dùng cuối. Các kiểu nguyên thủy mà chúng ta đã thấy cho đến nay mặc định triển khai `Display`, vì chỉ có một cách để hiển thị `1` hoặc bất kỳ kiểu nguyên thủy nào khác cho người dùng. Nhưng với struct, cách `println!` nên định dạng đầu ra không rõ ràng bằng, vì có nhiều cách hiển thị: Có dùng dấu phẩy hay không? Có in dấu ngoặc nhọn không? Có hiển thị tất cả các field không? Vì sự mơ hồ này, Rust không đoán xem chúng ta muốn gì, và struct không được cung cấp sẵn một triển khai của `Display` để dùng với `println!` và placeholder `{}`.
 
-If we continue reading the errors, we’ll find this helpful note:
+Nếu đọc tiếp phần lỗi, chúng ta sẽ thấy gợi ý hữu ích sau:
 
 ```text
 {{#include ../listings/ch05-using-structs-to-structure-related-data/listing-05-11/output.txt:9:10}}
 ```
 
-Let’s try it! The `println!` macro call will now look like `println!("rect1 is
-{rect1:?}");`. Putting the specifier `:?` inside the curly brackets tells
-`println!` we want to use an output format called `Debug`. The `Debug` trait
-enables us to print our struct in a way that is useful for developers so that
-we can see its value while we’re debugging our code.
+Hãy thử xem! Lần này, lời gọi macro `println!` sẽ trông như sau: `println!("rect1 is
+{rect1:?}");`. Putting the specifier `:?` bên trong dấu ngoặc nhọn cho `println!` biết chúng ta muốn dùng định dạng đầu ra có tên là `Debug`. Trait `Debug` cho phép in struct theo cách hữu ích cho developer, nhờ đó chúng ta có thể xem giá trị của nó khi debug mã.
 
-Compile the code with this change. Drat! We still get an error:
+Hãy biên dịch mã sau khi thay đổi. Ôi không! Chúng ta vẫn gặp lỗi:
 
 ```text
 {{#include ../listings/ch05-using-structs-to-structure-related-data/output-only-01-debug/output.txt:3}}
 ```
 
-But again, the compiler gives us a helpful note:
+Nhưng lần này, compiler lại đưa ra một gợi ý hữu ích:
 
 ```text
 {{#include ../listings/ch05-using-structs-to-structure-related-data/output-only-01-debug/output.txt:9:10}}
 ```
 
-Rust _does_ include functionality to print out debugging information, but we
-have to explicitly opt in to make that functionality available for our struct.
-To do that, we add the outer attribute `#[derive(Debug)]` just before the
-struct definition, as shown in Listing 5-12.
+Rust _có_ chức năng in thông tin debug, nhưng chúng ta phải chủ động bật chức năng đó cho struct. Để làm vậy, hãy thêm outer attribute `#[derive(Debug)]` ngay trước định nghĩa struct, như minh họa trong Listing 5-12.
 
 <Listing number="5-12" file-name="src/main.rs" caption="Adding the attribute to derive the `Debug` trait and printing the `Rectangle` instance using debug formatting">
 
@@ -176,73 +121,45 @@ struct definition, as shown in Listing 5-12.
 
 </Listing>
 
-Now when we run the program, we won’t get any errors, and we’ll see the
-following output:
+Giờ đây, khi chạy chương trình, chúng ta sẽ không gặp lỗi nào và sẽ thấy đầu ra sau:
 
 ```console
 {{#include ../listings/ch05-using-structs-to-structure-related-data/listing-05-12/output.txt}}
 ```
 
-Nice! It’s not the prettiest output, but it shows the values of all the fields
-for this instance, which would definitely help during debugging. When we have
-larger structs, it’s useful to have output that’s a bit easier to read; in
-those cases, we can use `{:#?}` instead of `{:?}` in the `println!` string. In
-this example, using the `{:#?}` style will output the following:
+Tuyệt! Đầu ra không đẹp mắt lắm, nhưng nó hiển thị giá trị của tất cả các field trong instance này, chắc chắn sẽ hữu ích khi debug. Với những struct lớn hơn, đầu ra dễ đọc hơn một chút sẽ hữu ích; trong những trường hợp đó, chúng ta có thể dùng `{:#?}` thay vì `{:?}` trong chuỗi `println!`. Trong ví dụ này, dùng kiểu `{:#?}` sẽ cho ra kết quả sau:
 
 ```console
 {{#include ../listings/ch05-using-structs-to-structure-related-data/output-only-02-pretty-debug/output.txt}}
 ```
 
-Another way to print out a value using the `Debug` format is to use the [`dbg!`
-macro][dbg]<!-- ignore -->, which takes ownership of an expression (as opposed
-to `println!`, which takes a reference), prints the file and line number of
-where that `dbg!` macro call occurs in your code along with the resultant value
-of that expression, and returns ownership of the value.
+Một cách khác để in giá trị bằng định dạng `Debug` là dùng macro [`dbg!`
+][dbg]<!-- ignore -->. Macro này lấy ownership của một biểu thức (khác với `println!`, vốn nhận một reference), in ra tên tệp và số dòng nơi lời gọi macro `dbg!` xuất hiện trong mã cùng với giá trị thu được của biểu thức đó, rồi trả lại ownership của giá trị.
 
-> Note: Calling the `dbg!` macro prints to the standard error console stream
-> (`stderr`), as opposed to `println!`, which prints to the standard output
-> console stream (`stdout`). We’ll talk more about `stderr` and `stdout` in the
-> [“Redirecting Errors to Standard Error” section in Chapter
+> Lưu ý: Gọi macro `dbg!` sẽ in ra luồng console standard error
+> (`stderr`), trái với `println!`, vốn in ra luồng console standard output
+> (`stdout`). Chúng ta sẽ tìm hiểu thêm về `stderr` và `stdout` trong phần
+> [“Chuyển lỗi sang standard error” ở Chương
 > 12][err]<!-- ignore -->.
 
-Here’s an example where we’re interested in the value that gets assigned to the
-`width` field, as well as the value of the whole struct in `rect1`:
+Dưới đây là ví dụ khi chúng ta muốn xem giá trị được gán cho field `width`, cũng như giá trị của toàn bộ struct trong `rect1`:
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/no-listing-05-dbg-macro/src/main.rs}}
 ```
 
-We can put `dbg!` around the expression `30 * scale` and, because `dbg!`
-returns ownership of the expression’s value, the `width` field will get the
-same value as if we didn’t have the `dbg!` call there. We don’t want `dbg!` to
-take ownership of `rect1`, so we use a reference to `rect1` in the next call.
-Here’s what the output of this example looks like:
+Chúng ta có thể đặt `dbg!` quanh biểu thức `30 * scale`. Vì `dbg!` trả lại ownership của giá trị biểu thức, field `width` sẽ nhận cùng giá trị như khi không có lời gọi `dbg!` ở đó. Chúng ta không muốn `dbg!` lấy ownership của `rect1`, vì vậy ở lời gọi tiếp theo, chúng ta dùng reference đến `rect1`. Đầu ra của ví dụ này như sau:
 
 ```console
 {{#include ../listings/ch05-using-structs-to-structure-related-data/no-listing-05-dbg-macro/output.txt}}
 ```
 
-We can see the first bit of output came from _src/main.rs_ line 10 where we’re
-debugging the expression `30 * scale`, and its resultant value is `60` (the
-`Debug` formatting implemented for integers is to print only their value). The
-`dbg!` call on line 14 of _src/main.rs_ outputs the value of `&rect1`, which is
-the `Rectangle` struct. This output uses the pretty `Debug` formatting of the
-`Rectangle` type. The `dbg!` macro can be really helpful when you’re trying to
-figure out what your code is doing!
+Chúng ta thấy phần đầu tiên của đầu ra đến từ dòng 10 trong _src/main.rs_, nơi chúng ta debug biểu thức `30 * scale`; giá trị thu được là `60` (định dạng `Debug` được triển khai cho số nguyên chỉ in ra giá trị của chúng). Lời gọi `dbg!` ở dòng 14 của _src/main.rs_ in ra giá trị của `&rect1`, tức struct `Rectangle`. Đầu ra này sử dụng định dạng `Debug` dễ đọc của kiểu `Rectangle`. Macro `dbg!` có thể rất hữu ích khi bạn đang tìm hiểu xem mã của mình đang thực hiện điều gì!
 
-In addition to the `Debug` trait, Rust has provided a number of traits for us
-to use with the `derive` attribute that can add useful behavior to our custom
-types. Those traits and their behaviors are listed in [Appendix C][app-c]<!--
-ignore -->. We’ll cover how to implement these traits with custom behavior as
-well as how to create your own traits in Chapter 10. There are also many
-attributes other than `derive`; for more information, see [the “Attributes”
-section of the Rust Reference][attributes].
+Ngoài trait `Debug`, Rust còn cung cấp một số trait để chúng ta sử dụng cùng với attribute `derive`, giúp bổ sung những hành vi hữu ích cho các kiểu dữ liệu tùy chỉnh. Các trait đó và hành vi của chúng được liệt kê trong [Phụ lục C][app-c]<!--
+ignore -->. Trong Chương 10, chúng ta sẽ tìm hiểu cách triển khai các trait này với hành vi tùy chỉnh, cũng như cách tạo trait của riêng mình. Ngoài `derive`, còn có nhiều attribute khác; để biết thêm thông tin, hãy xem [phần “Attributes” trong Rust Reference][attributes].
 
-Our `area` function is very specific: It only computes the area of rectangles.
-It would be helpful to tie this behavior more closely to our `Rectangle` struct
-because it won’t work with any other type. Let’s look at how we can continue to
-refactor this code by turning the `area` function into an `area` method
-defined on our `Rectangle` type.
+Hàm `area` của chúng ta có chức năng rất cụ thể: chỉ tính diện tích hình chữ nhật. Sẽ hữu ích hơn nếu gắn hành vi này chặt chẽ hơn với struct `Rectangle` của chúng ta, vì hàm này không hoạt động với bất kỳ kiểu nào khác. Hãy xem cách tiếp tục tái cấu trúc đoạn mã này bằng cách chuyển hàm `area` thành một method `area` được định nghĩa trên kiểu `Rectangle` của chúng ta.
 
 [the-tuple-type]: ch03-02-data-types.html#the-tuple-type
 [app-c]: appendix-03-derivable-traits.md

@@ -1,32 +1,14 @@
-## Running Code on Cleanup with the `Drop` Trait
+## Chạy mã khi dọn dẹp với trait `Drop`
 
-The second trait important to the smart pointer pattern is `Drop`, which lets
-you customize what happens when a value is about to go out of scope. You can
-provide an implementation for the `Drop` trait on any type, and that code can
-be used to release resources like files or network connections.
+Trait thứ hai quan trọng trong mẫu smart pointer là `Drop`, cho phép bạn tùy chỉnh những gì xảy ra khi một giá trị sắp ra khỏi phạm vi. Bạn có thể cung cấp phần triển khai trait `Drop` cho bất kỳ kiểu nào, và mã đó có thể được dùng để giải phóng tài nguyên như tệp hoặc kết nối mạng.
 
-We’re introducing `Drop` in the context of smart pointers because the
-functionality of the `Drop` trait is almost always used when implementing a
-smart pointer. For example, when a `Box<T>` is dropped, it will deallocate the
-space on the heap that the box points to.
+Chúng ta giới thiệu `Drop` trong ngữ cảnh smart pointer vì chức năng của trait `Drop` gần như luôn được dùng khi triển khai smart pointer. Ví dụ, khi một `Box<T>` bị hủy, nó sẽ giải phóng vùng nhớ trên heap mà box trỏ tới.
 
-In some languages, for some types, the programmer must call code to free memory
-or resources every time they finish using an instance of those types. Examples
-include file handles, sockets, and locks. If the programmer forgets, the system
-might become overloaded and crash. In Rust, you can specify that a particular
-bit of code be run whenever a value goes out of scope, and the compiler will
-insert this code automatically. As a result, you don’t need to be careful about
-placing cleanup code everywhere in a program that an instance of a particular
-type is finished with—you still won’t leak resources!
+Trong một số ngôn ngữ, với một số kiểu dữ liệu, lập trình viên phải gọi mã để giải phóng bộ nhớ hoặc tài nguyên mỗi khi dùng xong một instance của các kiểu đó. Ví dụ gồm có file handle, socket và lock. Nếu lập trình viên quên, hệ thống có thể bị quá tải và gặp sự cố. Trong Rust, bạn có thể chỉ định một đoạn mã sẽ chạy mỗi khi một giá trị ra khỏi phạm vi, và compiler sẽ tự động chèn đoạn mã này. Nhờ đó, bạn không cần cẩn thận đặt mã dọn dẹp ở mọi nơi trong chương trình mà một instance của kiểu cụ thể được dùng xong—bạn vẫn sẽ không làm rò rỉ tài nguyên!
 
-You specify the code to run when a value goes out of scope by implementing the
-`Drop` trait. The `Drop` trait requires you to implement one method named
-`drop` that takes a mutable reference to `self`. To see when Rust calls `drop`,
-let’s implement `drop` with `println!` statements for now.
+Bạn chỉ định mã sẽ chạy khi một giá trị ra khỏi phạm vi bằng cách triển khai trait `Drop`. Trait `Drop` yêu cầu bạn triển khai một method có tên là `drop`, nhận tham chiếu có thể thay đổi tới `self`. Để xem khi nào Rust gọi `drop`, trước tiên hãy triển khai `drop` với các câu lệnh `println!`.
 
-Listing 15-14 shows a `CustomSmartPointer` struct whose only custom
-functionality is that it will print `Dropping CustomSmartPointer!` when the
-instance goes out of scope, to show when Rust runs the `drop` method.
+Listing 15-14 cho thấy một struct `CustomSmartPointer` có chức năng tùy chỉnh duy nhất là in ra `Dropping CustomSmartPointer!` khi instance ra khỏi phạm vi, nhằm cho thấy khi nào Rust chạy method `drop`.
 
 <Listing number="15-14" file-name="src/main.rs" caption="A `CustomSmartPointer` struct that implements the `Drop` trait where we would put our cleanup code">
 
@@ -36,48 +18,25 @@ instance goes out of scope, to show when Rust runs the `drop` method.
 
 </Listing>
 
-The `Drop` trait is included in the prelude, so we don’t need to bring it into
-scope. We implement the `Drop` trait on `CustomSmartPointer` and provide an
-implementation for the `drop` method that calls `println!`. The body of the
-`drop` method is where you would place any logic that you wanted to run when an
-instance of your type goes out of scope. We’re printing some text here to
-demonstrate visually when Rust will call `drop`.
+Trait `Drop` nằm trong prelude, nên chúng ta không cần đưa nó vào phạm vi. Chúng ta triển khai trait `Drop` cho `CustomSmartPointer` và cung cấp phần triển khai cho method `drop`, method này gọi `println!`. Phần thân của method `drop` là nơi bạn đặt mọi logic muốn chạy khi một instance thuộc kiểu của mình ra khỏi phạm vi. Ở đây, chúng ta in một đoạn văn bản để minh họa trực quan khi nào Rust gọi `drop`.
 
-In `main`, we create two instances of `CustomSmartPointer` and then print
-`CustomSmartPointers created`. At the end of `main`, our instances of
-`CustomSmartPointer` will go out of scope, and Rust will call the code we put
-in the `drop` method, printing our final message. Note that we didn’t need to
-call the `drop` method explicitly.
+Trong `main`, chúng ta tạo hai instance của `CustomSmartPointer`, rồi in `CustomSmartPointers created`. Cuối `main`, các instance `CustomSmartPointer` của chúng ta sẽ ra khỏi phạm vi và Rust sẽ gọi mã mà chúng ta đặt trong method `drop`, qua đó in ra thông báo cuối cùng. Lưu ý rằng chúng ta không cần gọi method `drop` một cách tường minh.
 
-When we run this program, we’ll see the following output:
+Khi chạy chương trình này, chúng ta sẽ thấy kết quả sau:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-14/output.txt}}
 ```
 
-Rust automatically called `drop` for us when our instances went out of scope,
-calling the code we specified. Variables are dropped in the reverse order of
-their creation, so `d` was dropped before `c`. This example’s purpose is to
-give you a visual guide to how the `drop` method works; usually you would
-specify the cleanup code that your type needs to run rather than a print
-message.
+Rust tự động gọi `drop` cho chúng ta khi các instance ra khỏi phạm vi, và chạy đoạn mã mà chúng ta đã chỉ định. Các biến bị hủy theo thứ tự ngược với thứ tự tạo ra, nên `d` bị hủy trước `c`. Mục đích của ví dụ này là giúp bạn hình dung cách hoạt động của method `drop`; thông thường, bạn sẽ chỉ định mã dọn dẹp mà kiểu dữ liệu của mình cần chạy, thay vì in thông báo.
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Đừng xóa, nếu không liên kết có thể bị hỏng. -->
 
 <a id="dropping-a-value-early-with-std-mem-drop"></a>
 
-Unfortunately, it’s not straightforward to disable the automatic `drop`
-functionality. Disabling `drop` isn’t usually necessary; the whole point of the
-`Drop` trait is that it’s taken care of automatically. Occasionally, however,
-you might want to clean up a value early. One example is when using smart
-pointers that manage locks: You might want to force the `drop` method that
-releases the lock so that other code in the same scope can acquire the lock.
-Rust doesn’t let you call the `Drop` trait’s `drop` method manually; instead,
-you have to call the `std::mem::drop` function provided by the standard library
-if you want to force a value to be dropped before the end of its scope.
+Rất tiếc, không có cách đơn giản để tắt chức năng `drop` tự động. Thông thường, không cần tắt `drop`; mục đích của trait `Drop` chính là để việc đó được xử lý tự động. Tuy nhiên, đôi khi bạn có thể muốn dọn dẹp một giá trị sớm. Một ví dụ là khi dùng smart pointer quản lý lock: Bạn có thể muốn buộc method `drop` chạy để giải phóng lock, nhờ đó mã khác trong cùng phạm vi có thể lấy lock. Rust không cho phép bạn gọi thủ công method `drop` của trait `Drop`; thay vào đó, nếu muốn buộc một giá trị bị hủy trước khi kết thúc phạm vi, bạn phải gọi hàm `std::mem::drop` do thư viện chuẩn cung cấp.
 
-Trying to call the `Drop` trait’s `drop` method manually by modifying the
-`main` function from Listing 15-14 won’t work, as shown in Listing 15-15.
+Cố gọi thủ công method `drop` của trait `Drop` bằng cách sửa đổi hàm `main` trong Listing 15-14 sẽ không có tác dụng, như thể hiện trong Listing 15-15.
 
 <Listing number="15-15" file-name="src/main.rs" caption="Attempting to call the `drop` method from the `Drop` trait manually to clean up early">
 
@@ -87,30 +46,19 @@ Trying to call the `Drop` trait’s `drop` method manually by modifying the
 
 </Listing>
 
-When we try to compile this code, we’ll get this error:
+Khi thử biên dịch mã này, chúng ta sẽ nhận được lỗi sau:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-15/output.txt}}
 ```
 
-This error message states that we’re not allowed to explicitly call `drop`. The
-error message uses the term _destructor_, which is the general programming term
-for a function that cleans up an instance. A _destructor_ is analogous to a
-_constructor_, which creates an instance. The `drop` function in Rust is one
-particular destructor.
+Thông báo lỗi cho biết chúng ta không được phép gọi tường minh `drop`. Thông báo lỗi dùng thuật ngữ _destructor_, là thuật ngữ lập trình chung chỉ một hàm dọn dẹp một instance. _Destructor_ tương tự như _constructor_, vốn tạo ra một instance. Hàm `drop` trong Rust là một loại destructor cụ thể.
 
-Rust doesn’t let us call `drop` explicitly, because Rust would still
-automatically call `drop` on the value at the end of `main`. This would cause a
-double free error because Rust would be trying to clean up the same value twice.
+Rust không cho phép chúng ta gọi tường minh `drop`, vì Rust vẫn sẽ tự động gọi `drop` trên giá trị đó khi kết thúc `main`. Điều này sẽ gây ra lỗi giải phóng hai lần, vì Rust sẽ cố dọn dẹp cùng một giá trị hai lần.
 
-We can’t disable the automatic insertion of `drop` when a value goes out of
-scope, and we can’t call the `drop` method explicitly. So, if we need to force
-a value to be cleaned up early, we use the `std::mem::drop` function.
+Chúng ta không thể tắt việc tự động chèn `drop` khi một giá trị ra khỏi phạm vi, cũng không thể gọi tường minh method `drop`. Vì vậy, nếu cần buộc dọn dẹp một giá trị sớm, chúng ta dùng hàm `std::mem::drop`.
 
-The `std::mem::drop` function is different from the `drop` method in the `Drop`
-trait. We call it by passing as an argument the value we want to force-drop.
-The function is in the prelude, so we can modify `main` in Listing 15-15 to
-call the `drop` function, as shown in Listing 15-16.
+Hàm `std::mem::drop` khác với method `drop` trong trait `Drop`. Chúng ta gọi hàm này bằng cách truyền giá trị muốn buộc hủy làm đối số. Hàm nằm trong prelude, nên chúng ta có thể sửa đổi `main` trong Listing 15-15 để gọi hàm `drop`, như minh họa trong Listing 15-16.
 
 <Listing number="15-16" file-name="src/main.rs" caption="Calling `std::mem::drop` to explicitly drop a value before it goes out of scope">
 
@@ -120,27 +68,19 @@ call the `drop` function, as shown in Listing 15-16.
 
 </Listing>
 
-Running this code will print the following:
+Chạy đoạn mã này sẽ in ra kết quả sau:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-16/output.txt}}
 ```
 
-The text ``Dropping CustomSmartPointer with data `some data`!`` is printed
-between the `CustomSmartPointer created` and `CustomSmartPointer dropped before
-the end of main` text, showing that the `drop` method code is called to drop
-`c` at that point.
+Văn bản ``Dropping CustomSmartPointer with data `some data`!`` được in
+giữa `CustomSmartPointer created` và `CustomSmartPointer dropped before
+the end of main` text, showing that the `method drop được gọi để hủy
+`c` tại thời điểm đó.
 
-You can use code specified in a `Drop` trait implementation in many ways to
-make cleanup convenient and safe: For instance, you could use it to create your
-own memory allocator! With the `Drop` trait and Rust’s ownership system, you
-don’t have to remember to clean up, because Rust does it automatically.
+Bạn có thể dùng mã được chỉ định trong phần triển khai trait `Drop` theo nhiều cách để việc dọn dẹp trở nên tiện lợi và an toàn: Chẳng hạn, bạn có thể dùng nó để tạo memory allocator của riêng mình! Với trait `Drop` và hệ thống ownership của Rust, bạn không cần nhớ phải dọn dẹp, vì Rust sẽ tự động thực hiện việc đó.
 
-You also don’t have to worry about problems resulting from accidentally
-cleaning up values still in use: The ownership system that makes sure
-references are always valid also ensures that `drop` gets called only once when
-the value is no longer being used.
+Bạn cũng không cần lo về các vấn đề phát sinh do vô tình dọn dẹp những giá trị vẫn đang được sử dụng: Hệ thống ownership đảm bảo các tham chiếu luôn hợp lệ cũng đảm bảo rằng `drop` chỉ được gọi một lần khi giá trị không còn được sử dụng.
 
-Now that we’ve examined `Box<T>` and some of the characteristics of smart
-pointers, let’s look at a few other smart pointers defined in the standard
-library.
+Giờ đây, sau khi đã tìm hiểu `Box<T>` và một số đặc điểm của smart pointer, hãy cùng xem qua một vài smart pointer khác được định nghĩa trong thư viện chuẩn.

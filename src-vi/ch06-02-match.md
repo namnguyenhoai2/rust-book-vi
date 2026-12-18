@@ -2,27 +2,13 @@
 
 <a id="the-match-control-flow-operator"></a>
 
-## The `match` Control Flow Construct
+## Cấu trúc điều khiển `match`
 
-Rust has an extremely powerful control flow construct called `match` that
-allows you to compare a value against a series of patterns and then execute
-code based on which pattern matches. Patterns can be made up of literal values,
-variable names, wildcards, and many other things; [Chapter
-19][ch19-00-patterns]<!-- ignore --> covers all the different kinds of patterns
-and what they do. The power of `match` comes from the expressiveness of the
-patterns and the fact that the compiler confirms that all possible cases are
-handled.
+Rust có một cấu trúc điều khiển cực kỳ mạnh mẽ tên là `match`, cho phép bạn so sánh một giá trị với một loạt mẫu (pattern), rồi thực thi mã dựa trên mẫu khớp. Mẫu có thể gồm các giá trị literal, tên biến, ký tự đại diện và nhiều thành phần khác; [Chương 19][ch19-00-patterns]<!-- ignore --> trình bày mọi loại mẫu khác nhau và chức năng của chúng. Sức mạnh của `match` đến từ khả năng biểu đạt của các mẫu và việc trình biên dịch xác nhận rằng mọi trường hợp có thể xảy ra đều được xử lý.
 
-Think of a `match` expression as being like a coin-sorting machine: Coins slide
-down a track with variously sized holes along it, and each coin falls through
-the first hole it encounters that it fits into. In the same way, values go
-through each pattern in a `match`, and at the first pattern the value “fits,”
-the value falls into the associated code block to be used during execution.
+Hãy hình dung một biểu thức `match` giống như máy phân loại xu: Các đồng xu trượt dọc theo một đường ray có những lỗ với kích thước khác nhau, và mỗi đồng xu rơi qua lỗ đầu tiên mà nó lọt vừa. Tương tự như vậy, các giá trị lần lượt được so khớp với từng mẫu trong một `match`, và khi gặp mẫu đầu tiên mà giá trị “khớp”, giá trị sẽ đi vào khối mã tương ứng để được sử dụng trong quá trình thực thi.
 
-Speaking of coins, let’s use them as an example using `match`! We can write a
-function that takes an unknown US coin and, in a similar way as the counting
-machine, determines which coin it is and returns its value in cents, as shown
-in Listing 6-3.
+Nhắc đến xu, hãy lấy chúng làm ví dụ với `match`! Ta có thể viết một hàm nhận vào một đồng xu Mỹ chưa biết loại, rồi xác định đó là đồng xu nào và trả về giá trị của nó tính bằng xu, tương tự như cách máy đếm hoạt động. Ví dụ được trình bày trong Liệt kê 6-3.
 
 <Listing number="6-3" caption="An enum and a `match` expression that has the variants of the enum as its patterns">
 
@@ -32,51 +18,25 @@ in Listing 6-3.
 
 </Listing>
 
-Let’s break down the `match` in the `value_in_cents` function. First, we list
-the `match` keyword followed by an expression, which in this case is the value
-`coin`. This seems very similar to a conditional expression used with `if`, but
-there’s a big difference: With `if`, the condition needs to evaluate to a
-Boolean value, but here it can be any type. The type of `coin` in this example
-is the `Coin` enum that we defined on the first line.
+Hãy cùng phân tích `match` trong hàm `value_in_cents`. Đầu tiên, ta liệt kê từ khóa `match`, theo sau là một biểu thức; trong trường hợp này, đó là giá trị `coin`. Điều này có vẻ rất giống một biểu thức điều kiện dùng với `if`, nhưng có một điểm khác biệt lớn: Với `if`, điều kiện phải cho ra giá trị Boolean, còn ở đây, nó có thể thuộc bất kỳ kiểu nào. Trong ví dụ này, kiểu của `coin` là enum `Coin` mà ta đã định nghĩa ở dòng đầu tiên.
 
-Next are the `match` arms. An arm has two parts: a pattern and some code. The
-first arm here has a pattern that is the value `Coin::Penny` and then the `=>`
-operator that separates the pattern and the code to run. The code in this case
-is just the value `1`. Each arm is separated from the next with a comma.
+Tiếp theo là các nhánh `match`. Một nhánh có hai phần: một mẫu và một đoạn mã. Nhánh đầu tiên ở đây có mẫu là giá trị `Coin::Penny`, sau đó là toán tử `=>` để phân tách mẫu và đoạn mã cần chạy. Trong trường hợp này, đoạn mã chỉ là giá trị `1`. Mỗi nhánh được phân tách với nhánh tiếp theo bằng dấu phẩy.
 
-When the `match` expression executes, it compares the resultant value against
-the pattern of each arm, in order. If a pattern matches the value, the code
-associated with that pattern is executed. If that pattern doesn’t match the
-value, execution continues to the next arm, much as in a coin-sorting machine.
-We can have as many arms as we need: In Listing 6-3, our `match` has four arms.
+Khi biểu thức `match` được thực thi, nó lần lượt so sánh giá trị thu được với mẫu của từng nhánh. Nếu một mẫu khớp với giá trị, đoạn mã gắn với mẫu đó sẽ được thực thi. Nếu mẫu không khớp, quá trình thực thi tiếp tục đến nhánh tiếp theo, tương tự như cách hoạt động của máy phân loại xu. Ta có thể có bao nhiêu nhánh tùy ý: Trong Liệt kê 6-3, `match` có bốn nhánh.
 
-The code associated with each arm is an expression, and the resultant value of
-the expression in the matching arm is the value that gets returned for the
-entire `match` expression.
+Đoạn mã gắn với mỗi nhánh là một biểu thức, và giá trị thu được từ biểu thức trong nhánh khớp sẽ được trả về làm giá trị của toàn bộ biểu thức `match`.
 
-We don’t typically use curly brackets if the match arm code is short, as it is
-in Listing 6-3 where each arm just returns a value. If you want to run multiple
-lines of code in a match arm, you must use curly brackets, and the comma
-following the arm is then optional. For example, the following code prints
-“Lucky penny!” every time the method is called with a `Coin::Penny`, but it
-still returns the last value of the block, `1`:
+Thông thường, ta không dùng dấu ngoặc nhọn nếu đoạn mã trong nhánh match ngắn, như trong Liệt kê 6-3, nơi mỗi nhánh chỉ trả về một giá trị. Nếu muốn chạy nhiều dòng mã trong một nhánh match, bạn phải dùng dấu ngoặc nhọn; khi đó, dấu phẩy theo sau nhánh là tùy chọn. Ví dụ, đoạn mã sau in “Lucky penny!” mỗi khi phương thức được gọi với giá trị `Coin::Penny`, nhưng vẫn trả về giá trị cuối cùng của khối, `1`:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-08-match-arm-multiple-lines/src/main.rs:here}}
 ```
 
-### Patterns That Bind to Values
+### Mẫu liên kết với giá trị
 
-Another useful feature of match arms is that they can bind to the parts of the
-values that match the pattern. This is how we can extract values out of enum
-variants.
+Một tính năng hữu ích khác của các nhánh match là chúng có thể liên kết với những phần của giá trị khớp với mẫu. Đây là cách ta trích xuất giá trị từ các biến thể enum.
 
-As an example, let’s change one of our enum variants to hold data inside it.
-From 1999 through 2008, the United States minted quarters with different
-designs for each of the 50 states on one side. No other coins got state
-designs, so only quarters have this extra value. We can add this information to
-our `enum` by changing the `Quarter` variant to include a `UsState` value
-stored inside it, which we’ve done in Listing 6-4.
+Ví dụ, hãy thay đổi một biến thể enum để chứa dữ liệu bên trong. Từ năm 1999 đến năm 2008, Hoa Kỳ đúc đồng quarter với các thiết kế khác nhau cho mỗi bang trong số 50 bang ở một mặt đồng xu. Không có đồng xu nào khác có thiết kế theo bang, vì vậy chỉ quarter có giá trị bổ sung này. Ta có thể thêm thông tin đó vào `enum` bằng cách sửa biến thể `Quarter` để chứa một giá trị `UsState`, như trong Liệt kê 6-4.
 
 <Listing number="6-4" caption="A `Coin` enum in which the `Quarter` variant also holds a `UsState` value">
 
@@ -86,47 +46,28 @@ stored inside it, which we’ve done in Listing 6-4.
 
 </Listing>
 
-Let’s imagine that a friend is trying to collect all 50 state quarters. While
-we sort our loose change by coin type, we’ll also call out the name of the
-state associated with each quarter so that if it’s one our friend doesn’t have,
-they can add it to their collection.
+Hãy tưởng tượng một người bạn đang cố gắng sưu tập đủ 50 đồng quarter có thiết kế theo bang. Khi phân loại tiền lẻ theo loại đồng xu, ta cũng sẽ đọc tên bang tương ứng với mỗi đồng quarter để người bạn ấy có thể bổ sung vào bộ sưu tập nếu chưa có đồng đó.
 
-In the match expression for this code, we add a variable called `state` to the
-pattern that matches values of the variant `Coin::Quarter`. When a
-`Coin::Quarter` matches, the `state` variable will bind to the value of that
-quarter’s state. Then, we can use `state` in the code for that arm, like so:
+Trong biểu thức match của đoạn mã này, ta thêm một biến tên là `state` vào mẫu khớp với các giá trị của biến thể `Coin::Quarter`. Khi một giá trị `Coin::Quarter` khớp, biến `state` sẽ liên kết với giá trị bang của đồng quarter đó. Sau đó, ta có thể dùng `state` trong đoạn mã của nhánh đó, như sau:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-09-variable-in-pattern/src/main.rs:here}}
 ```
 
-If we were to call `value_in_cents(Coin::Quarter(UsState::Alaska))`, `coin`
-would be `Coin::Quarter(UsState::Alaska)`. When we compare that value with each
-of the match arms, none of them match until we reach `Coin::Quarter(state)`. At
-that point, the binding for `state` will be the value `UsState::Alaska`. We can
-then use that binding in the `println!` expression, thus getting the inner
-state value out of the `Coin` enum variant for `Quarter`.
+Nếu gọi `value_in_cents(Coin::Quarter(UsState::Alaska))`, `coin` sẽ là `Coin::Quarter(UsState::Alaska)`. Khi so sánh giá trị đó với từng nhánh match, không nhánh nào khớp cho đến khi ta đến `Coin::Quarter(state)`. Khi đó, biến liên kết với `state` sẽ nhận giá trị `UsState::Alaska`. Ta có thể dùng biến liên kết đó trong biểu thức `println!`, qua đó lấy giá trị bang bên trong từ biến thể enum `Coin` cho `Quarter`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="matching-with-optiont"></a>
 
-### The `Option<T>` `match` Pattern
+### Mẫu `Option<T>` `match`
 
 
-In the previous section, we wanted to get the inner `T` value out of the `Some`
-case when using `Option<T>`; we can also handle `Option<T>` using `match`, as
-we did with the `Coin` enum! Instead of comparing coins, we’ll compare the
-variants of `Option<T>`, but the way the `match` expression works remains the
-same.
+Ở phần trước, ta muốn lấy giá trị `T` bên trong trường hợp `Some` khi dùng `Option<T>`; ta cũng có thể xử lý `Option<T>` bằng `match`, giống như với enum `Coin`! Thay vì so sánh các đồng xu, ta sẽ so sánh các biến thể của `Option<T>`, nhưng cách hoạt động của biểu thức `match` vẫn không đổi.
 
-Let’s say we want to write a function that takes an `Option<i32>` and, if
-there’s a value inside, adds 1 to that value. If there isn’t a value inside,
-the function should return the `None` value and not attempt to perform any
-operations.
+Giả sử ta muốn viết một hàm nhận vào một `Option<i32>` và cộng thêm 1 vào giá trị bên trong nếu có. Nếu bên trong không có giá trị, hàm cần trả về giá trị `None` mà không cố thực hiện bất kỳ phép toán nào.
 
-This function is very easy to write, thanks to `match`, and will look like
-Listing 6-5.
+Nhờ có `match`, hàm này rất dễ viết và sẽ giống như trong Liệt kê 6-5.
 
 <Listing number="6-5" caption="A function that uses a `match` expression on an `Option<i32>`">
 
@@ -136,130 +77,100 @@ Listing 6-5.
 
 </Listing>
 
-Let’s examine the first execution of `plus_one` in more detail. When we call
-`plus_one(five)`, the variable `x` in the body of `plus_one` will have the
-value `Some(5)`. We then compare that against each match arm:
+Hãy xem xét kỹ hơn lần thực thi đầu tiên của `plus_one`. Khi gọi `plus_one(five)`, biến `x` trong phần thân của `plus_one` sẽ có giá trị `Some(5)`. Sau đó, ta lần lượt so sánh giá trị đó với từng nhánh match:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:first_arm}}
 ```
 
-The `Some(5)` value doesn’t match the pattern `None`, so we continue to the
-next arm:
+Giá trị `Some(5)` không khớp với mẫu `None`, vì vậy ta chuyển sang nhánh tiếp theo:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:second_arm}}
 ```
 
-Does `Some(5)` match `Some(i)`? It does! We have the same variant. The `i`
-binds to the value contained in `Some`, so `i` takes the value `5`. The code in
-the match arm is then executed, so we add 1 to the value of `i` and create a
-new `Some` value with our total `6` inside.
+`Some(5)` có khớp với `Some(i)` không? Có! Hai giá trị cùng một biến thể. `i` liên kết với giá trị chứa trong `Some`, vì vậy `i` nhận giá trị `5`. Đoạn mã trong nhánh match sau đó được thực thi, nên ta cộng thêm 1 vào giá trị của `i` và tạo một giá trị `Some` mới, bên trong chứa tổng `6`.
 
-Now let’s consider the second call of `plus_one` in Listing 6-5, where `x` is
-`None`. We enter the `match` and compare to the first arm:
+Bây giờ, hãy xét lần gọi thứ hai của `plus_one` trong Liệt kê 6-5, khi `x` là `None`. Ta đi vào `match` và so sánh với nhánh đầu tiên:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:first_arm}}
 ```
 
-It matches! There’s no value to add to, so the program stops and returns the
-`None` value on the right side of `=>`. Because the first arm matched, no other
-arms are compared.
+Nhánh này khớp! Không có giá trị nào để cộng thêm, vì vậy chương trình dừng và trả về giá trị `None` ở vế phải của `=>`. Vì nhánh đầu tiên đã khớp nên các nhánh khác không được so sánh.
 
-Combining `match` and enums is useful in many situations. You’ll see this
-pattern a lot in Rust code: `match` against an enum, bind a variable to the
-data inside, and then execute code based on it. It’s a bit tricky at first, but
-once you get used to it, you’ll wish you had it in all languages. It’s
-consistently a user favorite.
+Kết hợp `match` với enum rất hữu ích trong nhiều tình huống. Bạn sẽ thường gặp mẫu này trong mã Rust: dùng `match` với một enum, liên kết một biến với dữ liệu bên trong, rồi thực thi mã dựa trên dữ liệu đó. Lúc đầu mẫu này hơi khó hiểu, nhưng khi đã quen, bạn sẽ ước gì ngôn ngữ nào cũng có tính năng này. Đây luôn là một trong những tính năng được người dùng yêu thích.
 
-### Matches Are Exhaustive
+### Match phải bao quát mọi trường hợp
 
-There’s one other aspect of `match` we need to discuss: The arms’ patterns must
-cover all possibilities. Consider this version of our `plus_one` function,
-which has a bug and won’t compile:
+Còn một khía cạnh khác của `match` mà ta cần bàn đến: Các mẫu trong những nhánh phải bao quát mọi khả năng. Hãy xem phiên bản sau của hàm `plus_one`; hàm này có lỗi và không thể biên dịch:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-10-non-exhaustive-match/src/main.rs:here}}
 ```
 
-We didn’t handle the `None` case, so this code will cause a bug. Luckily, it’s
-a bug Rust knows how to catch. If we try to compile this code, we’ll get this
-error:
+Ta chưa xử lý trường hợp `None`, vì vậy đoạn mã này sẽ gây ra lỗi. May là Rust có thể phát hiện lỗi đó. Nếu thử biên dịch đoạn mã này, ta sẽ nhận được lỗi sau:
 
 ```console
 {{#include ../listings/ch06-enums-and-pattern-matching/no-listing-10-non-exhaustive-match/output.txt}}
 ```
 
-Rust knows that we didn’t cover every possible case and even knows which
-pattern we forgot! Matches in Rust are _exhaustive_: We must exhaust every last
-possibility in order for the code to be valid. Especially in the case of
-`Option<T>`, when Rust prevents us from forgetting to explicitly handle the
-`None` case, it protects us from assuming that we have a value when we might
-have null, thus making the billion-dollar mistake discussed earlier impossible.
+Rust biết rằng ta chưa bao quát mọi trường hợp có thể xảy ra, thậm chí còn biết mẫu nào bị bỏ sót! Các biểu thức match trong Rust là _bao quát toàn bộ_: Ta phải xử lý hết mọi khả năng thì mã mới hợp lệ. Đặc biệt, khi Rust ngăn ta quên xử lý tường minh trường hợp `None` của `Option<T>`, nó giúp ta không mặc định rằng mình có một giá trị trong khi có thể giá trị đó là null; nhờ vậy, lỗi trị giá hàng tỷ đô la được đề cập trước đó sẽ không thể xảy ra.
 
-### Catch-All Patterns and the `_` Placeholder
+### Mẫu bắt tất cả và ký tự đại diện `_`
 
-Using enums, we can also take special actions for a few particular values, but
-for all other values take one default action. Imagine we’re implementing a game
-where, if you roll a 3 on a dice roll, your player doesn’t move but instead
-gets a fancy new hat. If you roll a 7, your player loses a fancy hat. For all
-other values, your player moves that number of spaces on the game board. Here’s
-a `match` that implements that logic, with the result of the dice roll
-hardcoded rather than a random value, and all other logic represented by
-functions without bodies because actually implementing them is out of scope for
-this example:
+Với enum, ta cũng có thể thực hiện hành động đặc biệt cho một vài giá trị cụ thể, đồng thời thực hiện một hành động mặc định cho tất cả giá trị còn lại. Hãy tưởng tượng ta đang triển khai một trò chơi: nếu tung xúc xắc ra 3, người chơi không di chuyển mà được một chiếc mũ mới thật đẹp; nếu tung ra 7, người chơi mất một chiếc mũ đẹp. Với mọi giá trị khác, người chơi di chuyển số ô tương ứng trên bàn cờ. Đây là một `match` triển khai logic đó; kết quả tung xúc xắc được viết cố định thay vì dùng giá trị ngẫu nhiên, còn các logic khác được thể hiện bằng những hàm không có phần thân vì việc triển khai chúng nằm ngoài phạm vi của ví dụ này:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-15-binding-catchall/src/main.rs:here}}
 ```
 
-For the first two arms, the patterns are the literal values `3` and `7`. For
-the last arm that covers every other possible value, the pattern is the
-variable we’ve chosen to name `other`. The code that runs for the `other` arm
-uses the variable by passing it to the `move_player` function.
+Với hai nhánh đầu tiên, các mẫu (pattern) là những giá trị cố định `3` và `7`. Với
+nhánh cuối cùng bao quát mọi giá trị có thể còn lại, mẫu là biến mà chúng ta đã chọn đặt tên là `other`. Đoạn mã chạy trong nhánh `other`
+sử dụng biến này bằng cách truyền nó vào hàm `move_player`.
 
-This code compiles, even though we haven’t listed all the possible values a
-`u8` can have, because the last pattern will match all values not specifically
-listed. This catch-all pattern meets the requirement that `match` must be
-exhaustive. Note that we have to put the catch-all arm last because the
-patterns are evaluated in order. If we had put the catch-all arm earlier, the
-other arms would never run, so Rust will warn us if we add arms after a
-catch-all!
+Đoạn mã này biên dịch được dù chúng ta chưa liệt kê tất cả các giá trị mà
+một `u8` có thể có, vì mẫu cuối cùng sẽ khớp với mọi giá trị chưa được
+liệt kê cụ thể. Mẫu bao quát này đáp ứng yêu cầu rằng `match` phải
+bao quát mọi trường hợp. Lưu ý rằng chúng ta phải đặt nhánh bao quát ở cuối vì
+các mẫu được đánh giá theo thứ tự. Nếu đặt nhánh bao quát lên trước, các nhánh
+khác sẽ không bao giờ chạy, vì vậy Rust sẽ cảnh báo nếu chúng ta thêm nhánh sau
+một nhánh bao quát!
 
-Rust also has a pattern we can use when we want a catch-all but don’t want to
-_use_ the value in the catch-all pattern: `_` is a special pattern that matches
-any value and does not bind to that value. This tells Rust we aren’t going to
-use the value, so Rust won’t warn us about an unused variable.
+Rust cũng có một mẫu mà chúng ta có thể dùng khi muốn có một mẫu bao quát nhưng
+không muốn _sử dụng_ giá trị trong mẫu đó: `_` là một mẫu đặc biệt khớp với
+mọi giá trị và không gắn biến nào với giá trị đó. Điều này cho Rust biết rằng
+chúng ta sẽ không sử dụng giá trị này, vì vậy Rust sẽ không cảnh báo về biến
+không được sử dụng.
 
-Let’s change the rules of the game: Now, if you roll anything other than a 3 or
-a 7, you must roll again. We no longer need to use the catch-all value, so we
-can change our code to use `_` instead of the variable named `other`:
+Hãy thay đổi luật chơi: Giờ đây, nếu bạn gieo được số khác 3 hoặc 7, bạn phải
+gieo lại. Chúng ta không còn cần sử dụng giá trị bao quát nữa, nên có thể sửa
+mã để dùng `_` thay cho biến có tên `other`:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-16-underscore-catchall/src/main.rs:here}}
 ```
 
-This example also meets the exhaustiveness requirement because we’re explicitly
-ignoring all other values in the last arm; we haven’t forgotten anything.
+Ví dụ này cũng đáp ứng yêu cầu bao quát mọi trường hợp vì chúng ta chủ động
+bỏ qua mọi giá trị khác trong nhánh cuối cùng; chúng ta không bỏ sót giá trị nào.
 
-Finally, we’ll change the rules of the game one more time so that nothing else
-happens on your turn if you roll anything other than a 3 or a 7. We can express
-that by using the unit value (the empty tuple type we mentioned in [“The Tuple
-Type”][tuples]<!-- ignore --> section) as the code that goes with the `_` arm:
+Cuối cùng, chúng ta sẽ thay đổi luật chơi thêm một lần nữa: Nếu bạn gieo được
+số khác 3 hoặc 7, sẽ không có việc gì khác xảy ra trong lượt của bạn. Chúng ta
+có thể biểu đạt điều đó bằng cách dùng giá trị unit (kiểu tuple rỗng mà chúng ta
+đã đề cập trong phần [“Kiểu Tuple”][tuples]<!-- ignore -->) làm đoạn mã đi kèm với nhánh `_`:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-17-underscore-unit/src/main.rs:here}}
 ```
 
-Here, we’re telling Rust explicitly that we aren’t going to use any other value
-that doesn’t match a pattern in an earlier arm, and we don’t want to run any
-code in this case.
+Ở đây, chúng ta nói rõ với Rust rằng sẽ không sử dụng bất kỳ giá trị nào khác
+không khớp với mẫu ở các nhánh trước, đồng thời không muốn chạy đoạn mã nào
+trong trường hợp này.
 
-There’s more about patterns and matching that we’ll cover in [Chapter
-19][ch19-00-patterns]<!-- ignore -->. For now, we’re going to move on to the
-`if let` syntax, which can be useful in situations where the `match` expression
-is a bit wordy.
+Chúng ta sẽ tìm hiểu thêm về mẫu và việc khớp mẫu trong [Chương
+19][ch19-00-patterns]<!-- ignore -->. Còn bây giờ, chúng ta sẽ chuyển sang cú pháp
+`if let`, có thể hữu ích trong những trường hợp biểu thức `match`
+hơi dài dòng.
 
 [tuples]: ch03-02-data-types.html#the-tuple-type
 [ch19-00-patterns]: ch19-00-patterns.html

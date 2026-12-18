@@ -3,14 +3,9 @@
 <a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
 <a id="closures-anonymous-functions-that-capture-their-environment"></a>
 
-## Closures
+## Closure
 
-Rust’s closures are anonymous functions you can save in a variable or pass as
-arguments to other functions. You can create the closure in one place and then
-call the closure elsewhere to evaluate it in a different context. Unlike
-functions, closures can capture values from the scope in which they’re defined.
-We’ll demonstrate how these closure features allow for code reuse and behavior
-customization.
+Closure trong Rust là các hàm ẩn danh mà bạn có thể lưu vào một biến hoặc truyền làm đối số cho các hàm khác. Bạn có thể tạo closure ở một nơi rồi gọi closure ở nơi khác để đánh giá nó trong một ngữ cảnh khác. Không giống như hàm, closure có thể capture các giá trị từ phạm vi nơi chúng được định nghĩa. Chúng ta sẽ minh họa cách những tính năng này của closure cho phép tái sử dụng code và tùy chỉnh hành vi.
 
 <!-- Old headings. Do not remove or links may break. -->
 
@@ -19,25 +14,11 @@ customization.
 <a id="refactoring-with-closures-to-store-code"></a>
 <a id="capturing-the-environment-with-closures"></a>
 
-### Capturing the Environment
+### Capture môi trường
 
-We’ll first examine how we can use closures to capture values from the
-environment they’re defined in for later use. Here’s the scenario: Every so
-often, our T-shirt company gives away an exclusive, limited-edition shirt to
-someone on our mailing list as a promotion. People on the mailing list can
-optionally add their favorite color to their profile. If the person chosen for
-a free shirt has their favorite color set, they get that color shirt. If the
-person hasn’t specified a favorite color, they get whatever color the company
-currently has the most of.
+Trước tiên, chúng ta sẽ xem xét cách dùng closure để capture các giá trị từ môi trường nơi chúng được định nghĩa nhằm sử dụng sau này. Tình huống như sau: Thỉnh thoảng, công ty áo phông của chúng ta sẽ tặng một chiếc áo phiên bản giới hạn độc quyền cho một người trong danh sách gửi thư để quảng bá. Những người trong danh sách gửi thư có thể tùy chọn thêm màu yêu thích vào hồ sơ của mình. Nếu người được chọn nhận áo miễn phí đã đặt màu yêu thích, họ sẽ nhận áo màu đó. Nếu người đó chưa chỉ định màu yêu thích, họ sẽ nhận chiếc áo có màu mà công ty hiện đang có nhiều nhất.
 
-There are many ways to implement this. For this example, we’re going to use an
-enum called `ShirtColor` that has the variants `Red` and `Blue` (limiting the
-number of colors available for simplicity). We represent the company’s
-inventory with an `Inventory` struct that has a field named `shirts` that
-contains a `Vec<ShirtColor>` representing the shirt colors currently in stock.
-The method `giveaway` defined on `Inventory` gets the optional shirt color
-preference of the free-shirt winner, and it returns the shirt color the
-person will get. This setup is shown in Listing 13-1.
+Có nhiều cách để triển khai việc này. Trong ví dụ này, chúng ta sẽ dùng một enum có tên `ShirtColor` với các variant `Red` và `Blue` (để đơn giản, giới hạn số màu hiện có). Chúng ta biểu diễn hàng tồn kho của công ty bằng một struct `Inventory`, có một trường tên là `shirts` chứa một `Vec<ShirtColor>` đại diện cho màu áo hiện còn trong kho. Phương thức `giveaway` được định nghĩa trên `Inventory` nhận tùy chọn màu áo mà người thắng nhận áo miễn phí yêu thích, rồi trả về màu áo người đó sẽ nhận. Cách thiết lập này được trình bày trong Listing 13-1.
 
 <Listing number="13-1" file-name="src/main.rs" caption="Shirt company giveaway situation">
 
@@ -47,71 +28,33 @@ person will get. This setup is shown in Listing 13-1.
 
 </Listing>
 
-The `store` defined in `main` has two blue shirts and one red shirt remaining
-to distribute for this limited-edition promotion. We call the `giveaway` method
-for a user with a preference for a red shirt and a user without any preference.
+`store` được định nghĩa trong `main` còn hai chiếc áo xanh dương và một chiếc áo đỏ để phân phát trong đợt khuyến mãi phiên bản giới hạn này. Chúng ta gọi phương thức `giveaway` cho một người dùng thích áo đỏ và một người dùng không có sở thích màu áo.
 
-Again, this code could be implemented in many ways, and here, to focus on
-closures, we’ve stuck to concepts you’ve already learned, except for the body of
-the `giveaway` method that uses a closure. In the `giveaway` method, we get the
-user preference as a parameter of type `Option<ShirtColor>` and call the
-`unwrap_or_else` method on `user_preference`. The [`unwrap_or_else` method on
-`Option<T>`][unwrap-or-else]<!-- ignore --> is defined by the standard library.
-It takes one argument: a closure without any arguments that returns a value `T`
-(the same type stored in the `Some` variant of the `Option<T>`, in this case
-`ShirtColor`). If the `Option<T>` is the `Some` variant, `unwrap_or_else`
-returns the value from within the `Some`. If the `Option<T>` is the `None`
-variant, `unwrap_or_else` calls the closure and returns the value returned by
-the closure.
+Một lần nữa, có nhiều cách để triển khai đoạn code này. Ở đây, để tập trung vào closure, chúng ta chỉ sử dụng những khái niệm đã học, ngoại trừ phần thân của phương thức `giveaway` có dùng closure. Trong phương thức `giveaway`, chúng ta nhận sở thích của người dùng dưới dạng tham số kiểu `Option<ShirtColor>` và gọi phương thức `unwrap_or_else` trên `user_preference`. [Phương thức `unwrap_or_else` trên
+`Option<T>`][unwrap-or-else]<!-- ignore --> được định nghĩa trong thư viện chuẩn.
+Phương thức này nhận một đối số: một closure không có đối số và trả về một giá trị `T` (cùng kiểu với giá trị được lưu trong variant `Some` của `Option<T>`, trong trường hợp này là `ShirtColor`). Nếu `Option<T>` là variant `Some`, `unwrap_or_else` trả về giá trị bên trong `Some`. Nếu `Option<T>` là variant `None`, `unwrap_or_else` gọi closure và trả về giá trị mà closure trả về.
 
-We specify the closure expression `|| self.most_stocked()` as the argument to
-`unwrap_or_else`. This is a closure that takes no parameters itself (if the
-closure had parameters, they would appear between the two vertical pipes). The
-body of the closure calls `self.most_stocked()`. We’re defining the closure
-here, and the implementation of `unwrap_or_else` will evaluate the closure
-later if the result is needed.
+Chúng ta chỉ định biểu thức closure `|| self.most_stocked()` làm đối số cho `unwrap_or_else`. Đây là một closure không nhận tham số (nếu closure có tham số, chúng sẽ xuất hiện giữa hai dấu gạch đứng). Phần thân của closure gọi `self.most_stocked()`. Chúng ta định nghĩa closure ở đây, còn phần triển khai của `unwrap_or_else` sẽ đánh giá closure sau nếu cần kết quả này.
 
-Running this code prints the following:
+Chạy đoạn code này sẽ in ra:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-01/output.txt}}
 ```
 
-One interesting aspect here is that we’ve passed a closure that calls
-`self.most_stocked()` on the current `Inventory` instance. The standard library
-didn’t need to know anything about the `Inventory` or `ShirtColor` types we
-defined, or the logic we want to use in this scenario. The closure captures an
-immutable reference to the `self` `Inventory` instance and passes it with the
-code we specify to the `unwrap_or_else` method. Functions, on the other hand,
-are not able to capture their environment in this way.
+Một điểm thú vị ở đây là chúng ta đã truyền một closure gọi `self.most_stocked()` trên thực thể `Inventory` hiện tại. Thư viện chuẩn không cần biết gì về các kiểu `Inventory` hoặc `ShirtColor` mà chúng ta định nghĩa, hay logic chúng ta muốn dùng trong tình huống này. Closure capture một tham chiếu bất biến đến thực thể `self` `Inventory` và truyền tham chiếu đó cùng với code mà chúng ta chỉ định cho phương thức `unwrap_or_else`. Mặt khác, hàm không thể capture môi trường theo cách này.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="closure-type-inference-and-annotation"></a>
 
-### Inferring and Annotating Closure Types
+### Suy luận và chú thích kiểu của closure
 
-There are more differences between functions and closures. Closures don’t
-usually require you to annotate the types of the parameters or the return value
-like `fn` functions do. Type annotations are required on functions because the
-types are part of an explicit interface exposed to your users. Defining this
-interface rigidly is important for ensuring that everyone agrees on what types
-of values a function uses and returns. Closures, on the other hand, aren’t used
-in an exposed interface like this: They’re stored in variables, and they’re
-used without naming them and exposing them to users of our library.
+Còn có nhiều điểm khác biệt giữa hàm và closure. Closure thường không yêu cầu bạn chú thích kiểu của tham số hoặc giá trị trả về như hàm `fn`. Hàm cần có chú thích kiểu vì kiểu là một phần của interface tường minh được cung cấp cho người dùng. Việc định nghĩa interface một cách chặt chẽ rất quan trọng để đảm bảo mọi người đều thống nhất về kiểu giá trị mà hàm sử dụng và trả về. Mặt khác, closure không được dùng trong một interface được cung cấp như vậy: Chúng được lưu trong biến và được sử dụng mà không cần đặt tên hay cung cấp cho người dùng thư viện.
 
-Closures are typically short and relevant only within a narrow context rather
-than in any arbitrary scenario. Within these limited contexts, the compiler can
-infer the types of the parameters and the return type, similar to how it’s able
-to infer the types of most variables (there are rare cases where the compiler
-needs closure type annotations too).
+Closure thường ngắn và chỉ phù hợp trong một ngữ cảnh hẹp, thay vì trong bất kỳ tình huống nào. Trong những ngữ cảnh giới hạn này, compiler có thể suy luận kiểu của tham số và kiểu trả về, tương tự như cách compiler có thể suy luận kiểu của hầu hết các biến (hiếm khi compiler cũng cần chú thích kiểu cho closure).
 
-As with variables, we can add type annotations if we want to increase
-explicitness and clarity at the cost of being more verbose than is strictly
-necessary. Annotating the types for a closure would look like the definition
-shown in Listing 13-2. In this example, we’re defining a closure and storing it
-in a variable rather than defining the closure in the spot we pass it as an
-argument, as we did in Listing 13-1.
+Tương tự như với biến, chúng ta có thể thêm chú thích kiểu nếu muốn tăng tính tường minh và rõ ràng, đổi lại code sẽ dài hơn mức thực sự cần thiết. Chú thích kiểu cho closure sẽ có dạng như định nghĩa trong Listing 13-2. Trong ví dụ này, chúng ta định nghĩa closure rồi lưu vào một biến, thay vì định nghĩa closure ngay tại vị trí truyền nó làm đối số như trong Listing 13-1.
 
 <Listing number="13-2" file-name="src/main.rs" caption="Adding optional type annotations of the parameter and return value types in the closure">
 
@@ -121,12 +64,7 @@ argument, as we did in Listing 13-1.
 
 </Listing>
 
-With type annotations added, the syntax of closures looks more similar to the
-syntax of functions. Here, we define a function that adds 1 to its parameter and
-a closure that has the same behavior, for comparison. We’ve added some spaces
-to line up the relevant parts. This illustrates how closure syntax is similar
-to function syntax except for the use of pipes and the amount of syntax that is
-optional:
+Khi có thêm chú thích kiểu, cú pháp của closure trông giống cú pháp của hàm hơn. Ở đây, để so sánh, chúng ta định nghĩa một hàm cộng 1 vào tham số và một closure có cùng hành vi. Chúng ta thêm một vài dấu cách để căn chỉnh các phần tương ứng. Ví dụ này cho thấy cú pháp closure tương tự cú pháp hàm, ngoại trừ việc dùng dấu gạch đứng và lượng cú pháp có thể lược bỏ:
 
 ```rust,ignore
 fn  add_one_v1   (x: u32) -> u32 { x + 1 }
@@ -135,24 +73,9 @@ let add_one_v3 = |x|             { x + 1 };
 let add_one_v4 = |x|               x + 1  ;
 ```
 
-The first line shows a function definition and the second line shows a fully
-annotated closure definition. In the third line, we remove the type annotations
-from the closure definition. In the fourth line, we remove the brackets, which
-are optional because the closure body has only one expression. These are all
-valid definitions that will produce the same behavior when they’re called. The
-`add_one_v3` and `add_one_v4` lines require the closures to be evaluated to be
-able to compile because the types will be inferred from their usage. This is
-similar to `let v = Vec::new();` needing either type annotations or values of
-some type to be inserted into the `Vec` for Rust to be able to infer the type.
+Dòng đầu tiên là định nghĩa hàm, còn dòng thứ hai là định nghĩa closure có đầy đủ chú thích kiểu. Ở dòng thứ ba, chúng ta bỏ chú thích kiểu khỏi định nghĩa closure. Ở dòng thứ tư, chúng ta bỏ dấu ngoặc nhọn, vốn không bắt buộc vì phần thân closure chỉ có một biểu thức. Đây đều là những định nghĩa hợp lệ và sẽ tạo ra cùng một hành vi khi được gọi. Các dòng `add_one_v3` và `add_one_v4` yêu cầu closure phải được đánh giá thì mới có thể biên dịch, vì các kiểu sẽ được suy luận từ cách sử dụng chúng. Điều này tương tự như việc `let v = Vec::new();` cần có chú thích kiểu hoặc giá trị thuộc một kiểu nào đó được chèn vào `Vec` để Rust có thể suy luận kiểu.
 
-For closure definitions, the compiler will infer one concrete type for each of
-their parameters and for their return value. For instance, Listing 13-3 shows
-the definition of a short closure that just returns the value it receives as a
-parameter. This closure isn’t very useful except for the purposes of this
-example. Note that we haven’t added any type annotations to the definition.
-Because there are no type annotations, we can call the closure with any type,
-which we’ve done here with `String` the first time. If we then try to call
-`example_closure` with an integer, we’ll get an error.
+Với định nghĩa closure, compiler sẽ suy luận một kiểu cụ thể cho từng tham số và giá trị trả về. Chẳng hạn, Listing 13-3 trình bày định nghĩa một closure ngắn chỉ trả về giá trị nhận được làm tham số. Closure này không có ích gì mấy ngoài mục đích của ví dụ này. Lưu ý rằng chúng ta không thêm chú thích kiểu nào vào định nghĩa. Vì không có chú thích kiểu, ban đầu chúng ta có thể gọi closure với kiểu bất kỳ; ở đây, chúng ta gọi nó với `String`. Nếu sau đó thử gọi `example_closure` với một số nguyên, chúng ta sẽ gặp lỗi.
 
 <Listing number="13-3" file-name="src/main.rs" caption="Attempting to call a closure whose types are inferred with two different types">
 
@@ -162,28 +85,19 @@ which we’ve done here with `String` the first time. If we then try to call
 
 </Listing>
 
-The compiler gives us this error:
+Compiler báo lỗi sau:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-03/output.txt}}
 ```
 
-The first time we call `example_closure` with the `String` value, the compiler
-infers the type of `x` and the return type of the closure to be `String`. Those
-types are then locked into the closure in `example_closure`, and we get a type
-error when we next try to use a different type with the same closure.
+Lần đầu gọi `example_closure` với giá trị `String`, compiler suy luận kiểu của `x` và kiểu trả về của closure là `String`. Những kiểu này sau đó được cố định cho closure trong `example_closure`, và chúng ta gặp lỗi kiểu khi thử dùng một kiểu khác với cùng closure.
 
-### Capturing References or Moving Ownership
+### Capture tham chiếu hoặc chuyển quyền sở hữu
 
-Closures can capture values from their environment in three ways, which
-directly map to the three ways a function can take a parameter: borrowing
-immutably, borrowing mutably, and taking ownership. The closure will decide
-which of these to use based on what the body of the function does with the
-captured values.
+Closure có thể capture giá trị từ môi trường theo ba cách, tương ứng trực tiếp với ba cách một hàm có thể nhận tham số: mượn bất biến, mượn khả biến và nhận quyền sở hữu. Closure sẽ quyết định dùng cách nào trong số này dựa trên cách phần thân hàm sử dụng các giá trị được capture.
 
-In Listing 13-4, we define a closure that captures an immutable reference to
-the vector named `list` because it only needs an immutable reference to print
-the value.
+Trong Listing 13-4, chúng ta định nghĩa một closure capture tham chiếu bất biến đến vector có tên `list`, vì closure chỉ cần tham chiếu bất biến để in giá trị.
 
 <Listing number="13-4" file-name="src/main.rs" caption="Defining and calling a closure that captures an immutable reference">
 
@@ -193,21 +107,15 @@ the value.
 
 </Listing>
 
-This example also illustrates that a variable can bind to a closure definition,
-and we can later call the closure by using the variable name and parentheses as
-if the variable name were a function name.
+Ví dụ này cũng cho thấy một biến có thể gắn với định nghĩa closure, rồi sau đó chúng ta có thể gọi closure bằng tên biến kèm dấu ngoặc đơn, như thể tên biến là tên hàm.
 
-Because we can have multiple immutable references to `list` at the same time,
-`list` is still accessible from the code before the closure definition, after
-the closure definition but before the closure is called, and after the closure
-is called. This code compiles, runs, and prints:
+Vì có thể có nhiều tham chiếu bất biến đến `list` cùng lúc, nên `list` vẫn có thể được truy cập từ code trước khi định nghĩa closure, sau khi định nghĩa closure nhưng trước khi gọi closure, và sau khi gọi closure. Đoạn code này biên dịch, chạy và in ra:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-04/output.txt}}
 ```
 
-Next, in Listing 13-5, we change the closure body so that it adds an element to
-the `list` vector. The closure now captures a mutable reference.
+Tiếp theo, trong Listing 13-5, chúng ta thay đổi phần thân closure để thêm một phần tử vào vector `list`. Lúc này, closure capture một tham chiếu khả biến.
 
 <Listing number="13-5" file-name="src/main.rs" caption="Defining and calling a closure that captures a mutable reference">
 
@@ -217,30 +125,17 @@ the `list` vector. The closure now captures a mutable reference.
 
 </Listing>
 
-This code compiles, runs, and prints:
+Đoạn code này biên dịch, chạy và in ra:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-05/output.txt}}
 ```
 
-Note that there’s no longer a `println!` between the definition and the call of
-the `borrows_mutably` closure: When `borrows_mutably` is defined, it captures a
-mutable reference to `list`. We don’t use the closure again after the closure
-is called, so the mutable borrow ends. Between the closure definition and the
-closure call, an immutable borrow to print isn’t allowed, because no other
-borrows are allowed when there’s a mutable borrow. Try adding a `println!`
-there to see what error message you get!
+Lưu ý rằng giờ đây không còn `println!` giữa phần định nghĩa và lời gọi của closure `borrows_mutably`: Khi định nghĩa `borrows_mutably`, nó capture một mutable reference đến `list`. Chúng ta không dùng lại closure sau khi gọi, nên mutable borrow kết thúc. Giữa lúc định nghĩa và gọi closure, không thể có immutable borrow để in, vì khi đã có mutable borrow thì không được có borrow nào khác. Hãy thử thêm một `println!` ở đó để xem thông báo lỗi bạn nhận được!
 
-If you want to force the closure to take ownership of the values it uses in the
-environment even though the body of the closure doesn’t strictly need
-ownership, you can use the `move` keyword before the parameter list.
+Nếu muốn buộc closure nhận quyền sở hữu các giá trị mà nó sử dụng trong môi trường, dù phần thân closure không thực sự cần quyền sở hữu, bạn có thể dùng từ khóa `move` trước danh sách tham số.
 
-This technique is mostly useful when passing a closure to a new thread to move
-the data so that it’s owned by the new thread. We’ll discuss threads and why
-you would want to use them in detail in Chapter 16 when we talk about
-concurrency, but for now, let’s briefly explore spawning a new thread using a
-closure that needs the `move` keyword. Listing 13-6 shows Listing 13-4 modified
-to print the vector in a new thread rather than in the main thread.
+Kỹ thuật này chủ yếu hữu ích khi truyền closure cho một thread mới để chuyển dữ liệu sang thread đó và thread mới sở hữu dữ liệu. Chúng ta sẽ thảo luận chi tiết về thread và lý do bạn có thể muốn dùng chúng ở Chương 16 khi nói về concurrency, nhưng trước tiên, hãy tìm hiểu sơ lược cách khởi chạy thread mới bằng closure cần từ khóa `move`. Listing 13-6 cho thấy Listing 13-4 đã được chỉnh sửa để in vector trong một thread mới thay vì thread chính.
 
 <Listing number="13-6" file-name="src/main.rs" caption="Using `move` to force the closure for the thread to take ownership of `list`">
 
@@ -250,61 +145,28 @@ to print the vector in a new thread rather than in the main thread.
 
 </Listing>
 
-We spawn a new thread, giving the thread a closure to run as an argument. The
-closure body prints out the list. In Listing 13-4, the closure only captured
-`list` using an immutable reference because that's the least amount of access
-to `list` needed to print it. In this example, even though the closure body
-still only needs an immutable reference, we need to specify that `list` should
-be moved into the closure by putting the `move` keyword at the beginning of the
-closure definition. If the main thread performed more operations before calling
-`join` on the new thread, the new thread might finish before the rest of the
-main thread finishes, or the main thread might finish first. If the main thread
-maintained ownership of `list` but ended before the new thread and drops
-`list`, the immutable reference in the thread would be invalid. Therefore, the
-compiler requires that `list` be moved into the closure given to the new thread
-so that the reference will be valid. Try removing the `move` keyword or using
-`list` in the main thread after the closure is defined to see what compiler
-errors you get!
+Chúng ta khởi chạy một thread mới và truyền cho thread một closure làm đối số để chạy. Phần thân closure in danh sách ra. Trong Listing 13-4, closure chỉ capture `list` bằng immutable reference vì đó là mức truy cập tối thiểu cần có để in `list`. Trong ví dụ này, dù phần thân closure vẫn chỉ cần immutable reference, chúng ta cần chỉ định rằng `list` phải được chuyển vào closure bằng cách đặt từ khóa `move` ở đầu phần định nghĩa closure. Nếu thread chính thực hiện thêm thao tác trước khi gọi `join` trên thread mới, thread mới có thể kết thúc trước khi thread chính hoàn tất phần còn lại, hoặc thread chính có thể kết thúc trước. Nếu thread chính vẫn sở hữu `list` nhưng kết thúc trước thread mới và drop `list`, immutable reference trong thread sẽ không còn hợp lệ. Vì vậy, compiler yêu cầu chuyển `list` vào closure được truyền cho thread mới để reference vẫn hợp lệ. Hãy thử xóa từ khóa `move` hoặc dùng `list` trong thread chính sau khi định nghĩa closure để xem bạn nhận được lỗi compiler nào!
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Không xóa, nếu không liên kết có thể bị hỏng. -->
 
 <a id="storing-closures-using-generic-parameters-and-the-fn-traits"></a>
 <a id="limitations-of-the-cacher-implementation"></a>
 <a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
 <a id="moving-captured-values-out-of-closures-and-the-fn-traits"></a>
 
-### Moving Captured Values Out of Closures
+### Chuyển các giá trị đã capture ra khỏi closure
 
-Once a closure has captured a reference or captured ownership of a value from
-the environment where the closure is defined (thus affecting what, if anything,
-is moved _into_ the closure), the code in the body of the closure defines what
-happens to the references or values when the closure is evaluated later (thus
-affecting what, if anything, is moved _out of_ the closure).
+Sau khi closure capture một reference hoặc capture quyền sở hữu một giá trị từ môi trường nơi closure được định nghĩa (do đó ảnh hưởng đến việc có giá trị nào được chuyển _vào_ closure hay không), phần mã trong thân closure sẽ xác định điều gì xảy ra với các reference hoặc giá trị khi closure được thực thi sau đó (do đó ảnh hưởng đến việc có giá trị nào được chuyển _ra khỏi_ closure hay không).
 
-A closure body can do any of the following: Move a captured value out of the
-closure, mutate the captured value, neither move nor mutate the value, or
-capture nothing from the environment to begin with.
+Phần thân closure có thể thực hiện bất kỳ việc nào sau đây: chuyển một giá trị đã capture ra khỏi closure, thay đổi giá trị đã capture, không chuyển cũng không thay đổi giá trị, hoặc ngay từ đầu không capture gì từ môi trường.
 
-The way a closure captures and handles values from the environment affects
-which traits the closure implements, and traits are how functions and structs
-can specify what kinds of closures they can use. Closures will automatically
-implement one, two, or all three of these `Fn` traits, in an additive fashion,
-depending on how the closure’s body handles the values:
+Cách closure capture và xử lý các giá trị từ môi trường ảnh hưởng đến những trait mà closure triển khai; trait là cách các hàm và struct chỉ định những kiểu closure mà chúng có thể sử dụng. Closure sẽ tự động triển khai một, hai hoặc cả ba trait `Fn` này theo hướng bổ sung, tùy thuộc vào cách phần thân closure xử lý các giá trị:
 
-* `FnOnce` applies to closures that can be called once. All closures implement
-  at least this trait because all closures can be called. A closure that moves
-  captured values out of its body will only implement `FnOnce` and none of the
-  other `Fn` traits because it can only be called once.
-* `FnMut` applies to closures that don’t move captured values out of their body
-  but might mutate the captured values. These closures can be called more than
-  once.
-* `Fn` applies to closures that don’t move captured values out of their body
-  and don’t mutate captured values, as well as closures that capture nothing
-  from their environment. These closures can be called more than once without
-  mutating their environment, which is important in cases such as calling a closure multiple times concurrently.
+* `FnOnce` áp dụng cho các closure chỉ có thể được gọi một lần. Mọi closure đều triển khai ít nhất trait này vì closure nào cũng có thể được gọi. Closure chuyển các giá trị đã capture ra khỏi phần thân sẽ chỉ triển khai `FnOnce`, chứ không triển khai các trait `Fn` khác, vì nó chỉ có thể được gọi một lần.
+* `FnMut` áp dụng cho các closure không chuyển các giá trị đã capture ra khỏi phần thân nhưng có thể thay đổi các giá trị đã capture. Các closure này có thể được gọi nhiều lần.
+* `Fn` áp dụng cho các closure không chuyển các giá trị đã capture ra khỏi phần thân và không thay đổi các giá trị đã capture, cũng như các closure không capture gì từ môi trường. Có thể gọi các closure này nhiều lần mà không thay đổi môi trường của chúng; điều này quan trọng trong những trường hợp như gọi một closure nhiều lần đồng thời.
 
-Let’s look at the definition of the `unwrap_or_else` method on `Option<T>` that
-we used in Listing 13-1:
+Hãy xem định nghĩa của phương thức `unwrap_or_else` trên `Option<T>` mà chúng ta đã dùng trong Listing 13-1:
 
 ```rust,ignore
 impl<T> Option<T> {
@@ -320,40 +182,15 @@ impl<T> Option<T> {
 }
 ```
 
-Recall that `T` is the generic type representing the type of the value in the
-`Some` variant of an `Option`. That type `T` is also the return type of the
-`unwrap_or_else` function: Code that calls `unwrap_or_else` on an
-`Option<String>`, for example, will get a `String`.
+Hãy nhớ rằng `T` là kiểu generic đại diện cho kiểu của giá trị trong biến thể `Some` của một `Option`. Kiểu đó, `T`, cũng là kiểu trả về của hàm `unwrap_or_else`: Chẳng hạn, mã gọi `unwrap_or_else` trên một `Option<String>` sẽ nhận được một `String`.
 
-Next, notice that the `unwrap_or_else` function has the additional generic type
-parameter `F`. The `F` type is the type of the parameter named `f`, which is
-the closure we provide when calling `unwrap_or_else`.
+Tiếp theo, hãy lưu ý rằng hàm `unwrap_or_else` có thêm tham số kiểu generic `F`. Kiểu `F` là kiểu của tham số có tên `f`, tức closure mà chúng ta truyền vào khi gọi `unwrap_or_else`.
 
-The trait bound specified on the generic type `F` is `FnOnce() -> T`, which
-means `F` must be able to be called once, take no arguments, and return a `T`.
-Using `FnOnce` in the trait bound expresses the constraint that
-`unwrap_or_else` will not call `f` more than once. In the body of
-`unwrap_or_else`, we can see that if the `Option` is `Some`, `f` won’t be
-called. If the `Option` is `None`, `f` will be called once. Because all
-closures implement `FnOnce`, `unwrap_or_else` accepts all three kinds of
-closures and is as flexible as it can be.
+Trait bound được chỉ định cho kiểu generic `F` là `FnOnce() -> T`, nghĩa là `F` phải có thể được gọi một lần, không nhận đối số nào và trả về một `T`. Dùng `FnOnce` trong trait bound thể hiện ràng buộc rằng `unwrap_or_else` sẽ không gọi `f` nhiều hơn một lần. Trong phần thân của `unwrap_or_else`, ta thấy rằng nếu `Option` là `Some`, `f` sẽ không được gọi. Nếu `Option` là `None`, `f` sẽ được gọi một lần. Vì mọi closure đều triển khai `FnOnce`, `unwrap_or_else` chấp nhận cả ba loại closure và linh hoạt hết mức có thể.
 
-> Note: If what we want to do doesn’t require capturing a value from the
-> environment, we can use the name of a function rather than a closure where we
-> need something that implements one of the `Fn` traits. For example, on an
-> `Option<Vec<T>>` value, we could call `unwrap_or_else(Vec::new)` to get a
-> new, empty vector if the value is `None`. The compiler automatically
-> implements whichever of the `Fn` traits is applicable for a function
-> definition.
+> Lưu ý: Nếu việc cần làm không đòi hỏi capture giá trị từ môi trường, chúng ta có thể dùng tên hàm thay cho closure ở nơi cần một thứ triển khai một trong các trait `Fn`. Ví dụ, với giá trị `Option<Vec<T>>`, chúng ta có thể gọi `unwrap_or_else(Vec::new)` để lấy một vector rỗng mới nếu giá trị đó là `None`. Compiler tự động triển khai trait `Fn` phù hợp cho một định nghĩa hàm.
 
-Now let’s look at the standard library method `sort_by_key`, defined on slices,
-to see how that differs from `unwrap_or_else` and why `sort_by_key` uses
-`FnMut` instead of `FnOnce` for the trait bound. The closure gets one argument
-in the form of a reference to the current item in the slice being considered,
-and it returns a value of type `K` that can be ordered. This function is useful
-when you want to sort a slice by a particular attribute of each item. In
-Listing 13-7, we have a list of `Rectangle` instances, and we use `sort_by_key`
-to order them by their `width` attribute from low to high.
+Giờ hãy xem phương thức trong thư viện chuẩn `sort_by_key`, được định nghĩa trên các slice, để biết nó khác `unwrap_or_else` như thế nào và vì sao `sort_by_key` dùng `FnMut` thay vì `FnOnce` làm trait bound. Closure nhận một đối số là reference đến phần tử hiện tại trong slice đang được xét và trả về giá trị kiểu `K` có thể so sánh theo thứ tự. Hàm này hữu ích khi bạn muốn sắp xếp một slice theo một thuộc tính cụ thể của từng phần tử. Trong Listing 13-7, chúng ta có danh sách các thực thể `Rectangle` và dùng `sort_by_key` để sắp xếp chúng theo thuộc tính `width` từ thấp đến cao.
 
 <Listing number="13-7" file-name="src/main.rs" caption="Using `sort_by_key` to order rectangles by width">
 
@@ -363,20 +200,16 @@ to order them by their `width` attribute from low to high.
 
 </Listing>
 
-This code prints:
+Mã này in ra:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-07/output.txt}}
 ```
 
-The reason `sort_by_key` is defined to take an `FnMut` closure is that it calls
-the closure multiple times: once for each item in the slice. The closure `|r|
-r.width` doesn’t capture, mutate, or move anything out from its environment, so
-it meets the trait bound requirements.
+Lý do `sort_by_key` được định nghĩa để nhận một closure `FnMut` là vì nó gọi closure nhiều lần: một lần cho mỗi phần tử trong slice. Closure `|r|
+r.width` không capture, thay đổi hay chuyển thứ gì ra khỏi môi trường, nên đáp ứng các yêu cầu của trait bound.
 
-In contrast, Listing 13-8 shows an example of a closure that implements just
-the `FnOnce` trait, because it moves a value out of the environment. The
-compiler won’t let us use this closure with `sort_by_key`.
+Ngược lại, Listing 13-8 cho thấy một ví dụ về closure chỉ triển khai trait `FnOnce`, vì nó chuyển một giá trị ra khỏi môi trường. Compiler sẽ không cho phép chúng ta dùng closure này với `sort_by_key`.
 
 <Listing number="13-8" file-name="src/main.rs" caption="Attempting to use an `FnOnce` closure with `sort_by_key`">
 
@@ -386,29 +219,13 @@ compiler won’t let us use this closure with `sort_by_key`.
 
 </Listing>
 
-This is a contrived, convoluted way (that doesn’t work) to try to count the
-number of times `sort_by_key` calls the closure when sorting `list`. This code
-attempts to do this counting by pushing `value`—a `String` from the closure’s
-environment—into the `sort_operations` vector. The closure captures `value` and
-then moves `value` out of the closure by transferring ownership of `value` to
-the `sort_operations` vector. This closure can be called once; trying to call
-it a second time wouldn’t work, because `value` would no longer be in the
-environment to be pushed into `sort_operations` again! Therefore, this closure
-only implements `FnOnce`. When we try to compile this code, we get this error
-that `value` can’t be moved out of the closure because the closure must
-implement `FnMut`:
+Đây là một cách làm gượng ép, rắc rối (và không hoạt động) để thử đếm số lần `sort_by_key` gọi closure khi sắp xếp `list`. Đoạn mã này cố đếm bằng cách đẩy `value`—một `String` từ môi trường của closure—vào vector `sort_operations`. Closure capture `value` rồi chuyển `value` ra khỏi closure bằng cách chuyển quyền sở hữu `value` cho vector `sort_operations`. Closure này chỉ có thể được gọi một lần; nếu thử gọi lần thứ hai thì sẽ không hoạt động, vì `value` sẽ không còn trong môi trường để được đẩy vào `sort_operations` lần nữa! Vì vậy, closure này chỉ triển khai `FnOnce`. Khi thử biên dịch đoạn mã này, chúng ta nhận được lỗi cho biết không thể chuyển `value` ra khỏi closure vì closure phải triển khai `FnMut`:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-08/output.txt}}
 ```
 
-The error points to the line in the closure body that moves `value` out of the
-environment. To fix this, we need to change the closure body so that it doesn’t
-move values out of the environment. Keeping a counter in the environment and
-incrementing its value in the closure body is a more straightforward way to
-count the number of times the closure is called. The closure in Listing 13-9
-works with `sort_by_key` because it is only capturing a mutable reference to the
-`num_sort_operations` counter and can therefore be called more than once.
+Lỗi chỉ đến dòng trong phần thân closure chuyển `value` ra khỏi môi trường. Để sửa lỗi này, chúng ta cần thay đổi phần thân closure sao cho không chuyển giá trị nào ra khỏi môi trường. Giữ một bộ đếm trong môi trường và tăng giá trị của nó trong phần thân closure là cách đơn giản hơn để đếm số lần closure được gọi. Closure trong Listing 13-9 hoạt động với `sort_by_key` vì nó chỉ capture một mutable reference đến bộ đếm `num_sort_operations`, nên có thể được gọi nhiều lần.
 
 <Listing number="13-9" file-name="src/main.rs" caption="Using an `FnMut` closure with `sort_by_key` is allowed.">
 
@@ -418,9 +235,6 @@ works with `sort_by_key` because it is only capturing a mutable reference to the
 
 </Listing>
 
-The `Fn` traits are important when defining or using functions or types that
-make use of closures. In the next section, we’ll discuss iterators. Many
-iterator methods take closure arguments, so keep these closure details in mind
-as we continue!
+Các trait `Fn` rất quan trọng khi định nghĩa hoặc sử dụng các hàm hay kiểu có sử dụng closure. Trong phần tiếp theo, chúng ta sẽ thảo luận về iterator. Nhiều phương thức của iterator nhận closure làm đối số, vì vậy hãy ghi nhớ những chi tiết này về closure khi tiếp tục nhé!
 
 [unwrap-or-else]: ../std/option/enum.Option.html#method.unwrap_or_else

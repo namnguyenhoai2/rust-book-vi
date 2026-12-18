@@ -1,44 +1,20 @@
-## Using Threads to Run Code Simultaneously
+## Dùng các luồng để chạy mã đồng thời
 
-In most current operating systems, an executed program’s code is run in a
-_process_, and the operating system will manage multiple processes at once.
-Within a program, you can also have independent parts that run simultaneously.
-The features that run these independent parts are called _threads_. For
-example, a web server could have multiple threads so that it can respond to
-more than one request at the same time.
+Trong hầu hết các hệ điều hành hiện nay, mã của một chương trình khi được thực thi sẽ chạy trong một _tiến trình (process)_, và hệ điều hành sẽ quản lý nhiều tiến trình cùng lúc. Trong một chương trình, bạn cũng có thể có các phần độc lập chạy đồng thời. Những tính năng cho phép chạy các phần độc lập này được gọi là _luồng (thread)_. Ví dụ, một web server có thể có nhiều luồng để phản hồi nhiều yêu cầu cùng lúc.
 
-Splitting the computation in your program into multiple threads to run multiple
-tasks at the same time can improve performance, but it also adds complexity.
-Because threads can run simultaneously, there’s no inherent guarantee about the
-order in which parts of your code on different threads will run. This can lead
-to problems, such as:
+Chia phép tính trong chương trình thành nhiều luồng để chạy nhiều tác vụ cùng lúc có thể cải thiện hiệu năng, nhưng cũng làm tăng độ phức tạp. Vì các luồng có thể chạy đồng thời nên không có gì đảm bảo trước về thứ tự chạy của các phần mã nằm trên những luồng khác nhau. Điều này có thể dẫn đến các vấn đề như:
 
-- Race conditions, in which threads are accessing data or resources in an
-  inconsistent order
-- Deadlocks, in which two threads are waiting for each other, preventing both
-  threads from continuing
-- Bugs that only happen in certain situations and are hard to reproduce and fix
-  reliably
+- Race condition, trong đó các luồng truy cập dữ liệu hoặc tài nguyên theo thứ tự không nhất quán
+- Deadlock, trong đó hai luồng chờ nhau, khiến cả hai không thể tiếp tục
+- Các lỗi chỉ xảy ra trong một số tình huống nhất định và khó tái hiện cũng như khắc phục một cách đáng tin cậy
 
-Rust attempts to mitigate the negative effects of using threads, but
-programming in a multithreaded context still takes careful thought and requires
-a code structure that is different from that in programs running in a single
-thread.
+Rust cố gắng giảm thiểu những tác động tiêu cực của việc sử dụng luồng, nhưng lập trình trong môi trường đa luồng vẫn cần được cân nhắc cẩn thận và đòi hỏi cấu trúc mã khác với các chương trình chạy trên một luồng.
 
-Programming languages implement threads in a few different ways, and many
-operating systems provide an API the programming language can call for creating
-new threads. The Rust standard library uses a _1:1_ model of thread
-implementation, whereby a program uses one operating system thread per one
-language thread. There are crates that implement other models of threading that
-make different trade-offs to the 1:1 model. (Rust’s async system, which we will
-see in the next chapter, provides another approach to concurrency as well.)
+Các ngôn ngữ lập trình triển khai luồng theo một số cách khác nhau, và nhiều hệ điều hành cung cấp API để ngôn ngữ lập trình gọi nhằm tạo luồng mới. Thư viện chuẩn Rust sử dụng mô hình triển khai luồng _1:1_, theo đó chương trình dùng một luồng của hệ điều hành cho mỗi luồng của ngôn ngữ. Có những crate triển khai các mô hình luồng khác, với những đánh đổi khác so với mô hình 1:1. (Hệ thống async của Rust, mà chúng ta sẽ tìm hiểu trong chương tiếp theo, cũng cung cấp một cách tiếp cận khác cho tính đồng thời.)
 
-### Creating a New Thread with `spawn`
+### Tạo luồng mới với `spawn`
 
-To create a new thread, we call the `thread::spawn` function and pass it a
-closure (we talked about closures in Chapter 13) containing the code we want to
-run in the new thread. The example in Listing 16-1 prints some text from a main
-thread and other text from a new thread.
+Để tạo luồng mới, chúng ta gọi hàm `thread::spawn` và truyền vào đó một closure (chúng ta đã tìm hiểu về closure ở Chương 13) chứa mã muốn chạy trong luồng mới. Ví dụ trong Listing 16-1 in một số văn bản từ luồng chính và một số văn bản khác từ luồng mới.
 
 <Listing number="16-1" file-name="src/main.rs" caption="Creating a new thread to print one thing while the main thread prints something else">
 
@@ -48,14 +24,11 @@ thread and other text from a new thread.
 
 </Listing>
 
-Note that when the main thread of a Rust program completes, all spawned threads
-are shut down, whether or not they have finished running. The output from this
-program might be a little different every time, but it will look similar to the
-following:
+Lưu ý rằng khi luồng chính của một chương trình Rust kết thúc, mọi luồng được tạo ra đều sẽ bị dừng, bất kể chúng đã chạy xong hay chưa. Đầu ra của chương trình này có thể hơi khác nhau mỗi lần chạy, nhưng sẽ tương tự như sau:
 
-<!-- Not extracting output because changes to this output aren't significant;
-the changes are likely to be due to the threads running differently rather than
-changes in the compiler -->
+<!-- Không trích xuất đầu ra vì những thay đổi trong đầu ra này không đáng kể;
+các thay đổi có thể là do các luồng chạy khác nhau chứ không phải do những
+thay đổi trong trình biên dịch -->
 
 ```text
 hi number 1 from the main thread!
@@ -69,36 +42,19 @@ hi number 4 from the spawned thread!
 hi number 5 from the spawned thread!
 ```
 
-The calls to `thread::sleep` force a thread to stop its execution for a short
-duration, allowing a different thread to run. The threads will probably take
-turns, but that isn’t guaranteed: It depends on how your operating system
-schedules the threads. In this run, the main thread printed first, even though
-the print statement from the spawned thread appears first in the code. And even
-though we told the spawned thread to print until `i` is `9`, it only got to `5`
-before the main thread shut down.
+Các lệnh gọi đến `thread::sleep` buộc một luồng tạm dừng thực thi trong một khoảng thời gian ngắn, tạo cơ hội cho luồng khác chạy. Các luồng có thể sẽ luân phiên chạy, nhưng điều này không được đảm bảo: Điều đó phụ thuộc vào cách hệ điều hành lập lịch cho các luồng. Trong lần chạy này, luồng chính in trước, dù câu lệnh in từ luồng được tạo ra xuất hiện trước trong mã. Và dù chúng ta yêu cầu luồng được tạo ra in cho đến khi `i` là `9`, nó chỉ chạy đến `5` trước khi luồng chính bị dừng.
 
-If you run this code and only see output from the main thread, or don’t see any
-overlap, try increasing the numbers in the ranges to create more opportunities
-for the operating system to switch between the threads.
+Nếu chạy mã này mà chỉ thấy đầu ra từ luồng chính hoặc không thấy các luồng chạy đan xen, hãy thử tăng các con số trong các phạm vi để hệ điều hành có thêm cơ hội chuyển đổi giữa các luồng.
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Đừng xóa nếu không các liên kết có thể bị hỏng. -->
 
 <a id="waiting-for-all-threads-to-finish-using-join-handles"></a>
 
-### Waiting for All Threads to Finish
+### Chờ tất cả luồng chạy xong
 
-The code in Listing 16-1 not only stops the spawned thread prematurely most of
-the time due to the main thread ending, but because there is no guarantee on
-the order in which threads run, we also can’t guarantee that the spawned thread
-will get to run at all!
+Mã trong Listing 16-1 không chỉ thường dừng luồng được tạo ra quá sớm do luồng chính kết thúc, mà vì không có gì đảm bảo thứ tự chạy của các luồng, chúng ta cũng không thể chắc chắn rằng luồng được tạo ra sẽ có cơ hội chạy!
 
-We can fix the problem of the spawned thread not running or of it ending
-prematurely by saving the return value of `thread::spawn` in a variable. The
-return type of `thread::spawn` is `JoinHandle<T>`. A `JoinHandle<T>` is an
-owned value that, when we call the `join` method on it, will wait for its
-thread to finish. Listing 16-2 shows how to use the `JoinHandle<T>` of the
-thread we created in Listing 16-1 and how to call `join` to make sure the
-spawned thread finishes before `main` exits.
+Chúng ta có thể khắc phục việc luồng được tạo ra không chạy hoặc kết thúc quá sớm bằng cách lưu giá trị trả về của `thread::spawn` vào một biến. Kiểu trả về của `thread::spawn` là `JoinHandle<T>`. Một `JoinHandle<T>` là một giá trị có quyền sở hữu, khi gọi phương thức `join` trên giá trị đó, chương trình sẽ chờ luồng của nó chạy xong. Listing 16-2 cho biết cách dùng `JoinHandle<T>` của luồng mà chúng ta đã tạo trong Listing 16-1 và cách gọi `join` để đảm bảo luồng được tạo ra chạy xong trước khi `main` thoát.
 
 <Listing number="16-2" file-name="src/main.rs" caption="Saving a `JoinHandle<T>` from `thread::spawn` to guarantee the thread is run to completion">
 
@@ -108,15 +64,11 @@ spawned thread finishes before `main` exits.
 
 </Listing>
 
-Calling `join` on the handle blocks the thread currently running until the
-thread represented by the handle terminates. _Blocking_ a thread means that
-thread is prevented from performing work or exiting. Because we’ve put the call
-to `join` after the main thread’s `for` loop, running Listing 16-2 should
-produce output similar to this:
+Gọi `join` trên handle sẽ chặn luồng hiện đang chạy cho đến khi luồng được handle đại diện kết thúc. _Chặn (blocking)_ một luồng nghĩa là ngăn luồng đó thực hiện công việc hoặc thoát. Vì chúng ta đặt lệnh gọi `join` sau vòng lặp `for` của luồng chính, chạy Listing 16-2 sẽ cho đầu ra tương tự như sau:
 
-<!-- Not extracting output because changes to this output aren't significant;
-the changes are likely to be due to the threads running differently rather than
-changes in the compiler -->
+<!-- Không trích xuất đầu ra vì những thay đổi trong đầu ra này không đáng kể;
+các thay đổi có thể là do các luồng chạy khác nhau chứ không phải do những
+thay đổi trong trình biên dịch -->
 
 ```text
 hi number 1 from the main thread!
@@ -134,11 +86,9 @@ hi number 8 from the spawned thread!
 hi number 9 from the spawned thread!
 ```
 
-The two threads continue alternating, but the main thread waits because of the
-call to `handle.join()` and does not end until the spawned thread is finished.
+Hai luồng tiếp tục luân phiên chạy, nhưng luồng chính chờ do lệnh gọi `handle.join()` và không kết thúc cho đến khi luồng được tạo ra chạy xong.
 
-But let’s see what happens when we instead move `handle.join()` before the
-`for` loop in `main`, like this:
+Nhưng hãy xem điều gì xảy ra nếu thay vào đó chúng ta chuyển `handle.join()` lên trước vòng lặp `for` trong `main`, như sau:
 
 <Listing file-name="src/main.rs">
 
@@ -148,12 +98,11 @@ But let’s see what happens when we instead move `handle.join()` before the
 
 </Listing>
 
-The main thread will wait for the spawned thread to finish and then run its
-`for` loop, so the output won’t be interleaved anymore, as shown here:
+Luồng chính sẽ chờ luồng được tạo ra chạy xong rồi mới chạy vòng lặp `for`, vì vậy đầu ra sẽ không còn đan xen nữa, như sau:
 
-<!-- Not extracting output because changes to this output aren't significant;
-the changes are likely to be due to the threads running differently rather than
-changes in the compiler -->
+<!-- Không trích xuất đầu ra vì những thay đổi trong đầu ra này không đáng kể;
+các thay đổi có thể là do các luồng chạy khác nhau chứ không phải do những
+thay đổi trong trình biên dịch -->
 
 ```text
 hi number 1 from the spawned thread!
@@ -171,24 +120,14 @@ hi number 3 from the main thread!
 hi number 4 from the main thread!
 ```
 
-Small details, such as where `join` is called, can affect whether or not your
-threads run at the same time.
+Những chi tiết nhỏ, chẳng hạn như vị trí gọi `join`, có thể ảnh hưởng đến việc các luồng của bạn có chạy cùng lúc hay không.
 
-### Using `move` Closures with Threads
+### Dùng closure `move` với luồng
 
-We’ll often use the `move` keyword with closures passed to `thread::spawn`
-because the closure will then take ownership of the values it uses from the
-environment, thus transferring ownership of those values from one thread to
-another. In [“Capturing References or Moving Ownership”][capture]<!-- ignore
---> in Chapter 13, we discussed `move` in the context of closures. Now we’ll
-concentrate more on the interaction between `move` and `thread::spawn`.
+Chúng ta thường dùng từ khóa `move` với các closure được truyền vào `thread::spawn` vì khi đó closure sẽ nhận quyền sở hữu các giá trị mà nó dùng từ môi trường, qua đó chuyển quyền sở hữu những giá trị ấy từ luồng này sang luồng khác. Trong [“Bắt giữ tham chiếu hoặc chuyển quyền sở hữu”][capture]<!-- ignore
+--> ở Chương 13, chúng ta đã thảo luận về `move` trong ngữ cảnh của closure. Giờ đây, chúng ta sẽ tập trung hơn vào sự tương tác giữa `move` và `thread::spawn`.
 
-Notice in Listing 16-1 that the closure we pass to `thread::spawn` takes no
-arguments: We’re not using any data from the main thread in the spawned
-thread’s code. To use data from the main thread in the spawned thread, the
-spawned thread’s closure must capture the values it needs. Listing 16-3 shows
-an attempt to create a vector in the main thread and use it in the spawned
-thread. However, this won’t work yet, as you’ll see in a moment.
+Hãy lưu ý trong Listing 16-1 rằng closure chúng ta truyền vào `thread::spawn` không nhận đối số nào: Chúng ta không dùng dữ liệu nào từ luồng chính trong mã của luồng được tạo ra. Để dùng dữ liệu từ luồng chính trong luồng được tạo ra, closure của luồng đó phải bắt giữ các giá trị cần thiết. Listing 16-3 minh họa một nỗ lực tạo vector trong luồng chính rồi dùng nó trong luồng được tạo ra. Tuy nhiên, cách này chưa hoạt động được, như bạn sẽ thấy ngay sau đây.
 
 <Listing number="16-3" file-name="src/main.rs" caption="Attempting to use a vector created by the main thread in another thread">
 
@@ -198,22 +137,15 @@ thread. However, this won’t work yet, as you’ll see in a moment.
 
 </Listing>
 
-The closure uses `v`, so it will capture `v` and make it part of the closure’s
-environment. Because `thread::spawn` runs this closure in a new thread, we
-should be able to access `v` inside that new thread. But when we compile this
-example, we get the following error:
+Closure dùng `v`, vì vậy nó sẽ bắt giữ `v` và đưa giá trị này vào môi trường của closure. Vì `thread::spawn` chạy closure này trong một luồng mới, chúng ta lẽ ra có thể truy cập `v` bên trong luồng mới đó. Nhưng khi biên dịch ví dụ này, chúng ta nhận được lỗi sau:
 
 ```console
 {{#include ../listings/ch16-fearless-concurrency/listing-16-03/output.txt}}
 ```
 
-Rust _infers_ how to capture `v`, and because `println!` only needs a reference
-to `v`, the closure tries to borrow `v`. However, there’s a problem: Rust can’t
-tell how long the spawned thread will run, so it doesn’t know whether the
-reference to `v` will always be valid.
+Rust _suy luận_ cách bắt giữ `v`, và vì `println!` chỉ cần một tham chiếu đến `v`, closure cố gắng mượn `v`. Tuy nhiên, có một vấn đề: Rust không thể biết luồng được tạo ra sẽ chạy trong bao lâu, nên không biết liệu tham chiếu đến `v` có luôn còn hợp lệ hay không.
 
-Listing 16-4 provides a scenario that’s more likely to have a reference to `v`
-that won’t be valid.
+Listing 16-4 đưa ra một tình huống mà khả năng tham chiếu đến `v` không còn hợp lệ cao hơn.
 
 <Listing number="16-4" file-name="src/main.rs" caption="A thread with a closure that attempts to capture a reference to `v` from a main thread that drops `v`">
 
@@ -223,18 +155,12 @@ that won’t be valid.
 
 </Listing>
 
-If Rust allowed us to run this code, there’s a possibility that the spawned
-thread would be immediately put in the background without running at all. The
-spawned thread has a reference to `v` inside, but the main thread immediately
-drops `v`, using the `drop` function we discussed in Chapter 15. Then, when the
-spawned thread starts to execute, `v` is no longer valid, so a reference to it
-is also invalid. Oh no!
+Nếu Rust cho phép chúng ta chạy mã này, có khả năng luồng được tạo ra sẽ bị đưa vào nền ngay lập tức mà không chạy chút nào. Bên trong luồng được tạo ra có một tham chiếu đến `v`, nhưng luồng chính lập tức loại bỏ `v` bằng cách dùng hàm `drop` mà chúng ta đã tìm hiểu ở Chương 15. Sau đó, khi luồng được tạo ra bắt đầu thực thi, `v` không còn hợp lệ nữa, nên tham chiếu đến nó cũng không hợp lệ. Không ổn rồi!
 
-To fix the compiler error in Listing 16-3, we can use the error message’s
-advice:
+Để sửa lỗi trình biên dịch trong Listing 16-3, chúng ta có thể làm theo gợi ý trong thông báo lỗi:
 
-<!-- manual-regeneration
-after automatic regeneration, look at listings/ch16-fearless-concurrency/listing-16-03/output.txt and copy the relevant part
+<!-- tái tạo thủ công
+sau khi tái tạo tự động, hãy xem listings/ch16-fearless-concurrency/listing-16-03/output.txt và sao chép phần liên quan
 -->
 
 ```text
@@ -244,10 +170,7 @@ help: to force the closure to take ownership of `v` (and any other referenced va
   |                                ++++
 ```
 
-By adding the `move` keyword before the closure, we force the closure to take
-ownership of the values it’s using rather than allowing Rust to infer that it
-should borrow the values. The modification to Listing 16-3 shown in Listing
-16-5 will compile and run as we intend.
+Bằng cách thêm từ khóa `move` trước closure, chúng ta buộc closure nhận quyền sở hữu các giá trị nó đang dùng thay vì để Rust suy luận rằng closure nên mượn các giá trị đó. Thay đổi đối với Listing 16-3 được thể hiện trong Listing 16-5 sẽ biên dịch và chạy như chúng ta mong muốn.
 
 <Listing number="16-5" file-name="src/main.rs" caption="Using the `move` keyword to force a closure to take ownership of the values it uses">
 
@@ -257,28 +180,23 @@ should borrow the values. The modification to Listing 16-3 shown in Listing
 
 </Listing>
 
-We might be tempted to try the same thing to fix the code in Listing 16-4 where
-the main thread called `drop` by using a `move` closure. However, this fix will
-not work because what Listing 16-4 is trying to do is disallowed for a
-different reason. If we added `move` to the closure, we would move `v` into the
-closure’s environment, and we could no longer call `drop` on it in the main
-thread. We would get this compiler error instead:
+Chúng ta có thể muốn thử cách tương tự để sửa mã trong Listing 16-4, nơi luồng chính gọi `drop`, bằng cách dùng closure `move`. Tuy nhiên, cách sửa này không hiệu quả vì Listing 16-4 đang cố thực hiện điều bị cấm vì một lý do khác. Nếu thêm `move` vào closure, chúng ta sẽ chuyển `v` vào môi trường của closure và không thể gọi `drop` trên giá trị đó trong luồng chính nữa. Thay vào đó, chúng ta sẽ nhận được lỗi trình biên dịch sau:
 
 ```console
 {{#include ../listings/ch16-fearless-concurrency/output-only-01-move-drop/output.txt}}
 ```
 
-Rust’s ownership rules have saved us again! We got an error from the code in
-Listing 16-3 because Rust was being conservative and only borrowing `v` for the
-thread, which meant the main thread could theoretically invalidate the spawned
-thread’s reference. By telling Rust to move ownership of `v` to the spawned
-thread, we’re guaranteeing to Rust that the main thread won’t use `v` anymore.
-If we change Listing 16-4 in the same way, we’re then violating the ownership
-rules when we try to use `v` in the main thread. The `move` keyword overrides
-Rust’s conservative default of borrowing; it doesn’t let us violate the
-ownership rules.
+Một lần nữa, các quy tắc về quyền sở hữu của Rust đã giúp chúng ta! Chúng ta gặp lỗi với đoạn mã trong
+Listing 16-3 vì Rust thận trọng và chỉ mượn `v` cho
+thread, nghĩa là về lý thuyết, thread chính có thể làm mất hiệu lực tham chiếu của thread được tạo.
+Khi bảo Rust chuyển quyền sở hữu `v` sang thread được tạo, chúng ta
+đảm bảo với Rust rằng thread chính sẽ không dùng `v` nữa.
+Nếu thay đổi Listing 16-4 theo cách tương tự, chúng ta sẽ vi phạm các quy tắc về quyền sở hữu
+khi cố dùng `v` trong thread chính. Từ khóa `move` ghi đè
+mặc định thận trọng của Rust là mượn; nó không cho phép chúng ta vi phạm các
+quy tắc về quyền sở hữu.
 
-Now that we’ve covered what threads are and the methods supplied by the thread
-API, let’s look at some situations in which we can use threads.
+Giờ đây, sau khi đã tìm hiểu thread là gì và các phương thức do
+API thread cung cấp, hãy cùng xem một số tình huống mà chúng ta có thể dùng thread.
 
 [capture]: ch13-01-closures.html#capturing-references-or-moving-ownership

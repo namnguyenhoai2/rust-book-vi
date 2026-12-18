@@ -1,63 +1,40 @@
-## Defining an Enum
+## Định nghĩa một enum
 
-Where structs give you a way of grouping together related fields and data, like
-a `Rectangle` with its `width` and `height`, enums give you a way of saying a
-value is one of a possible set of values. For example, we may want to say that
-`Rectangle` is one of a set of possible shapes that also includes `Circle` and
-`Triangle`. To do this, Rust allows us to encode these possibilities as an enum.
+Trong khi struct cho bạn cách nhóm các trường và dữ liệu có liên quan với nhau, chẳng hạn như `Rectangle` cùng với `width` và `height`, enum cho bạn cách biểu thị rằng một giá trị thuộc một tập hợp các giá trị có thể có. Ví dụ, ta có thể muốn nói rằng `Rectangle` là một trong những hình dạng có thể có, cùng với `Circle` và `Triangle`. Để làm điều này, Rust cho phép ta mã hóa các khả năng này dưới dạng enum.
 
-Let’s look at a situation we might want to express in code and see why enums
-are useful and more appropriate than structs in this case. Say we need to work
-with IP addresses. Currently, two major standards are used for IP addresses:
-version four and version six. Because these are the only possibilities for an
-IP address that our program will come across, we can _enumerate_ all possible
-variants, which is where enumeration gets its name.
+Hãy xem một tình huống mà ta có thể muốn biểu đạt bằng code và tìm hiểu vì sao enum hữu ích cũng như phù hợp hơn struct trong trường hợp này. Giả sử ta cần làm việc với địa chỉ IP. Hiện nay, có hai tiêu chuẩn chính được sử dụng cho địa chỉ IP: phiên bản bốn và phiên bản sáu. Vì đây là những khả năng duy nhất mà chương trình của ta sẽ gặp phải đối với một địa chỉ IP, ta có thể _liệt kê_ tất cả các biến thể có thể có; đây cũng là nguồn gốc tên gọi của kiểu liệt kê.
 
-Any IP address can be either a version four or a version six address, but not
-both at the same time. That property of IP addresses makes the enum data
-structure appropriate because an enum value can only be one of its variants.
-Both version four and version six addresses are still fundamentally IP
-addresses, so they should be treated as the same type when the code is handling
-situations that apply to any kind of IP address.
+Bất kỳ địa chỉ IP nào cũng có thể là địa chỉ phiên bản bốn hoặc phiên bản sáu, nhưng không thể đồng thời là cả hai. Đặc điểm này của địa chỉ IP khiến cấu trúc dữ liệu enum trở nên phù hợp, vì một giá trị enum chỉ có thể là một trong các biến thể của nó. Địa chỉ phiên bản bốn và phiên bản sáu về bản chất vẫn đều là địa chỉ IP, vì vậy chúng nên được xem là cùng một kiểu khi code xử lý các tình huống áp dụng cho mọi loại địa chỉ IP.
 
-We can express this concept in code by defining an `IpAddrKind` enumeration and
-listing the possible kinds an IP address can be, `V4` and `V6`. These are the
-variants of the enum:
+Ta có thể biểu đạt khái niệm này trong code bằng cách định nghĩa một enum `IpAddrKind` và liệt kê các loại địa chỉ IP có thể có: `V4` và `V6`. Đây là các biến thể của enum:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-01-defining-enums/src/main.rs:def}}
 ```
 
-`IpAddrKind` is now a custom data type that we can use elsewhere in our code.
+`IpAddrKind` giờ đây là một kiểu dữ liệu tùy chỉnh mà ta có thể sử dụng ở những nơi khác trong code.
 
-### Enum Values
+### Giá trị enum
 
-We can create instances of each of the two variants of `IpAddrKind` like this:
+Ta có thể tạo các thực thể thuộc từng biến thể trong hai biến thể của `IpAddrKind` như sau:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-01-defining-enums/src/main.rs:instance}}
 ```
 
-Note that the variants of the enum are namespaced under its identifier, and we
-use a double colon to separate the two. This is useful because now both values
-`IpAddrKind::V4` and `IpAddrKind::V6` are of the same type: `IpAddrKind`. We
-can then, for instance, define a function that takes any `IpAddrKind`:
+Lưu ý rằng các biến thể của enum nằm trong namespace của tên định danh enum, và ta dùng dấu hai chấm kép để phân tách chúng. Điều này hữu ích vì giờ đây cả hai giá trị `IpAddrKind::V4` và `IpAddrKind::V6` đều cùng kiểu: `IpAddrKind`. Sau đó, chẳng hạn, ta có thể định nghĩa một hàm nhận bất kỳ `IpAddrKind` nào:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-01-defining-enums/src/main.rs:fn}}
 ```
 
-And we can call this function with either variant:
+Và ta có thể gọi hàm này với một trong hai biến thể:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-01-defining-enums/src/main.rs:fn_call}}
 ```
 
-Using enums has even more advantages. Thinking more about our IP address type,
-at the moment we don’t have a way to store the actual IP address _data_; we
-only know what _kind_ it is. Given that you just learned about structs in
-Chapter 5, you might be tempted to tackle this problem with structs as shown in
-Listing 6-1.
+Việc sử dụng enum còn có nhiều lợi ích hơn nữa. Xét kỹ hơn về kiểu địa chỉ IP, hiện tại ta chưa có cách lưu trữ _dữ liệu_ địa chỉ IP thực tế; ta chỉ biết nó thuộc _loại_ nào. Sau khi vừa tìm hiểu về struct trong Chương 5, có thể bạn sẽ muốn giải quyết vấn đề này bằng struct như minh họa trong Listing 6-1.
 
 <Listing number="6-1" caption="Storing the data and `IpAddrKind` variant of an IP address using a `struct`">
 
@@ -67,51 +44,23 @@ Listing 6-1.
 
 </Listing>
 
-Here, we’ve defined a struct `IpAddr` that has two fields: a `kind` field that
-is of type `IpAddrKind` (the enum we defined previously) and an `address` field
-of type `String`. We have two instances of this struct. The first is `home`,
-and it has the value `IpAddrKind::V4` as its `kind` with associated address
-data of `127.0.0.1`. The second instance is `loopback`. It has the other
-variant of `IpAddrKind` as its `kind` value, `V6`, and has address `::1`
-associated with it. We’ve used a struct to bundle the `kind` and `address`
-values together, so now the variant is associated with the value.
+Ở đây, ta đã định nghĩa một struct `IpAddr` có hai trường: trường `kind` thuộc kiểu `IpAddrKind` (enum mà ta đã định nghĩa trước đó) và trường `address` thuộc kiểu `String`. Ta có hai thực thể của struct này. Thực thể đầu tiên là `home`, có giá trị `IpAddrKind::V4` trong trường `kind` cùng với dữ liệu địa chỉ tương ứng là `127.0.0.1`. Thực thể thứ hai là `loopback`. Nó có biến thể còn lại của `IpAddrKind` làm giá trị cho trường `kind`, tức `V6`, và có địa chỉ `::1` tương ứng. Ta đã dùng struct để nhóm các giá trị `kind` và `address` lại với nhau, nhờ đó biến thể được gắn với giá trị tương ứng.
 
-However, representing the same concept using just an enum is more concise:
-Rather than an enum inside a struct, we can put data directly into each enum
-variant. This new definition of the `IpAddr` enum says that both `V4` and `V6`
-variants will have associated `String` values:
+Tuy nhiên, biểu diễn cùng khái niệm chỉ bằng enum sẽ ngắn gọn hơn: Thay vì đặt enum bên trong struct, ta có thể đưa dữ liệu trực tiếp vào từng biến thể enum. Định nghĩa mới này của enum `IpAddr` cho biết cả hai biến thể `V4` và `V6` đều có các giá trị `String` đi kèm:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-02-enum-with-data/src/main.rs:here}}
 ```
 
-We attach data to each variant of the enum directly, so there is no need for an
-extra struct. Here, it’s also easier to see another detail of how enums work:
-The name of each enum variant that we define also becomes a function that
-constructs an instance of the enum. That is, `IpAddr::V4()` is a function call
-that takes a `String` argument and returns an instance of the `IpAddr` type. We
-automatically get this constructor function defined as a result of defining the
-enum.
+Ta gắn dữ liệu trực tiếp vào từng biến thể của enum, vì vậy không cần thêm struct. Ở đây, ta cũng dễ dàng thấy thêm một chi tiết khác về cách enum hoạt động: Tên của mỗi biến thể enum mà ta định nghĩa cũng trở thành một hàm tạo nên một thực thể của enum. Tức là, `IpAddr::V4()` là một lời gọi hàm nhận đối số `String` và trả về một thực thể thuộc kiểu `IpAddr`. Khi định nghĩa enum, ta tự động nhận được hàm tạo này.
 
-There’s another advantage to using an enum rather than a struct: Each variant
-can have different types and amounts of associated data. Version four IP
-addresses will always have four numeric components that will have values
-between 0 and 255. If we wanted to store `V4` addresses as four `u8` values but
-still express `V6` addresses as one `String` value, we wouldn’t be able to with
-a struct. Enums handle this case with ease:
+Dùng enum thay vì struct còn có một lợi ích khác: Mỗi biến thể có thể có các kiểu và lượng dữ liệu đi kèm khác nhau. Địa chỉ IP phiên bản bốn luôn có bốn thành phần số với giá trị từ 0 đến 255. Nếu muốn lưu địa chỉ `V4` dưới dạng bốn giá trị `u8`, nhưng vẫn biểu diễn địa chỉ `V6` dưới dạng một giá trị `String`, ta không thể làm được điều đó bằng struct. Enum xử lý trường hợp này một cách dễ dàng:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-03-variants-with-different-data/src/main.rs:here}}
 ```
 
-We’ve shown several different ways to define data structures to store version
-four and version six IP addresses. However, as it turns out, wanting to store
-IP addresses and encode which kind they are is so common that [the standard
-library has a definition we can use!][IpAddr]<!-- ignore --> Let’s look at how
-the standard library defines `IpAddr`. It has the exact enum and variants that
-we’ve defined and used, but it embeds the address data inside the variants in
-the form of two different structs, which are defined differently for each
-variant:
+Ta đã trình bày một số cách khác nhau để định nghĩa cấu trúc dữ liệu lưu địa chỉ IP phiên bản bốn và phiên bản sáu. Tuy nhiên, việc muốn lưu địa chỉ IP và mã hóa loại địa chỉ phổ biến đến mức [thư viện chuẩn đã có định nghĩa để ta sử dụng!][IpAddr]<!-- ignore --> Hãy xem thư viện chuẩn định nghĩa `IpAddr` như thế nào. Thư viện có chính enum và các biến thể mà ta đã định nghĩa và sử dụng, nhưng nhúng dữ liệu địa chỉ vào bên trong các biến thể dưới dạng hai struct khác nhau, được định nghĩa riêng cho từng biến thể:
 
 ```rust
 struct Ipv4Addr {
@@ -128,18 +77,11 @@ enum IpAddr {
 }
 ```
 
-This code illustrates that you can put any kind of data inside an enum variant:
-strings, numeric types, or structs, for example. You can even include another
-enum! Also, standard library types are often not much more complicated than
-what you might come up with.
+Đoạn code này minh họa rằng bạn có thể đưa bất kỳ loại dữ liệu nào vào bên trong một biến thể enum, chẳng hạn như chuỗi, kiểu số hoặc struct. Bạn thậm chí có thể đưa một enum khác vào! Ngoài ra, các kiểu trong thư viện chuẩn thường không phức tạp hơn nhiều so với những gì bạn có thể tự nghĩ ra.
 
-Note that even though the standard library contains a definition for `IpAddr`,
-we can still create and use our own definition without conflict because we
-haven’t brought the standard library’s definition into our scope. We’ll talk
-more about bringing types into scope in Chapter 7.
+Lưu ý rằng dù thư viện chuẩn có định nghĩa `IpAddr`, ta vẫn có thể tạo và sử dụng định nghĩa của riêng mình mà không xảy ra xung đột, vì ta chưa đưa định nghĩa của thư viện chuẩn vào phạm vi hiện tại. Ta sẽ tìm hiểu thêm về cách đưa các kiểu vào phạm vi trong Chương 7.
 
-Let’s look at another example of an enum in Listing 6-2: This one has a wide
-variety of types embedded in its variants.
+Hãy xem một ví dụ enum khác trong Listing 6-2: enum này có nhiều kiểu dữ liệu khác nhau được nhúng trong các biến thể.
 
 <Listing number="6-2" caption="A `Message` enum whose variants each store different amounts and types of values">
 
@@ -149,90 +91,53 @@ variety of types embedded in its variants.
 
 </Listing>
 
-This enum has four variants with different types:
+Enum này có bốn biến thể với các kiểu dữ liệu khác nhau:
 
-- `Quit`: Has no data associated with it at all
-- `Move`: Has named fields, like a struct does
-- `Write`: Includes a single `String`
-- `ChangeColor`: Includes three `i32` values
+- `Quit`: Không có dữ liệu đi kèm
+- `Move`: Có các trường được đặt tên, giống như struct
+- `Write`: Chứa một `String`
+- `ChangeColor`: Chứa ba giá trị `i32`
 
-Defining an enum with variants such as the ones in Listing 6-2 is similar to
-defining different kinds of struct definitions, except the enum doesn’t use the
-`struct` keyword and all the variants are grouped together under the `Message`
-type. The following structs could hold the same data that the preceding enum
-variants hold:
+Định nghĩa một enum với các biến thể như trong Listing 6-2 cũng tương tự như định nghĩa nhiều kiểu struct khác nhau, ngoại trừ việc enum không dùng từ khóa `struct` và tất cả các biến thể được nhóm lại dưới kiểu `Message`. Các struct sau đây có thể chứa cùng dữ liệu với các biến thể enum vừa nêu:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-04-structs-similar-to-message-enum/src/main.rs:here}}
 ```
 
-But if we used the different structs, each of which has its own type, we
-couldn’t as easily define a function to take any of these kinds of messages as
-we could with the `Message` enum defined in Listing 6-2, which is a single type.
+Nhưng nếu dùng các struct riêng biệt, mỗi struct có kiểu riêng, ta sẽ khó định nghĩa một hàm nhận bất kỳ loại thông điệp nào trong số này hơn so với khi dùng enum `Message` được định nghĩa trong Listing 6-2, vốn chỉ là một kiểu duy nhất.
 
-There is one more similarity between enums and structs: Just as we’re able to
-define methods on structs using `impl`, we’re also able to define methods on
-enums. Here’s a method named `call` that we could define on our `Message` enum:
+Enum và struct còn có một điểm tương đồng nữa: Cũng như có thể định nghĩa các phương thức trên struct bằng `impl`, ta cũng có thể định nghĩa phương thức trên enum. Đây là phương thức tên `call` mà ta có thể định nghĩa trên enum `Message`:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-05-methods-on-enums/src/main.rs:here}}
 ```
 
-The body of the method would use `self` to get the value that we called the
-method on. In this example, we’ve created a variable `m` that has the value
-`Message::Write(String::from("hello"))`, and that is what `self` will be in the
-body of the `call` method when `m.call()` runs.
+Phần thân của phương thức sẽ dùng `self` để lấy giá trị mà ta gọi phương thức trên đó. Trong ví dụ này, ta đã tạo một biến `m` có giá trị `Message::Write(String::from("hello"))`; đó cũng là giá trị của `self` trong phần thân phương thức `call` khi `m.call()` chạy.
 
-Let’s look at another enum in the standard library that is very common and
-useful: `Option`.
+Hãy cùng xem một enum khác trong thư viện chuẩn, rất phổ biến và hữu ích: `Option`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-option-enum-and-its-advantages-over-null-values"></a>
 
-### The `Option` Enum
+### Enum `Option`
 
-This section explores a case study of `Option`, which is another enum defined
-by the standard library. The `Option` type encodes the very common scenario in
-which a value could be something, or it could be nothing.
+Phần này tìm hiểu một trường hợp thực tế về `Option`, một enum khác do thư viện chuẩn định nghĩa. Kiểu `Option` biểu diễn tình huống rất phổ biến trong đó một giá trị có thể có hoặc không có.
 
-For example, if you request the first item in a non-empty list, you would get
-a value. If you request the first item in an empty list, you would get nothing.
-Expressing this concept in terms of the type system means the compiler can
-check whether you’ve handled all the cases you should be handling; this
-functionality can prevent bugs that are extremely common in other programming
-languages.
+Ví dụ, nếu bạn yêu cầu phần tử đầu tiên trong một danh sách không rỗng, bạn sẽ nhận được một giá trị. Nếu yêu cầu phần tử đầu tiên trong một danh sách rỗng, bạn sẽ không nhận được gì. Biểu đạt khái niệm này bằng hệ thống kiểu có nghĩa là compiler có thể kiểm tra xem bạn đã xử lý tất cả các trường hợp cần xử lý hay chưa; chức năng này có thể ngăn ngừa những lỗi cực kỳ phổ biến trong các ngôn ngữ lập trình khác.
 
-Programming language design is often thought of in terms of which features you
-include, but the features you exclude are important too. Rust doesn’t have the
-null feature that many other languages have. _Null_ is a value that means there
-is no value there. In languages with null, variables can always be in one of
-two states: null or not-null.
+Thiết kế ngôn ngữ lập trình thường được nhìn nhận qua các tính năng được đưa vào, nhưng những tính năng bị loại trừ cũng rất quan trọng. Rust không có tính năng null như nhiều ngôn ngữ khác. _Null_ là một giá trị biểu thị rằng không có giá trị nào ở đó. Trong các ngôn ngữ có null, biến luôn có thể ở một trong hai trạng thái: null hoặc không null.
 
-In his 2009 presentation “Null References: The Billion Dollar Mistake,” Tony
-Hoare, the inventor of null, had this to say:
+Trong bài thuyết trình năm 2009 “Tham chiếu null: Sai lầm trị giá hàng tỷ đô la”, Tony Hoare, người phát minh ra null, đã nói:
 
-> I call it my billion-dollar mistake. At that time, I was designing the first
-> comprehensive type system for references in an object-oriented language. My
-> goal was to ensure that all use of references should be absolutely safe, with
-> checking performed automatically by the compiler. But I couldn’t resist the
-> temptation to put in a null reference, simply because it was so easy to
-> implement. This has led to innumerable errors, vulnerabilities, and system
-> crashes, which have probably caused a billion dollars of pain and damage in
-> the last forty years.
+> Tôi gọi đó là sai lầm trị giá hàng tỷ đô la của mình. Khi ấy, tôi đang thiết kế hệ thống kiểu toàn diện đầu tiên cho tham chiếu trong một ngôn ngữ hướng đối tượng. Mục tiêu của tôi là đảm bảo mọi thao tác sử dụng tham chiếu đều tuyệt đối an toàn, với việc kiểm tra được compiler tự động thực hiện. Nhưng tôi không cưỡng lại được sự cám dỗ đưa tham chiếu null vào, đơn giản vì nó quá dễ triển khai. Điều này đã dẫn đến vô số lỗi, lỗ hổng bảo mật và sự cố hệ thống, có lẽ đã gây ra tổn thất và thiệt hại lên đến một tỷ đô la trong suốt bốn mươi năm qua.
 
-The problem with null values is that if you try to use a null value as a
-not-null value, you’ll get an error of some kind. Because this null or not-null
-property is pervasive, it’s extremely easy to make this kind of error.
+Vấn đề với các giá trị null là nếu bạn cố dùng một giá trị null như một giá trị không-null, bạn sẽ gặp một loại lỗi nào đó. Vì thuộc tính null hoặc không-null này xuất hiện ở khắp nơi, nên rất dễ mắc lỗi kiểu này.
 
-However, the concept that null is trying to express is still a useful one: A
-null is a value that is currently invalid or absent for some reason.
+Tuy nhiên, khái niệm mà null muốn biểu đạt vẫn hữu ích: Null là một giá trị hiện không hợp lệ hoặc không tồn tại vì lý do nào đó.
 
-The problem isn’t really with the concept but with the particular
-implementation. As such, Rust does not have nulls, but it does have an enum
-that can encode the concept of a value being present or absent. This enum is
-`Option<T>`, and it is [defined by the standard library][option]<!-- ignore -->
-as follows:
+Vấn đề thực ra không nằm ở khái niệm mà ở cách triển khai cụ thể. Vì vậy, Rust không có null, nhưng có một enum có thể biểu diễn khái niệm một giá trị hiện diện hoặc vắng mặt. Enum này là `Option<T>`, và được [thư viện chuẩn định nghĩa][option]<!-- ignore -->
+như sau:
 
 ```rust
 enum Option<T> {
@@ -241,89 +146,40 @@ enum Option<T> {
 }
 ```
 
-The `Option<T>` enum is so useful that it’s even included in the prelude; you
-don’t need to bring it into scope explicitly. Its variants are also included in
-the prelude: You can use `Some` and `None` directly without the `Option::`
-prefix. The `Option<T>` enum is still just a regular enum, and `Some(T)` and
-`None` are still variants of type `Option<T>`.
+Enum `Option<T>` hữu ích đến mức nó còn được đưa vào prelude; bạn không cần đưa nó vào phạm vi một cách tường minh. Các biến thể của nó cũng được đưa vào prelude: Bạn có thể dùng trực tiếp `Some` và `None` mà không cần tiền tố `Option::`. Enum `Option<T>` vẫn chỉ là một enum thông thường, và `Some(T)` cùng `None` vẫn là các biến thể của kiểu `Option<T>`.
 
-The `<T>` syntax is a feature of Rust we haven’t talked about yet. It’s a
-generic type parameter, and we’ll cover generics in more detail in Chapter 10.
-For now, all you need to know is that `<T>` means that the `Some` variant of
-the `Option` enum can hold one piece of data of any type, and that each
-concrete type that gets used in place of `T` makes the overall `Option<T>` type
-a different type. Here are some examples of using `Option` values to hold
-number types and char types:
+Cú pháp `<T>` là một tính năng của Rust mà chúng ta chưa đề cập đến. Đây là một tham số kiểu generic, và chúng ta sẽ tìm hiểu kỹ hơn về generic trong Chương 10. Hiện tại, bạn chỉ cần biết rằng `<T>` có nghĩa là biến thể `Some` của enum `Option` có thể chứa một phần dữ liệu thuộc bất kỳ kiểu nào, và mỗi kiểu cụ thể được dùng thay cho `T` sẽ khiến kiểu `Option<T>` tổng thể trở thành một kiểu khác. Sau đây là một số ví dụ dùng các giá trị `Option` để chứa kiểu số và kiểu char:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-06-option-examples/src/main.rs:here}}
 ```
 
-The type of `some_number` is `Option<i32>`. The type of `some_char` is
-`Option<char>`, which is a different type. Rust can infer these types because
-we’ve specified a value inside the `Some` variant. For `absent_number`, Rust
-requires us to annotate the overall `Option` type: The compiler can’t infer the
-type that the corresponding `Some` variant will hold by looking only at a
-`None` value. Here, we tell Rust that we mean for `absent_number` to be of type
-`Option<i32>`.
+Kiểu của `some_number` là `Option<i32>`. Kiểu của `some_char` là
+`Option<char>`, một kiểu khác. Rust có thể suy luận các kiểu này vì chúng ta đã chỉ định một giá trị bên trong biến thể `Some`. Với `absent_number`, Rust yêu cầu chúng ta chú thích kiểu `Option` tổng thể: Trình biên dịch không thể suy luận kiểu mà biến thể `Some` tương ứng sẽ chứa chỉ bằng cách xem một giá trị `None`. Ở đây, chúng ta cho Rust biết rằng `absent_number` có kiểu `Option<i32>`.
 
-When we have a `Some` value, we know that a value is present, and the value is
-held within the `Some`. When we have a `None` value, in some sense it means the
-same thing as null: We don’t have a valid value. So, why is having `Option<T>`
-any better than having null?
+Khi có một giá trị `Some`, chúng ta biết rằng có một giá trị hiện diện, và giá trị đó được chứa bên trong `Some`. Khi có một giá trị `None`, theo một nghĩa nào đó, nó cũng có nghĩa như null: Chúng ta không có giá trị hợp lệ. Vậy tại sao dùng `Option<T>` lại tốt hơn dùng null?
 
-In short, because `Option<T>` and `T` (where `T` can be any type) are different
-types, the compiler won’t let us use an `Option<T>` value as if it were
-definitely a valid value. For example, this code won’t compile, because it’s
-trying to add an `i8` to an `Option<i8>`:
+Nói ngắn gọn, vì `Option<T>` và `T` (trong đó `T` có thể là bất kỳ kiểu nào) là các kiểu khác nhau, trình biên dịch sẽ không cho phép chúng ta dùng một giá trị `Option<T>` như thể chắc chắn đó là một giá trị hợp lệ. Ví dụ, đoạn mã này sẽ không biên dịch được vì nó đang cố cộng một `i8` với một `Option<i8>`:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-07-cant-use-option-directly/src/main.rs:here}}
 ```
 
-If we run this code, we get an error message like this one:
+Nếu chạy đoạn mã này, chúng ta sẽ nhận được một thông báo lỗi như sau:
 
 ```console
 {{#include ../listings/ch06-enums-and-pattern-matching/no-listing-07-cant-use-option-directly/output.txt}}
 ```
 
-Intense! In effect, this error message means that Rust doesn’t understand how
-to add an `i8` and an `Option<i8>`, because they’re different types. When we
-have a value of a type like `i8` in Rust, the compiler will ensure that we
-always have a valid value. We can proceed confidently without having to check
-for null before using that value. Only when we have an `Option<i8>` (or
-whatever type of value we’re working with) do we have to worry about possibly
-not having a value, and the compiler will make sure we handle that case before
-using the value.
+Khá dữ dội! Thực chất, thông báo lỗi này có nghĩa là Rust không biết cách cộng một `i8` với một `Option<i8>`, vì chúng là các kiểu khác nhau. Khi có một giá trị thuộc kiểu như `i8` trong Rust, trình biên dịch sẽ đảm bảo rằng chúng ta luôn có một giá trị hợp lệ. Chúng ta có thể yên tâm tiếp tục mà không cần kiểm tra null trước khi dùng giá trị đó. Chỉ khi có một `Option<i8>` (hoặc bất kỳ kiểu giá trị nào khác mà chúng ta đang làm việc) thì chúng ta mới cần lo lắng về khả năng không có giá trị, và trình biên dịch sẽ đảm bảo chúng ta xử lý trường hợp đó trước khi dùng giá trị.
 
-In other words, you have to convert an `Option<T>` to a `T` before you can
-perform `T` operations with it. Generally, this helps catch one of the most
-common issues with null: assuming that something isn’t null when it actually is.
+Nói cách khác, bạn phải chuyển đổi một `Option<T>` thành một `T` trước khi có thể thực hiện các thao tác `T` với nó. Nhìn chung, điều này giúp phát hiện một trong những vấn đề thường gặp nhất với null: cho rằng một thứ không phải null trong khi thực tế lại là null.
 
-Eliminating the risk of incorrectly assuming a not-null value helps you be more
-confident in your code. In order to have a value that can possibly be null, you
-must explicitly opt in by making the type of that value `Option<T>`. Then, when
-you use that value, you are required to explicitly handle the case when the
-value is null. Everywhere that a value has a type that isn’t an `Option<T>`,
-you _can_ safely assume that the value isn’t null. This was a deliberate design
-decision for Rust to limit null’s pervasiveness and increase the safety of Rust
-code.
+Loại bỏ nguy cơ nhầm lẫn rằng một giá trị là không-null giúp bạn tự tin hơn vào mã của mình. Để có một giá trị có thể là null, bạn phải chủ động chọn điều đó bằng cách đặt kiểu của giá trị ấy thành `Option<T>`. Sau đó, khi dùng giá trị đó, bạn phải xử lý tường minh trường hợp giá trị là null. Ở mọi nơi mà giá trị có kiểu không phải `Option<T>`, bạn _có thể_ yên tâm cho rằng giá trị đó không phải null. Đây là một quyết định thiết kế có chủ đích của Rust nhằm hạn chế việc null xuất hiện tràn lan và tăng độ an toàn của mã Rust.
 
-So how do you get the `T` value out of a `Some` variant when you have a value
-of type `Option<T>` so that you can use that value? The `Option<T>` enum has a
-large number of methods that are useful in a variety of situations; you can
-check them out in [its documentation][docs]<!-- ignore -->. Becoming familiar
-with the methods on `Option<T>` will be extremely useful in your journey with
-Rust.
+Vậy làm thế nào để lấy giá trị `T` ra khỏi một biến thể `Some` khi bạn có một giá trị kiểu `Option<T>`, để có thể dùng giá trị đó? Enum `Option<T>` có rất nhiều phương thức hữu ích trong nhiều tình huống; bạn có thể xem chúng trong [tài liệu của enum][docs]<!-- ignore -->. Làm quen với các phương thức của `Option<T>` sẽ rất hữu ích trong quá trình tìm hiểu Rust.
 
-In general, in order to use an `Option<T>` value, you want to have code that
-will handle each variant. You want some code that will run only when you have a
-`Some(T)` value, and this code is allowed to use the inner `T`. You want some
-other code to run only if you have a `None` value, and that code doesn’t have a
-`T` value available. The `match` expression is a control flow construct that
-does just this when used with enums: It will run different code depending on
-which variant of the enum it has, and that code can use the data inside the
-matching value.
+Nhìn chung, để dùng một giá trị `Option<T>`, bạn cần có mã xử lý từng biến thể. Bạn cần một đoạn mã chỉ chạy khi có giá trị `Some(T)`, và đoạn mã này được phép dùng giá trị bên trong `T`. Bạn cần một đoạn mã khác chỉ chạy khi có giá trị `None`, và đoạn mã đó không có sẵn giá trị `T`. Biểu thức `match` là một cấu trúc điều khiển luồng thực hiện đúng việc này khi được dùng với enum: Nó chạy những đoạn mã khác nhau tùy theo biến thể của enum, và đoạn mã đó có thể dùng dữ liệu bên trong giá trị tương ứng.
 
 [IpAddr]: ../std/net/enum.IpAddr.html
 [option]: ../std/option/enum.Option.html

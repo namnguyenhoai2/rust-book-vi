@@ -1,22 +1,18 @@
-## Customizing Builds with Release Profiles
+## Tùy chỉnh bản build bằng release profile
 
-In Rust, _release profiles_ are predefined, customizable profiles with
-different configurations that allow a programmer to have more control over
-various options for compiling code. Each profile is configured independently of
-the others.
+Trong Rust, _release profile_ là các profile được xác định trước và có thể tùy chỉnh, với các cấu hình khác nhau cho phép lập trình viên kiểm soát tốt hơn nhiều tùy chọn biên dịch mã. Mỗi profile được cấu hình độc lập với các profile khác.
 
-Cargo has two main profiles: the `dev` profile Cargo uses when you run `cargo
+Cargo có hai profile chính: profile `dev` mà Cargo sử dụng khi bạn chạy `cargo
 build`, and the `release` profile Cargo uses when you run `cargo build
---release`. The `dev` profile is defined with good defaults for development,
-and the `release` profile has good defaults for release builds.
+--release`. The `dev` profile được xác định với các giá trị mặc định phù hợp cho quá trình phát triển, còn profile `release` có các giá trị mặc định phù hợp cho các bản build phát hành.
 
-These profile names might be familiar from the output of your builds:
+Có thể bạn đã thấy tên các profile này trong kết quả build:
 
 <!-- manual-regeneration
-anywhere, run:
+ở bất kỳ đâu, hãy chạy:
 cargo build
 cargo build --release
-and ensure output below is accurate
+và đảm bảo kết quả bên dưới chính xác
 -->
 
 ```console
@@ -26,15 +22,11 @@ $ cargo build --release
     Finished `release` profile [optimized] target(s) in 0.32s
 ```
 
-The `dev` and `release` are these different profiles used by the compiler.
+`dev` và `release` là hai profile khác nhau mà compiler sử dụng.
 
-Cargo has default settings for each of the profiles that apply when you haven't
-explicitly added any `[profile.*]` sections in the project’s _Cargo.toml_ file.
-By adding `[profile.*]` sections for any profile you want to customize, you
-override any subset of the default settings. For example, here are the default
-values for the `opt-level` setting for the `dev` and `release` profiles:
+Cargo có các thiết lập mặc định cho từng profile, áp dụng khi bạn chưa thêm rõ ràng bất kỳ phần `[profile.*]` nào vào tệp _Cargo.toml_ của dự án. Bằng cách thêm các phần `[profile.*]` cho bất kỳ profile nào bạn muốn tùy chỉnh, bạn có thể ghi đè một phần bất kỳ trong các thiết lập mặc định. Ví dụ, sau đây là các giá trị mặc định của thiết lập `opt-level` cho profile `dev` và `release`:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Tên tệp: Cargo.toml</span>
 
 ```toml
 [profile.dev]
@@ -44,32 +36,17 @@ opt-level = 0
 opt-level = 3
 ```
 
-The `opt-level` setting controls the number of optimizations Rust will apply to
-your code, with a range of 0 to 3. Applying more optimizations extends
-compiling time, so if you’re in development and compiling your code often,
-you’ll want fewer optimizations to compile faster even if the resultant code
-runs slower. The default `opt-level` for `dev` is therefore `0`. When you’re
-ready to release your code, it’s best to spend more time compiling. You’ll only
-compile in release mode once, but you’ll run the compiled program many times,
-so release mode trades longer compile time for code that runs faster. That is
-why the default `opt-level` for the `release` profile is `3`.
+Thiết lập `opt-level` kiểm soát số lượng tối ưu hóa mà Rust áp dụng cho mã của bạn, trong khoảng từ 0 đến 3. Áp dụng nhiều tối ưu hóa hơn sẽ làm tăng thời gian biên dịch. Vì vậy, nếu đang phát triển và thường xuyên biên dịch mã, bạn nên dùng ít tối ưu hóa hơn để biên dịch nhanh hơn, dù mã tạo ra sẽ chạy chậm hơn. Do đó, giá trị mặc định của `opt-level` cho `dev` là `0`. Khi sẵn sàng phát hành mã, bạn nên dành nhiều thời gian hơn cho việc biên dịch. Bạn chỉ biên dịch ở chế độ phát hành một lần, nhưng sẽ chạy chương trình đã biên dịch nhiều lần, vì vậy chế độ phát hành đánh đổi thời gian biên dịch lâu hơn để có mã chạy nhanh hơn. Đó là lý do giá trị mặc định của `opt-level` cho profile `release` là `3`.
 
-You can override a default setting by adding a different value for it in
-_Cargo.toml_. For example, if we want to use optimization level 1 in the
-development profile, we can add these two lines to our project’s _Cargo.toml_
-file:
+Bạn có thể ghi đè một thiết lập mặc định bằng cách thêm giá trị khác cho thiết lập đó vào _Cargo.toml_. Ví dụ, nếu muốn dùng mức tối ưu hóa 1 trong profile phát triển, chúng ta có thể thêm hai dòng sau vào tệp _Cargo.toml_ của dự án:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Tên tệp: Cargo.toml</span>
 
 ```toml
 [profile.dev]
 opt-level = 1
 ```
 
-This code overrides the default setting of `0`. Now when we run `cargo build`,
-Cargo will use the defaults for the `dev` profile plus our customization to
-`opt-level`. Because we set `opt-level` to `1`, Cargo will apply more
-optimizations than the default, but not as many as in a release build.
+Đoạn mã này ghi đè thiết lập mặc định `0`. Giờ đây, khi chạy `cargo build`, Cargo sẽ dùng các giá trị mặc định của profile `dev` cùng với tùy chỉnh `opt-level` của chúng ta. Vì đặt `opt-level` thành `1`, Cargo sẽ áp dụng nhiều tối ưu hóa hơn so với mặc định, nhưng không nhiều bằng khi build ở chế độ phát hành.
 
-For the full list of configuration options and defaults for each profile, see
-[Cargo’s documentation](https://doc.rust-lang.org/cargo/reference/profiles.html).
+Để xem danh sách đầy đủ các tùy chọn cấu hình và giá trị mặc định cho từng profile, hãy xem [tài liệu của Cargo](https://doc.rust-lang.org/cargo/reference/profiles.html).

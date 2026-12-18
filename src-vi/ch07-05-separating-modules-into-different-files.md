@@ -1,20 +1,18 @@
-## Separating Modules into Different Files
+## Tách các module vào những tệp riêng
 
-So far, all the examples in this chapter defined multiple modules in one file.
-When modules get large, you might want to move their definitions to a separate
-file to make the code easier to navigate.
+Cho đến nay, tất cả ví dụ trong chương này đều định nghĩa nhiều module trong cùng một tệp.
+Khi các module trở nên lớn hơn, bạn có thể muốn chuyển định nghĩa của chúng sang một
+tệp riêng để dễ điều hướng mã hơn.
 
-For example, let’s start from the code in Listing 7-17 that had multiple
-restaurant modules. We’ll extract modules into files instead of having all the
-modules defined in the crate root file. In this case, the crate root file is
-_src/lib.rs_, but this procedure also works with binary crates whose crate root
-file is _src/main.rs_.
+Ví dụ, hãy bắt đầu từ mã trong Listing 7-17, nơi có nhiều module nhà hàng. Chúng ta sẽ
+tách các module vào những tệp riêng thay vì định nghĩa tất cả module trong tệp crate root.
+Trong trường hợp này, tệp crate root là _src/lib.rs_, nhưng quy trình này cũng áp dụng
+cho các crate nhị phân có tệp crate root là _src/main.rs_.
 
-First, we’ll extract the `front_of_house` module to its own file. Remove the
-code inside the curly brackets for the `front_of_house` module, leaving only
-the `mod front_of_house;` declaration, so that _src/lib.rs_ contains the code
-shown in Listing 7-21. Note that this won’t compile until we create the
-_src/front_of_house.rs_ file in Listing 7-22.
+Trước tiên, chúng ta sẽ tách module `front_of_house` vào một tệp riêng. Xóa phần mã bên trong
+dấu ngoặc nhọn của module `front_of_house`, chỉ giữ lại phần khai báo `mod front_of_house;`, để _src/lib.rs_
+chứa mã như trong Listing 7-21. Lưu ý rằng mã sẽ chưa biên dịch được cho đến khi chúng ta tạo
+tệp _src/front_of_house.rs_ trong Listing 7-22.
 
 <Listing number="7-21" file-name="src/lib.rs" caption="Declaring the `front_of_house` module whose body will be in *src/front_of_house.rs*">
 
@@ -24,10 +22,9 @@ _src/front_of_house.rs_ file in Listing 7-22.
 
 </Listing>
 
-Next, place the code that was in the curly brackets into a new file named
-_src/front_of_house.rs_, as shown in Listing 7-22. The compiler knows to look
-in this file because it came across the module declaration in the crate root
-with the name `front_of_house`.
+Tiếp theo, đặt phần mã nằm trong dấu ngoặc nhọn vào một tệp mới có tên
+_src/front_of_house.rs_, như trong Listing 7-22. Trình biên dịch biết cần tìm tệp này
+vì nó đã gặp phần khai báo module trong crate root có tên `front_of_house`.
 
 <Listing number="7-22" file-name="src/front_of_house.rs" caption="Definitions inside the `front_of_house` module in *src/front_of_house.rs*">
 
@@ -37,22 +34,20 @@ with the name `front_of_house`.
 
 </Listing>
 
-Note that you only need to load a file using a `mod` declaration _once_ in your
-module tree. Once the compiler knows the file is part of the project (and knows
-where in the module tree the code resides because of where you’ve put the `mod`
-statement), other files in your project should refer to the loaded file’s code
-using a path to where it was declared, as covered in the [“Paths for Referring
-to an Item in the Module Tree”][paths]<!-- ignore --> section. In other words,
-`mod` is _not_ an “include” operation that you may have seen in other
-programming languages.
+Lưu ý rằng bạn chỉ cần tải một tệp bằng khai báo `mod` _một lần_ trong cây
+module. Khi trình biên dịch biết tệp là một phần của dự án (và biết mã nằm ở đâu trong cây
+module nhờ vị trí bạn đặt câu lệnh `mod`), các tệp khác trong dự án nên tham chiếu đến mã
+trong tệp đã tải bằng một đường dẫn đến nơi mã được khai báo, như đã trình bày trong phần
+[“Đường dẫn để tham chiếu đến một mục trong cây module”][paths]<!-- ignore -->. Nói cách khác,
+`mod` _không_ phải là thao tác “include” mà bạn có thể đã thấy trong các ngôn ngữ lập trình khác.
 
-Next, we’ll extract the `hosting` module to its own file. The process is a bit
-different because `hosting` is a child module of `front_of_house`, not of the
-root module. We’ll place the file for `hosting` in a new directory that will be
-named for its ancestors in the module tree, in this case _src/front_of_house_.
+Tiếp theo, chúng ta sẽ tách module `hosting` vào một tệp riêng. Quy trình này hơi
+khác vì `hosting` là module con của `front_of_house`, chứ không phải của module
+gốc. Chúng ta sẽ đặt tệp của `hosting` trong một thư mục mới có tên theo các module tổ tiên
+của nó trong cây module; trong trường hợp này là _src/front_of_house_.
 
-To start moving `hosting`, we change _src/front_of_house.rs_ to contain only
-the declaration of the `hosting` module:
+Để bắt đầu chuyển `hosting`, chúng ta thay đổi _src/front_of_house.rs_ để tệp này chỉ chứa
+phần khai báo module `hosting`:
 
 <Listing file-name="src/front_of_house.rs">
 
@@ -62,8 +57,8 @@ the declaration of the `hosting` module:
 
 </Listing>
 
-Then, we create a _src/front_of_house_ directory and a _hosting.rs_ file to
-contain the definitions made in the `hosting` module:
+Sau đó, chúng ta tạo thư mục _src/front_of_house_ và tệp _hosting.rs_ để
+chứa các định nghĩa trong module `hosting`:
 
 <Listing file-name="src/front_of_house/hosting.rs">
 
@@ -73,57 +68,56 @@ contain the definitions made in the `hosting` module:
 
 </Listing>
 
-If we instead put _hosting.rs_ in the _src_ directory, the compiler would
-expect the _hosting.rs_ code to be in a `hosting` module declared in the crate
-root and not declared as a child of the `front_of_house` module. The
-compiler’s rules for which files to check for which modules’ code mean the
-directories and files more closely match the module tree.
+Nếu thay vào đó chúng ta đặt _hosting.rs_ trong thư mục _src_, trình biên dịch sẽ
+mong đợi mã trong _hosting.rs_ nằm trong một module `hosting` được khai báo ở crate
+root, chứ không phải là module con của module `front_of_house`. Các quy tắc của trình biên dịch về
+việc cần kiểm tra tệp nào để tìm mã của từng module khiến cấu trúc thư mục và tệp khớp với
+cây module hơn.
 
-> ### Alternate File Paths
+> ### Các đường dẫn tệp thay thế
 >
-> So far we’ve covered the most idiomatic file paths the Rust compiler uses,
-> but Rust also supports an older style of file path. For a module named
-> `front_of_house` declared in the crate root, the compiler will look for the
-> module’s code in:
+> Cho đến nay, chúng ta đã tìm hiểu các đường dẫn tệp theo cách thông dụng nhất mà trình biên dịch Rust sử dụng,
+> nhưng Rust cũng hỗ trợ một kiểu đường dẫn tệp cũ hơn. Với một module có tên
+> `front_of_house` được khai báo trong crate root, trình biên dịch sẽ tìm mã của
+> module trong:
 >
-> - _src/front_of_house.rs_ (what we covered)
-> - _src/front_of_house/mod.rs_ (older style, still supported path)
+> - _src/front_of_house.rs_ (cách chúng ta đã tìm hiểu)
+> - _src/front_of_house/mod.rs_ (kiểu cũ, vẫn được hỗ trợ)
 >
-> For a module named `hosting` that is a submodule of `front_of_house`, the
-> compiler will look for the module’s code in:
+> Với một module có tên `hosting` là module con của `front_of_house`, trình biên dịch sẽ
+> tìm mã của module trong:
 >
-> - _src/front_of_house/hosting.rs_ (what we covered)
-> - _src/front_of_house/hosting/mod.rs_ (older style, still supported path)
+> - _src/front_of_house/hosting.rs_ (cách chúng ta đã tìm hiểu)
+> - _src/front_of_house/hosting/mod.rs_ (kiểu cũ, vẫn được hỗ trợ)
 >
-> If you use both styles for the same module, you’ll get a compiler error.
-> Using a mix of both styles for different modules in the same project is
-> allowed but might be confusing for people navigating your project.
+> Nếu bạn dùng cả hai kiểu cho cùng một module, trình biên dịch sẽ báo lỗi.
+> Có thể kết hợp cả hai kiểu cho các module khác nhau trong cùng một dự án, nhưng điều này
+> có thể gây khó hiểu cho những người điều hướng dự án của bạn.
 >
-> The main downside to the style that uses files named _mod.rs_ is that your
-> project can end up with many files named _mod.rs_, which can get confusing
-> when you have them open in your editor at the same time.
+> Nhược điểm chính của kiểu dùng các tệp có tên _mod.rs_ là dự án của bạn có thể có
+> nhiều tệp cùng tên _mod.rs_, khiến mọi thứ trở nên khó hiểu khi bạn mở chúng cùng lúc
+> trong trình soạn thảo.
 
-We’ve moved each module’s code to a separate file, and the module tree remains
-the same. The function calls in `eat_at_restaurant` will work without any
-modification, even though the definitions live in different files. This
-technique lets you move modules to new files as they grow in size.
+Chúng ta đã chuyển mã của từng module sang một tệp riêng, còn cây module vẫn giữ nguyên.
+Các lời gọi hàm trong `eat_at_restaurant` vẫn hoạt động mà không cần sửa đổi gì,
+dù các định nghĩa nằm trong những tệp khác nhau. Kỹ thuật này cho phép bạn chuyển các module
+sang tệp mới khi chúng ngày càng lớn.
 
-Note that the `pub use crate::front_of_house::hosting` statement in
-_src/lib.rs_ also hasn’t changed, nor does `use` have any impact on what files
-are compiled as part of the crate. The `mod` keyword declares modules, and Rust
-looks in a file with the same name as the module for the code that goes into
-that module.
+Lưu ý rằng câu lệnh `pub use crate::front_of_house::hosting` trong
+_src/lib.rs_ cũng không thay đổi, và `use` cũng không ảnh hưởng đến việc tệp nào
+được biên dịch như một phần của crate. Từ khóa `mod` khai báo các module, còn Rust
+tìm mã thuộc module đó trong một tệp có cùng tên với module.
 
-## Summary
+## Tóm tắt
 
-Rust lets you split a package into multiple crates and a crate into modules so
-that you can refer to items defined in one module from another module. You can
-do this by specifying absolute or relative paths. These paths can be brought
-into scope with a `use` statement so that you can use a shorter path for
-multiple uses of the item in that scope. Module code is private by default, but
-you can make definitions public by adding the `pub` keyword.
+Rust cho phép bạn chia một package thành nhiều crate và chia một crate thành các module,
+để bạn có thể tham chiếu đến các mục được định nghĩa trong module này từ module khác. Bạn có thể
+làm điều này bằng cách chỉ định đường dẫn tuyệt đối hoặc tương đối. Có thể đưa các đường dẫn này
+vào phạm vi với câu lệnh `use`, nhờ đó bạn có thể dùng đường dẫn ngắn hơn khi
+sử dụng một mục nhiều lần trong phạm vi đó. Mã trong module mặc định là private, nhưng bạn
+có thể công khai các định nghĩa bằng cách thêm từ khóa `pub`.
 
-In the next chapter, we’ll look at some collection data structures in the
-standard library that you can use in your neatly organized code.
+Trong chương tiếp theo, chúng ta sẽ tìm hiểu một số cấu trúc dữ liệu collection trong thư viện
+chuẩn mà bạn có thể dùng trong mã được tổ chức gọn gàng.
 
 [paths]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html

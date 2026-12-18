@@ -2,37 +2,36 @@
 
 <a id="streams"></a>
 
-## Streams: Futures in Sequence
+## Stream: Future theo trình tự
 
-Recall how we used the receiver for our async channel earlier in this chapter
-in the [“Message Passing”][17-02-messages]<!-- ignore --> section. The async
-`recv` method produces a sequence of items over time. This is an instance of a
-much more general pattern known as a _stream_. Many concepts are naturally
-represented as streams: items becoming available in a queue, chunks of data
-being pulled incrementally from the filesystem when the full data set is too
-large for the computer’s memory, or data arriving over the network over time.
-Because streams are futures, we can use them with any other kind of future and
-combine them in interesting ways. For example, we can batch up events to avoid
-triggering too many network calls, set timeouts on sequences of long-running
-operations, or throttle user interface events to avoid doing needless work.
+Hãy nhớ lại cách chúng ta đã dùng receiver cho async channel ở phần trước
+của chương này, trong mục [“Truyền thông điệp”][17-02-messages]<!-- ignore -->. Phương thức
+`recv` async tạo ra một chuỗi phần tử theo thời gian. Đây là một ví dụ về một
+mẫu tổng quát hơn nhiều, được gọi là _stream_ (luồng dữ liệu). Nhiều khái niệm có thể được
+biểu diễn tự nhiên dưới dạng stream: các phần tử lần lượt sẵn sàng trong hàng đợi, những
+khối dữ liệu được đọc dần từ hệ thống tệp khi toàn bộ tập dữ liệu quá lớn so với bộ nhớ
+máy tính, hoặc dữ liệu đến qua mạng theo thời gian. Vì stream là future, chúng ta có thể
+dùng chúng với bất kỳ loại future nào khác và kết hợp chúng theo những cách thú vị. Ví dụ,
+chúng ta có thể gom các sự kiện thành từng đợt để tránh kích hoạt quá nhiều network call,
+đặt thời gian chờ cho chuỗi thao tác chạy lâu, hoặc giới hạn tần suất sự kiện giao diện
+người dùng để tránh thực hiện những công việc không cần thiết.
 
-We saw a sequence of items back in Chapter 13, when we looked at the Iterator
-trait in [“The Iterator Trait and the `next` Method”][iterator-trait]<!--
-ignore --> section, but there are two differences between iterators and the
-async channel receiver. The first difference is time: iterators are
-synchronous, while the channel receiver is asynchronous. The second difference
-is the API. When working directly with `Iterator`, we call its synchronous
-`next` method. With the `trpl::Receiver` stream in particular, we called an
-asynchronous `recv` method instead. Otherwise, these APIs feel very similar,
-and that similarity isn’t a coincidence. A stream is like an asynchronous form
-of iteration. Whereas the `trpl::Receiver` specifically waits to receive
-messages, though, the general-purpose stream API is much broader: it provides
-the next item the way `Iterator` does, but asynchronously.
+Chúng ta đã gặp một chuỗi phần tử ở Chương 13, khi tìm hiểu trait Iterator trong mục
+[“Trait Iterator và phương thức `next`”][iterator-trait]<!--
+ignore -->, nhưng giữa iterator và async channel receiver có hai điểm khác biệt. Điểm
+khác biệt đầu tiên là thời gian: iterator là đồng bộ, còn channel receiver là bất đồng bộ.
+Điểm khác biệt thứ hai là API. Khi làm việc trực tiếp với `Iterator`, chúng ta gọi
+phương thức đồng bộ `next` của nó. Còn với stream `trpl::Receiver` cụ thể, chúng ta gọi
+phương thức bất đồng bộ `recv` thay thế. Ngoài ra, các API này có cảm giác rất
+giống nhau, và sự tương đồng đó không phải ngẫu nhiên. Stream giống như một dạng lặp bất
+đồng bộ. Tuy nhiên, trong khi `trpl::Receiver` chỉ chờ nhận thông điệp, API stream đa dụng
+có phạm vi rộng hơn nhiều: nó cung cấp phần tử kế tiếp như `Iterator`, nhưng theo cách
+bất đồng bộ.
 
-The similarity between iterators and streams in Rust means we can actually
-create a stream from any iterator. As with an iterator, we can work with a
-stream by calling its `next` method and then awaiting the output, as in Listing
-17-21, which won’t compile yet.
+Sự tương đồng giữa iterator và stream trong Rust có nghĩa là chúng ta thực sự có thể
+tạo stream từ bất kỳ iterator nào. Cũng như với iterator, chúng ta có thể làm việc với
+stream bằng cách gọi phương thức `next` của nó rồi chờ kết quả, như trong Liệt kê
+17-21, đoạn mã này hiện chưa biên dịch được.
 
 <Listing number="17-21" caption="Creating a stream from an iterator and printing its values" file-name="src/main.rs">
 
@@ -42,13 +41,13 @@ stream by calling its `next` method and then awaiting the output, as in Listing
 
 </Listing>
 
-We start with an array of numbers, which we convert to an iterator and then
-call `map` on to double all the values. Then we convert the iterator into a
-stream using the `trpl::stream_from_iter` function. Next, we loop over the
-items in the stream as they arrive with the `while let` loop.
+Chúng ta bắt đầu với một mảng số, chuyển nó thành iterator rồi gọi `map` để nhân đôi
+tất cả giá trị. Sau đó, chúng ta chuyển iterator thành stream bằng hàm
+`trpl::stream_from_iter`. Tiếp theo, chúng ta lặp qua các phần tử trong stream khi chúng đến bằng
+vòng lặp `while let`.
 
-Unfortunately, when we try to run the code, it doesn’t compile but instead
-reports that there’s no `next` method available:
+Đáng tiếc là khi thử chạy đoạn mã, nó không biên dịch được mà thay vào đó báo rằng
+không có phương thức `next`:
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-21
@@ -80,21 +79,21 @@ help: there is a method `try_next` with a similar name
    |                                        ~~~~~~~~
 ```
 
-As this output explains, the reason for the compiler error is that we need the
-right trait in scope to be able to use the `next` method. Given our discussion
-so far, you might reasonably expect that trait to be `Stream`, but it’s
-actually `StreamExt`. Short for _extension_, `Ext` is a common pattern in the
-Rust community for extending one trait with another.
+Như kết quả này giải thích, lỗi biên dịch xảy ra vì chúng ta cần đưa trait phù hợp vào
+phạm vi để có thể dùng phương thức `next`. Dựa trên những gì đã thảo luận đến
+đây, bạn có thể hợp lý mà nghĩ rằng trait đó là `Stream`, nhưng thực ra nó là
+`StreamExt`. Viết tắt của _extension_, `Ext` là một mẫu phổ biến trong cộng đồng
+Rust, dùng để mở rộng một trait bằng một trait khác.
 
-The `Stream` trait defines a low-level interface that effectively combines the
-`Iterator` and `Future` traits. `StreamExt` supplies a higher-level set of APIs
-on top of `Stream`, including the `next` method as well as other utility
-methods similar to those provided by the `Iterator` trait. `Stream` and
-`StreamExt` are not yet part of Rust’s standard library, but most ecosystem
-crates use similar definitions.
+Trait `Stream` định nghĩa một giao diện cấp thấp, về cơ bản kết hợp các trait
+`Iterator` và `Future`. `StreamExt` cung cấp một tập hợp API cấp cao hơn dựa trên
+`Stream`, bao gồm phương thức `next` cùng các phương thức tiện ích khác tương tự
+những phương thức mà trait `Iterator` cung cấp. `Stream` và
+`StreamExt` hiện chưa thuộc thư viện chuẩn của Rust, nhưng hầu hết crate trong hệ sinh thái
+đều dùng các định nghĩa tương tự.
 
-The fix to the compiler error is to add a `use` statement for
-`trpl::StreamExt`, as in Listing 17-22.
+Cách khắc phục lỗi biên dịch là thêm câu lệnh `use` cho
+`trpl::StreamExt`, như trong Liệt kê 17-22.
 
 <Listing number="17-22" caption="Successfully using an iterator as the basis for a stream" file-name="src/main.rs">
 
@@ -104,9 +103,9 @@ The fix to the compiler error is to add a `use` statement for
 
 </Listing>
 
-With all those pieces put together, this code works the way we want! What’s
-more, now that we have `StreamExt` in scope, we can use all of its utility
-methods, just as with iterators.
+Khi ghép tất cả các phần lại, đoạn mã này hoạt động đúng như mong muốn! Hơn nữa, giờ
+đây khi đã đưa `StreamExt` vào phạm vi, chúng ta có thể dùng tất cả các phương thức tiện
+ích của nó, giống như với iterator.
 
 [17-02-messages]: ch17-02-concurrency-with-async.html#message-passing
 [iterator-trait]: ch13-02-iterators.html#the-iterator-trait-and-the-next-method

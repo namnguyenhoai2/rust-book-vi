@@ -1,71 +1,71 @@
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Đừng xóa, nếu không các liên kết có thể bị hỏng. -->
 
 <a id="using-trait-objects-that-allow-for-values-of-different-types"></a>
 
-## Using Trait Objects to Abstract over Shared Behavior
+## Dùng Trait Object để trừu tượng hóa hành vi dùng chung
 
-In Chapter 8, we mentioned that one limitation of vectors is that they can
-store elements of only one type. We created a workaround in Listing 8-9 where
-we defined a `SpreadsheetCell` enum that had variants to hold integers, floats,
-and text. This meant we could store different types of data in each cell and
-still have a vector that represented a row of cells. This is a perfectly good
-solution when our interchangeable items are a fixed set of types that we know
-when our code is compiled.
+Trong Chương 8, chúng ta đã đề cập rằng một hạn chế của vector là chúng chỉ có thể
+lưu trữ các phần tử thuộc một kiểu. Trong Ví dụ 8-9, chúng ta đã tạo cách khắc phục
+bằng cách định nghĩa một enum `SpreadsheetCell` có các biến thể để chứa số nguyên, số thực
+và văn bản. Nhờ vậy, chúng ta có thể lưu trữ các kiểu dữ liệu khác nhau trong từng ô
+mà vẫn có một vector biểu diễn một hàng ô. Đây là một giải pháp hoàn toàn phù hợp
+khi các mục có thể thay thế cho nhau của chúng ta thuộc một tập hợp kiểu cố định mà
+chúng ta biết khi biên dịch mã.
 
-However, sometimes we want our library user to be able to extend the set of
-types that are valid in a particular situation. To show how we might achieve
-this, we’ll create an example graphical user interface (GUI) tool that iterates
-through a list of items, calling a `draw` method on each one to draw it to the
-screen—a common technique for GUI tools. We’ll create a library crate called
-`gui` that contains the structure of a GUI library. This crate might include
-some types for people to use, such as `Button` or `TextField`. In addition,
-`gui` users will want to create their own types that can be drawn: For
-instance, one programmer might add an `Image`, and another might add a
+Tuy nhiên, đôi khi chúng ta muốn người dùng thư viện có thể mở rộng tập hợp các
+kiểu hợp lệ trong một tình huống cụ thể. Để minh họa cách thực hiện, chúng ta sẽ
+tạo một công cụ giao diện người dùng đồ họa (GUI) mẫu, lần lượt duyệt qua danh sách
+các mục và gọi phương thức `draw` trên từng mục để vẽ mục đó lên màn hình—một
+kỹ thuật phổ biến trong các công cụ GUI. Chúng ta sẽ tạo một crate thư viện có tên
+`gui` chứa cấu trúc của một thư viện GUI. Crate này có thể bao gồm một số
+kiểu để mọi người sử dụng, chẳng hạn như `Button` hoặc `TextField`. Ngoài ra,
+người dùng `gui` sẽ muốn tạo các kiểu riêng có thể được vẽ: Chẳng hạn, một lập
+trình viên có thể thêm một `Image`, còn người khác có thể thêm một
 `SelectBox`.
 
-At the time of writing the library, we can’t know and define all the types
-other programmers might want to create. But we do know that `gui` needs to keep
-track of many values of different types, and it needs to call a `draw` method
-on each of these differently typed values. It doesn’t need to know exactly what
-will happen when we call the `draw` method, just that the value will have that
-method available for us to call.
+Khi viết thư viện, chúng ta không thể biết và định nghĩa tất cả các kiểu mà những
+lập trình viên khác có thể muốn tạo. Nhưng chúng ta biết rằng `gui` cần theo dõi
+nhiều giá trị thuộc các kiểu khác nhau, đồng thời cần gọi phương thức `draw` trên
+mỗi giá trị có kiểu khác nhau đó. Chúng ta không cần biết chính xác điều gì sẽ xảy
+ra khi gọi phương thức `draw`; chỉ cần biết giá trị đó có phương thức ấy để
+chúng ta gọi.
 
-To do this in a language with inheritance, we might define a class named
-`Component` that has a method named `draw` on it. The other classes, such as
-`Button`, `Image`, and `SelectBox`, would inherit from `Component` and thus
-inherit the `draw` method. They could each override the `draw` method to define
-their custom behavior, but the framework could treat all of the types as if
-they were `Component` instances and call `draw` on them. But because Rust
-doesn’t have inheritance, we need another way to structure the `gui` library to
-allow users to create new types compatible with the library.
+Trong một ngôn ngữ có tính kế thừa, chúng ta có thể định nghĩa một class tên là
+`Component` có phương thức tên là `draw`. Các class khác, chẳng hạn như
+`Button`, `Image` và `SelectBox`, sẽ kế thừa từ `Component` và do đó
+cũng kế thừa phương thức `draw`. Mỗi class có thể ghi đè phương thức
+`draw` để định nghĩa hành vi riêng, còn framework có thể xem tất cả các kiểu
+như những instance của `Component` và gọi `draw` trên chúng. Nhưng vì Rust
+không có tính kế thừa, chúng ta cần một cách khác để cấu trúc thư viện
+`gui`, cho phép người dùng tạo các kiểu mới tương thích với thư viện.
 
-### Defining a Trait for Common Behavior
+### Định nghĩa Trait cho hành vi chung
 
-To implement the behavior that we want `gui` to have, we’ll define a trait
-named `Draw` that will have one method named `draw`. Then, we can define a
-vector that takes a trait object. A _trait object_ points to both an instance
-of a type implementing our specified trait and a table used to look up trait
-methods on that type at runtime. We create a trait object by specifying some
-sort of pointer, such as a reference or a `Box<T>` smart pointer, then the
-`dyn` keyword, and then specifying the relevant trait. (We’ll talk about the
-reason trait objects must use a pointer in [“Dynamically Sized Types and the
-`Sized` Trait”][dynamically-sized]<!-- ignore --> in Chapter 20.) We can use
-trait objects in place of a generic or concrete type. Wherever we use a trait
-object, Rust’s type system will ensure at compile time that any value used in
-that context will implement the trait object’s trait. Consequently, we don’t
-need to know all the possible types at compile time.
+Để triển khai hành vi mà chúng ta muốn `gui` có, chúng ta sẽ định nghĩa một trait
+tên là `Draw` với một phương thức tên là `draw`. Sau đó, chúng ta có thể định
+nghĩa một vector nhận trait object. _Trait object_ trỏ đến cả một instance của
+kiểu triển khai trait mà chúng ta chỉ định và một bảng dùng để tra cứu các phương
+thức của trait trên kiểu đó tại runtime. Chúng ta tạo trait object bằng cách chỉ
+định một dạng con trỏ nào đó, chẳng hạn như tham chiếu hoặc smart pointer
+`Box<T>`, tiếp theo là từ khóa `dyn`, rồi chỉ định trait tương ứng. (Chúng ta
+sẽ nói về lý do trait object phải dùng con trỏ trong [“Các kiểu có kích thước
+động và Trait `Sized`”][dynamically-sized]<!-- ignore --> ở Chương 20.) Chúng ta có thể
+dùng trait object thay cho kiểu generic hoặc kiểu cụ thể. Ở bất cứ nơi nào dùng
+trait object, hệ thống kiểu của Rust sẽ đảm bảo tại thời điểm biên dịch rằng mọi
+giá trị được dùng trong ngữ cảnh đó đều triển khai trait của trait object. Vì vậy,
+chúng ta không cần biết tất cả các kiểu có thể có tại thời điểm biên dịch.
 
-We’ve mentioned that, in Rust, we refrain from calling structs and enums
-“objects” to distinguish them from other languages’ objects. In a struct or
-enum, the data in the struct fields and the behavior in `impl` blocks are
-separated, whereas in other languages, the data and behavior combined into one
-concept is often labeled an object. Trait objects differ from objects in other
-languages in that we can’t add data to a trait object. Trait objects aren’t as
-generally useful as objects in other languages: Their specific purpose is to
-allow abstraction across common behavior.
+Chúng ta đã đề cập rằng trong Rust, chúng ta tránh gọi struct và enum là “object”
+để phân biệt chúng với object trong các ngôn ngữ khác. Trong struct hoặc enum,
+dữ liệu trong các trường của struct và hành vi trong các khối `impl` được tách
+riêng, còn trong các ngôn ngữ khác, dữ liệu và hành vi kết hợp thành một khái niệm
+thường được gọi là object. Trait object khác với object trong các ngôn ngữ khác ở
+chỗ chúng ta không thể thêm dữ liệu vào trait object. Trait object không hữu dụng
+tổng quát như object trong các ngôn ngữ khác: mục đích cụ thể của chúng là cho
+phép trừu tượng hóa dựa trên hành vi chung.
 
-Listing 18-3 shows how to define a trait named `Draw` with one method named
-`draw`.
+Ví dụ 18-3 minh họa cách định nghĩa một trait tên là `Draw` với một phương thức
+tên là `draw`.
 
 <Listing number="18-3" file-name="src/lib.rs" caption="Definition of the `Draw` trait">
 
@@ -75,11 +75,11 @@ Listing 18-3 shows how to define a trait named `Draw` with one method named
 
 </Listing>
 
-This syntax should look familiar from our discussions on how to define traits
-in Chapter 10. Next comes some new syntax: Listing 18-4 defines a struct named
-`Screen` that holds a vector named `components`. This vector is of type
-`Box<dyn Draw>`, which is a trait object; it’s a stand-in for any type inside a
-`Box` that implements the `Draw` trait.
+Cú pháp này hẳn quen thuộc với những gì chúng ta đã thảo luận về cách định nghĩa
+trait ở Chương 10. Tiếp theo là một cú pháp mới: Ví dụ 18-4 định nghĩa một struct
+tên là `Screen` chứa một vector tên là `components`. Vector này có kiểu
+`Box<dyn Draw>`, là một trait object; nó đại diện cho bất kỳ kiểu nào bên trong một
+`Box` triển khai trait `Draw`.
 
 <Listing number="18-4" file-name="src/lib.rs" caption="Definition of the `Screen` struct with a `components` field holding a vector of trait objects that implement the `Draw` trait">
 
@@ -89,8 +89,9 @@ in Chapter 10. Next comes some new syntax: Listing 18-4 defines a struct named
 
 </Listing>
 
-On the `Screen` struct, we’ll define a method named `run` that will call the
-`draw` method on each of its `components`, as shown in Listing 18-5.
+Trên struct `Screen`, chúng ta sẽ định nghĩa một phương thức tên là `run`,
+phương thức này sẽ gọi phương thức `draw` trên từng `components` của nó, như minh
+họa trong Ví dụ 18-5.
 
 <Listing number="18-5" file-name="src/lib.rs" caption="A `run` method on `Screen` that calls the `draw` method on each component">
 
@@ -100,12 +101,11 @@ On the `Screen` struct, we’ll define a method named `run` that will call the
 
 </Listing>
 
-This works differently from defining a struct that uses a generic type
-parameter with trait bounds. A generic type parameter can be substituted with
-only one concrete type at a time, whereas trait objects allow for multiple
-concrete types to fill in for the trait object at runtime. For example, we
-could have defined the `Screen` struct using a generic type and a trait bound,
-as in Listing 18-6.
+Cách này hoạt động khác với việc định nghĩa một struct dùng tham số kiểu generic
+có trait bound. Mỗi lần, tham số kiểu generic chỉ có thể được thay bằng một kiểu
+cụ thể, trong khi trait object cho phép nhiều kiểu cụ thể thay thế trait object
+tại runtime. Ví dụ, chúng ta có thể định nghĩa struct `Screen` bằng kiểu generic
+và trait bound, như trong Ví dụ 18-6.
 
 <Listing number="18-6" file-name="src/lib.rs" caption="An alternate implementation of the `Screen` struct and its `run` method using generics and trait bounds">
 
@@ -115,23 +115,23 @@ as in Listing 18-6.
 
 </Listing>
 
-This restricts us to a `Screen` instance that has a list of components all of
-type `Button` or all of type `TextField`. If you’ll only ever have homogeneous
-collections, using generics and trait bounds is preferable because the
-definitions will be monomorphized at compile time to use the concrete types.
+Cách này giới hạn chúng ta ở một instance `Screen` có danh sách các thành phần đều
+thuộc kiểu `Button` hoặc đều thuộc kiểu `TextField`. Nếu bạn chỉ bao giờ dùng các
+collection đồng nhất, thì nên dùng generic và trait bound hơn, vì các định nghĩa
+sẽ được monomorphize tại thời điểm biên dịch để dùng các kiểu cụ thể.
 
-On the other hand, with the method using trait objects, one `Screen` instance
-can hold a `Vec<T>` that contains a `Box<Button>` as well as a
-`Box<TextField>`. Let’s look at how this works, and then we’ll talk about the
-runtime performance implications.
+Mặt khác, với phương thức dùng trait object, một instance `Screen` có thể chứa
+một `Vec<T>` bao gồm cả một `Box<Button>` lẫn một
+`Box<TextField>`. Hãy cùng xem cách hoạt động này, rồi chúng ta sẽ bàn về những ảnh
+hưởng đến hiệu năng tại runtime.
 
-### Implementing the Trait
+### Triển khai Trait
 
-Now we’ll add some types that implement the `Draw` trait. We’ll provide the
-`Button` type. Again, actually implementing a GUI library is beyond the scope
-of this book, so the `draw` method won’t have any useful implementation in its
-body. To imagine what the implementation might look like, a `Button` struct
-might have fields for `width`, `height`, and `label`, as shown in Listing 18-7.
+Bây giờ, chúng ta sẽ thêm một số kiểu triển khai trait `Draw`. Chúng ta sẽ cung cấp
+kiểu `Button`. Một lần nữa, việc thực sự triển khai thư viện GUI nằm ngoài phạm vi
+cuốn sách này, nên phương thức `draw` sẽ không có phần thân triển khai hữu dụng.
+Để hình dung việc triển khai có thể trông như thế nào, một struct `Button` có thể có
+các trường cho `width`, `height` và `label`, như trong Ví dụ 18-7.
 
 <Listing number="18-7" file-name="src/lib.rs" caption="A `Button` struct that implements the `Draw` trait">
 
@@ -141,19 +141,19 @@ might have fields for `width`, `height`, and `label`, as shown in Listing 18-7.
 
 </Listing>
 
-The `width`, `height`, and `label` fields on `Button` will differ from the
-fields on other components; for example, a `TextField` type might have those
-same fields plus a `placeholder` field. Each of the types we want to draw on
-the screen will implement the `Draw` trait but will use different code in the
-`draw` method to define how to draw that particular type, as `Button` has here
-(without the actual GUI code, as mentioned). The `Button` type, for instance,
-might have an additional `impl` block containing methods related to what
-happens when a user clicks the button. These kinds of methods won’t apply to
-types like `TextField`.
+Các trường `width`, `height` và `label` trên `Button` sẽ khác
+với các trường trên những thành phần khác; chẳng hạn, một kiểu `TextField` có thể có
+cùng những trường đó cùng với một trường `placeholder`. Mỗi kiểu chúng ta muốn vẽ lên
+màn hình sẽ triển khai trait `Draw`, nhưng dùng mã khác nhau trong phương thức
+`draw` để định nghĩa cách vẽ kiểu cụ thể đó, như `Button` đã làm ở đây
+(không có mã GUI thực tế, như đã đề cập). Chẳng hạn, kiểu `Button` có thể có thêm
+một khối `impl` chứa các phương thức liên quan đến những gì xảy ra khi người
+dùng nhấp vào nút. Những phương thức này không áp dụng cho các kiểu như
+`TextField`.
 
-If someone using our library decides to implement a `SelectBox` struct that has
-`width`, `height`, and `options` fields, they would implement the `Draw` trait
-on the `SelectBox` type as well, as shown in Listing 18-8.
+Nếu người dùng thư viện quyết định triển khai một struct `SelectBox` có các trường
+`width`, `height` và `options`, họ cũng sẽ triển khai trait
+`Draw` cho kiểu `SelectBox`, như trong Ví dụ 18-8.
 
 <Listing number="18-8" file-name="src/main.rs" caption="Another crate using `gui` and implementing the `Draw` trait on a `SelectBox` struct">
 
@@ -163,11 +163,12 @@ on the `SelectBox` type as well, as shown in Listing 18-8.
 
 </Listing>
 
-Our library’s user can now write their `main` function to create a `Screen`
-instance. To the `Screen` instance, they can add a `SelectBox` and a `Button`
-by putting each in a `Box<T>` to become a trait object. They can then call the
-`run` method on the `Screen` instance, which will call `draw` on each of the
-components. Listing 18-9 shows this implementation.
+Giờ đây, người dùng thư viện có thể viết hàm `main` để tạo một instance
+`Screen`. Họ có thể thêm một `SelectBox` và một `Button` vào instance
+`Screen` bằng cách đặt từng mục vào một `Box<T>` để biến chúng thành trait
+object. Sau đó, họ có thể gọi phương thức `run` trên instance
+`Screen`, phương thức này sẽ gọi `draw` trên từng thành phần. Ví dụ 18-9 minh
+họa cách triển khai này.
 
 <Listing number="18-9" file-name="src/main.rs" caption="Using trait objects to store values of different types that implement the same trait">
 
@@ -177,30 +178,30 @@ components. Listing 18-9 shows this implementation.
 
 </Listing>
 
-When we wrote the library, we didn’t know that someone might add the
-`SelectBox` type, but our `Screen` implementation was able to operate on the
-new type and draw it because `SelectBox` implements the `Draw` trait, which
-means it implements the `draw` method.
+Khi viết thư viện, chúng ta không biết rằng có thể ai đó sẽ thêm kiểu
+`SelectBox`, nhưng phần triển khai `Screen` của chúng ta vẫn có thể xử lý kiểu
+mới và vẽ nó vì `SelectBox` triển khai trait `Draw`, nghĩa là nó triển khai
+phương thức `draw`.
 
-This concept—of being concerned only with the messages a value responds to
-rather than the value’s concrete type—is similar to the concept of _duck
-typing_ in dynamically typed languages: If it walks like a duck and quacks like
-a duck, then it must be a duck! In the implementation of `run` on `Screen` in
-Listing 18-5, `run` doesn’t need to know what the concrete type of each
-component is. It doesn’t check whether a component is an instance of a `Button`
-or a `SelectBox`, it just calls the `draw` method on the component. By
-specifying `Box<dyn Draw>` as the type of the values in the `components`
-vector, we’ve defined `Screen` to need values that we can call the `draw`
-method on.
+Khái niệm này—chỉ quan tâm đến những thông điệp mà một giá trị phản hồi thay vì
+kiểu cụ thể của giá trị đó—tương tự với khái niệm _duck typing_ trong các ngôn ngữ
+động: Nếu nó đi như vịt và kêu như vịt, thì hẳn nó là vịt! Trong phần triển khai
+`run` trên `Screen` ở Ví dụ 18-5, `run` không cần biết kiểu cụ thể
+của từng thành phần. Nó không kiểm tra thành phần đó có phải là instance của
+`Button` hay `SelectBox` hay không; nó chỉ gọi phương thức `draw` trên
+thành phần. Bằng cách chỉ định `Box<dyn Draw>` làm kiểu của các giá trị trong vector
+`components`, chúng ta đã định nghĩa `Screen` sao cho cần các giá trị mà chúng ta có
+thể gọi phương thức `draw` trên đó.
 
-The advantage of using trait objects and Rust’s type system to write code
-similar to code using duck typing is that we never have to check whether a
-value implements a particular method at runtime or worry about getting errors
-if a value doesn’t implement a method but we call it anyway. Rust won’t compile
-our code if the values don’t implement the traits that the trait objects need.
+Ưu điểm của việc dùng đối tượng trait và hệ thống kiểu của Rust để viết mã
+tương tự như mã dùng duck typing là chúng ta không bao giờ phải kiểm tra xem
+một giá trị có triển khai một phương thức cụ thể tại runtime hay phải lo lắng
+về việc gặp lỗi nếu một giá trị không triển khai phương thức đó nhưng chúng ta
+vẫn gọi nó. Rust sẽ không biên dịch mã của chúng ta nếu các giá trị không triển
+khai những trait mà đối tượng trait cần.
 
-For example, Listing 18-10 shows what happens if we try to create a `Screen`
-with a `String` as a component.
+Ví dụ, Listing 18-10 cho thấy điều gì xảy ra nếu chúng ta cố tạo một `Screen`
+với một `String` làm thành phần.
 
 <Listing number="18-10" file-name="src/main.rs" caption="Attempting to use a type that doesn’t implement the trait object’s trait">
 
@@ -210,45 +211,44 @@ with a `String` as a component.
 
 </Listing>
 
-We’ll get this error because `String` doesn’t implement the `Draw` trait:
+Chúng ta sẽ gặp lỗi này vì `String` không triển khai trait `Draw`:
 
 ```console
 {{#include ../listings/ch18-oop/listing-18-10/output.txt}}
 ```
 
-This error lets us know that either we’re passing something to `Screen` that we
-didn’t mean to pass and so should pass a different type, or we should implement
-`Draw` on `String` so that `Screen` is able to call `draw` on it.
+Lỗi này cho chúng ta biết rằng hoặc chúng ta đang truyền thứ không định truyền vào `Screen`, nên cần truyền một kiểu khác, hoặc chúng ta nên triển khai
+`Draw` trên `String` để `Screen` có thể gọi `draw` trên nó.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="trait-objects-perform-dynamic-dispatch"></a>
 
-### Performing Dynamic Dispatch
+### Thực hiện dispatch động
 
-Recall in [“Performance of Code Using
-Generics”][performance-of-code-using-generics]<!-- ignore --> in Chapter 10 our
-discussion on the monomorphization process performed on generics by the
-compiler: The compiler generates nongeneric implementations of functions and
-methods for each concrete type that we use in place of a generic type
-parameter. The code that results from monomorphization is doing _static
-dispatch_, which is when the compiler knows what method you’re calling at
-compile time. This is opposed to _dynamic dispatch_, which is when the compiler
-can’t tell at compile time which method you’re calling. In dynamic dispatch
-cases, the compiler emits code that at runtime will know which method to call.
+Hãy nhớ lại cuộc thảo luận trong [“Hiệu năng của mã sử dụng
+generics”][performance-of-code-using-generics]<!-- ignore --> ở Chương 10 về
+quá trình đơn hình hóa mà compiler thực hiện với generics: Compiler tạo ra các
+phần triển khai không dùng generic của hàm và phương thức cho mỗi kiểu cụ thể
+được dùng thay cho tham số kiểu generic. Mã tạo ra sau quá trình đơn hình hóa
+thực hiện _dispatch tĩnh (static dispatch)_, tức là khi compiler biết bạn đang
+gọi phương thức nào tại thời điểm biên dịch. Điều này trái ngược với _dispatch
+động (dynamic dispatch)_, khi compiler không thể xác định tại thời điểm biên
+dịch bạn đang gọi phương thức nào. Trong trường hợp dispatch động, compiler
+phát sinh mã để xác định phương thức cần gọi tại runtime.
 
-When we use trait objects, Rust must use dynamic dispatch. The compiler doesn’t
-know all the types that might be used with the code that’s using trait objects,
-so it doesn’t know which method implemented on which type to call. Instead, at
-runtime, Rust uses the pointers inside the trait object to know which method to
-call. This lookup incurs a runtime cost that doesn’t occur with static dispatch.
-Dynamic dispatch also prevents the compiler from choosing to inline a method’s
-code, which in turn prevents some optimizations, and Rust has some rules about
-where you can and cannot use dynamic dispatch, called _dyn compatibility_. Those
-rules are beyond the scope of this discussion, but you can read more about them
-[in the reference][dyn-compatibility]<!-- ignore -->. However, we did get extra
-flexibility in the code that we wrote in Listing 18-5 and were able to support
-in Listing 18-9, so it’s a trade-off to consider.
+Khi dùng đối tượng trait, Rust phải sử dụng dispatch động. Compiler không biết
+tất cả các kiểu có thể được dùng với mã sử dụng đối tượng trait, nên không biết
+phải gọi phương thức nào được triển khai trên kiểu nào. Thay vào đó, tại
+runtime, Rust dùng các con trỏ bên trong đối tượng trait để xác định phương
+thức cần gọi. Việc tra cứu này phát sinh chi phí runtime mà dispatch tĩnh không
+có. Dispatch động cũng ngăn compiler chọn inline mã của phương thức, từ đó
+ngăn cản một số tối ưu hóa. Rust còn có một số quy tắc về nơi bạn có thể và
+không thể dùng dispatch động, gọi là _dyn compatibility_. Các quy tắc đó nằm
+ngoài phạm vi của nội dung này, nhưng bạn có thể đọc thêm về chúng
+[trong tài liệu tham khảo][dyn-compatibility]<!-- ignore -->. Tuy nhiên, chúng ta đã có thêm
+sự linh hoạt trong mã viết ở Listing 18-5 và có thể hỗ trợ điều đó trong
+Listing 18-9, vì vậy đây là một sự đánh đổi cần cân nhắc.
 
 [performance-of-code-using-generics]: ch10-01-syntax.html#performance-of-code-using-generics
 [dynamically-sized]: ch20-03-advanced-types.html#dynamically-sized-types-and-the-sized-trait

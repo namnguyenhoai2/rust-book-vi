@@ -1,15 +1,8 @@
-## Processing a Series of Items with Iterators
+## Xử lý một loạt mục bằng iterator
 
-The iterator pattern allows you to perform some task on a sequence of items in
-turn. An iterator is responsible for the logic of iterating over each item and
-determining when the sequence has finished. When you use iterators, you don’t
-have to reimplement that logic yourself.
+Mẫu iterator cho phép bạn lần lượt thực hiện một tác vụ trên một chuỗi các mục. Iterator chịu trách nhiệm xử lý logic lặp qua từng mục và xác định khi nào chuỗi đã kết thúc. Khi sử dụng iterator, bạn không cần tự triển khai lại logic đó.
 
-In Rust, iterators are _lazy_, meaning they have no effect until you call
-methods that consume the iterator to use it up. For example, the code in
-Listing 13-10 creates an iterator over the items in the vector `v1` by calling
-the `iter` method defined on `Vec<T>`. This code by itself doesn’t do anything
-useful.
+Trong Rust, iterator là _lazy_, nghĩa là chúng không có tác dụng gì cho đến khi bạn gọi các phương thức tiêu thụ iterator để dùng hết nó. Ví dụ, mã trong Listing 13-10 tạo một iterator trên các mục trong vector `v1` bằng cách gọi phương thức `iter` được định nghĩa trên `Vec<T>`. Bản thân đoạn mã này không làm được điều gì hữu ích.
 
 <Listing number="13-10" file-name="src/main.rs" caption="Creating an iterator">
 
@@ -19,16 +12,9 @@ useful.
 
 </Listing>
 
-The iterator is stored in the `v1_iter` variable. Once we’ve created an
-iterator, we can use it in a variety of ways. In Listing 3-5, we iterated over
-an array using a `for` loop to execute some code on each of its items. Under
-the hood, this implicitly created and then consumed an iterator, but we glossed
-over how exactly that works until now.
+Iterator được lưu trong biến `v1_iter`. Sau khi tạo iterator, chúng ta có thể sử dụng nó theo nhiều cách. Trong Listing 3-5, chúng ta lặp qua một mảng bằng vòng lặp `for` để thực thi một số mã trên từng mục của mảng. Bên dưới, thao tác này ngầm tạo rồi tiêu thụ một iterator, nhưng đến tận bây giờ chúng ta mới tìm hiểu chính xác cách nó hoạt động.
 
-In the example in Listing 13-11, we separate the creation of the iterator from
-the use of the iterator in the `for` loop. When the `for` loop is called using
-the iterator in `v1_iter`, each element in the iterator is used in one
-iteration of the loop, which prints out each value.
+Trong ví dụ ở Listing 13-11, chúng ta tách riêng việc tạo iterator và việc sử dụng iterator trong vòng lặp `for`. Khi vòng lặp `for` được gọi với iterator trong `v1_iter`, mỗi phần tử trong iterator được sử dụng trong một lượt lặp, và giá trị của từng phần tử được in ra.
 
 <Listing number="13-11" file-name="src/main.rs" caption="Using an iterator in a `for` loop">
 
@@ -38,21 +24,13 @@ iteration of the loop, which prints out each value.
 
 </Listing>
 
-In languages that don’t have iterators provided by their standard libraries,
-you would likely write this same functionality by starting a variable at index
-0, using that variable to index into the vector to get a value, and
-incrementing the variable value in a loop until it reached the total number of
-items in the vector.
+Trong các ngôn ngữ không cung cấp iterator trong thư viện chuẩn, có lẽ bạn sẽ viết chức năng tương tự bằng cách khởi tạo một biến có giá trị chỉ mục 0, dùng biến đó để truy cập vector và lấy một giá trị, rồi tăng giá trị biến trong một vòng lặp cho đến khi đạt tổng số mục trong vector.
 
-Iterators handle all of that logic for you, cutting down on repetitive code you
-could potentially mess up. Iterators give you more flexibility to use the same
-logic with many different kinds of sequences, not just data structures you can
-index into, like vectors. Let’s examine how iterators do that.
+Iterator xử lý toàn bộ logic đó thay bạn, giúp giảm bớt lượng mã lặp đi lặp lại mà bạn có thể vô tình viết sai. Iterator cho phép bạn linh hoạt sử dụng cùng một logic với nhiều loại chuỗi khác nhau, chứ không chỉ các cấu trúc dữ liệu có thể truy cập bằng chỉ mục như vector. Hãy cùng tìm hiểu cách iterator làm được điều đó.
 
-### The `Iterator` Trait and the `next` Method
+### Trait `Iterator` và phương thức `next`
 
-All iterators implement a trait named `Iterator` that is defined in the
-standard library. The definition of the trait looks like this:
+Tất cả iterator đều triển khai một trait có tên là `Iterator`, được định nghĩa trong thư viện chuẩn. Định nghĩa của trait này như sau:
 
 ```rust
 pub trait Iterator {
@@ -64,21 +42,11 @@ pub trait Iterator {
 }
 ```
 
-Notice that this definition uses some new syntax: `type Item` and `Self::Item`,
-which are defining an associated type with this trait. We’ll talk about
-associated types in depth in Chapter 20. For now, all you need to know is that
-this code says implementing the `Iterator` trait requires that you also define
-an `Item` type, and this `Item` type is used in the return type of the `next`
-method. In other words, the `Item` type will be the type returned from the
-iterator.
+Hãy chú ý định nghĩa này sử dụng một số cú pháp mới: `type Item` và `Self::Item`, dùng để định nghĩa một kiểu liên kết (associated type) trong trait này. Chúng ta sẽ tìm hiểu sâu về kiểu liên kết ở Chapter 20. Hiện tại, bạn chỉ cần biết rằng đoạn mã này cho biết việc triển khai trait `Iterator` đòi hỏi bạn cũng phải định nghĩa một kiểu `Item`, và kiểu `Item` này được dùng trong kiểu trả về của phương thức `next`. Nói cách khác, kiểu `Item` sẽ là kiểu được iterator trả về.
 
-The `Iterator` trait only requires implementors to define one method: the
-`next` method, which returns one item of the iterator at a time, wrapped in
-`Some`, and, when iteration is over, returns `None`.
+Trait `Iterator` chỉ yêu cầu bên triển khai định nghĩa một phương thức: phương thức `next`, trả về từng mục của iterator một, được bọc trong `Some`, và trả về `None` khi quá trình lặp kết thúc.
 
-We can call the `next` method on iterators directly; Listing 13-12 demonstrates
-what values are returned from repeated calls to `next` on the iterator created
-from the vector.
+Chúng ta có thể gọi trực tiếp phương thức `next` trên iterator; Listing 13-12 minh họa các giá trị được trả về qua nhiều lần gọi `next` trên iterator được tạo từ vector.
 
 <Listing number="13-12" file-name="src/lib.rs" caption="Calling the `next` method on an iterator">
 
@@ -88,35 +56,15 @@ from the vector.
 
 </Listing>
 
-Note that we needed to make `v1_iter` mutable: Calling the `next` method on an
-iterator changes internal state that the iterator uses to keep track of where
-it is in the sequence. In other words, this code _consumes_, or uses up, the
-iterator. Each call to `next` eats up an item from the iterator. We didn’t need
-to make `v1_iter` mutable when we used a `for` loop, because the loop took
-ownership of `v1_iter` and made it mutable behind the scenes.
+Lưu ý rằng chúng ta cần khai báo `v1_iter` là mutable: Việc gọi phương thức `next` trên iterator sẽ thay đổi trạng thái nội bộ mà iterator sử dụng để theo dõi vị trí hiện tại trong chuỗi. Nói cách khác, đoạn mã này _tiêu thụ_ iterator, tức là dùng hết iterator. Mỗi lần gọi `next` sẽ lấy đi một mục khỏi iterator. Chúng ta không cần khai báo `v1_iter` là mutable khi dùng vòng lặp `for`, vì vòng lặp nhận quyền sở hữu `v1_iter` và ngầm khai báo nó là mutable.
 
-Also note that the values we get from the calls to `next` are immutable
-references to the values in the vector. The `iter` method produces an iterator
-over immutable references. If we want to create an iterator that takes
-ownership of `v1` and returns owned values, we can call `into_iter` instead of
-`iter`. Similarly, if we want to iterate over mutable references, we can call
-`iter_mut` instead of `iter`.
+Cũng lưu ý rằng các giá trị nhận được từ những lần gọi `next` là các tham chiếu bất biến đến những giá trị trong vector. Phương thức `iter` tạo ra một iterator trên các tham chiếu bất biến. Nếu muốn tạo một iterator nhận quyền sở hữu `v1` và trả về các giá trị thuộc sở hữu của iterator, chúng ta có thể gọi `into_iter` thay vì `iter`. Tương tự, nếu muốn lặp qua các tham chiếu mutable, chúng ta có thể gọi `iter_mut` thay vì `iter`.
 
-### Methods That Consume the Iterator
+### Các phương thức tiêu thụ iterator
 
-The `Iterator` trait has a number of different methods with default
-implementations provided by the standard library; you can find out about these
-methods by looking in the standard library API documentation for the `Iterator`
-trait. Some of these methods call the `next` method in their definition, which
-is why you’re required to implement the `next` method when implementing the
-`Iterator` trait.
+Trait `Iterator` có nhiều phương thức khác nhau được thư viện chuẩn cung cấp phần triển khai mặc định; bạn có thể tìm hiểu các phương thức này trong tài liệu API thư viện chuẩn của trait `Iterator`. Một số phương thức gọi phương thức `next` trong phần định nghĩa, đó là lý do bạn phải triển khai phương thức `next` khi triển khai trait `Iterator`.
 
-Methods that call `next` are called _consuming adapters_ because calling them
-uses up the iterator. One example is the `sum` method, which takes ownership of
-the iterator and iterates through the items by repeatedly calling `next`, thus
-consuming the iterator. As it iterates through, it adds each item to a running
-total and returns the total when iteration is complete. Listing 13-13 has a
-test illustrating a use of the `sum` method.
+Các phương thức gọi `next` được gọi là _adapter tiêu thụ_ (consuming adapter), vì việc gọi chúng sẽ dùng hết iterator. Một ví dụ là phương thức `sum`, nhận quyền sở hữu iterator và lặp qua các mục bằng cách gọi lặp lại `next`, qua đó tiêu thụ iterator. Trong quá trình lặp, phương thức cộng mỗi mục vào một tổng tích lũy và trả về tổng khi quá trình lặp hoàn tất. Listing 13-13 có một bài kiểm tra minh họa cách sử dụng phương thức `sum`.
 
 <Listing number="13-13" file-name="src/lib.rs" caption="Calling the `sum` method to get the total of all items in the iterator">
 
@@ -126,20 +74,13 @@ test illustrating a use of the `sum` method.
 
 </Listing>
 
-We aren’t allowed to use `v1_iter` after the call to `sum`, because `sum` takes
-ownership of the iterator we call it on.
+Chúng ta không thể sử dụng `v1_iter` sau khi gọi `sum`, vì `sum` nhận quyền sở hữu iterator mà chúng ta gọi nó trên đó.
 
-### Methods That Produce Other Iterators
+### Các phương thức tạo ra iterator khác
 
-_Iterator adapters_ are methods defined on the `Iterator` trait that don’t
-consume the iterator. Instead, they produce different iterators by changing
-some aspect of the original iterator.
+_Adapter iterator_ là các phương thức được định nghĩa trên trait `Iterator` nhưng không tiêu thụ iterator. Thay vào đó, chúng tạo ra iterator khác bằng cách thay đổi một khía cạnh nào đó của iterator ban đầu.
 
-Listing 13-14 shows an example of calling the iterator adapter method `map`,
-which takes a closure to call on each item as the items are iterated through.
-The `map` method returns a new iterator that produces the modified items. The
-closure here creates a new iterator in which each item from the vector will be
-incremented by 1.
+Listing 13-14 cho thấy ví dụ gọi phương thức adapter iterator `map`, nhận một closure để gọi trên mỗi mục trong quá trình lặp. Phương thức `map` trả về iterator mới tạo ra các mục đã được biến đổi. Closure ở đây tạo một iterator mới, trong đó mỗi mục lấy từ vector sẽ được tăng thêm 1.
 
 <Listing number="13-14" file-name="src/main.rs" caption="Calling the iterator adapter `map` to create a new iterator">
 
@@ -149,23 +90,17 @@ incremented by 1.
 
 </Listing>
 
-However, this code produces a warning:
+Tuy nhiên, đoạn mã này tạo ra một cảnh báo:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-14/output.txt}}
 ```
 
-The code in Listing 13-14 doesn’t do anything; the closure we’ve specified
-never gets called. The warning reminds us why: Iterator adapters are lazy, and
-we need to consume the iterator here.
+Đoạn mã trong Listing 13-14 không làm gì cả; closure chúng ta chỉ định chưa bao giờ được gọi. Cảnh báo nhắc chúng ta về lý do: Adapter iterator là lazy, nên chúng ta cần tiêu thụ iterator ở đây.
 
-To fix this warning and consume the iterator, we’ll use the `collect` method,
-which we used with `env::args` in Listing 12-1. This method consumes the
-iterator and collects the resultant values into a collection data type.
+Để khắc phục cảnh báo này và tiêu thụ iterator, chúng ta sẽ dùng phương thức `collect`, mà chúng ta đã sử dụng với `env::args` trong Listing 12-1. Phương thức này tiêu thụ iterator và thu thập các giá trị thu được vào một kiểu dữ liệu tập hợp.
 
-In Listing 13-15, we collect the results of iterating over the iterator that’s
-returned from the call to `map` into a vector. This vector will end up
-containing each item from the original vector, incremented by 1.
+Trong Listing 13-15, chúng ta thu thập vào một vector kết quả của việc lặp qua iterator được trả về từ lời gọi `map`. Vector này sẽ chứa từng mục trong vector ban đầu sau khi được tăng thêm 1.
 
 <Listing number="13-15" file-name="src/main.rs" caption="Calling the `map` method to create a new iterator, and then calling the `collect` method to consume the new iterator and create a vector">
 
@@ -175,33 +110,21 @@ containing each item from the original vector, incremented by 1.
 
 </Listing>
 
-Because `map` takes a closure, we can specify any operation we want to perform
-on each item. This is a great example of how closures let you customize some
-behavior while reusing the iteration behavior that the `Iterator` trait
-provides.
+Vì `map` nhận một closure, chúng ta có thể chỉ định bất kỳ thao tác nào muốn thực hiện trên từng mục. Đây là ví dụ tuyệt vời cho thấy closure giúp bạn tùy chỉnh một số hành vi trong khi tái sử dụng hành vi lặp do trait `Iterator` cung cấp.
 
-You can chain multiple calls to iterator adapters to perform complex actions in
-a readable way. But because all iterators are lazy, you have to call one of the
-consuming adapter methods to get results from calls to iterator adapters.
+Bạn có thể nối chuỗi nhiều lời gọi adapter iterator để thực hiện các thao tác phức tạp theo cách dễ đọc. Tuy nhiên, vì tất cả iterator đều là lazy, bạn phải gọi một trong các phương thức adapter tiêu thụ để nhận được kết quả từ những lời gọi adapter iterator.
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Các tiêu đề cũ. Không xóa, nếu không liên kết có thể bị hỏng. -->
 
 <a id="using-closures-that-capture-their-environment"></a>
 
-### Closures That Capture Their Environment
+### Closure capture môi trường của chúng
 
-Many iterator adapters take closures as arguments, and commonly the closures
-we’ll specify as arguments to iterator adapters will be closures that capture
-their environment.
+Nhiều adapter iterator nhận closure làm đối số, và những closure chúng ta thường chỉ định làm đối số cho adapter iterator sẽ là closure capture môi trường của chúng.
 
-For this example, we’ll use the `filter` method that takes a closure. The
-closure gets an item from the iterator and returns a `bool`. If the closure
-returns `true`, the value will be included in the iterator produced by
-`filter`. If the closure returns `false`, the value won’t be included.
+Trong ví dụ này, chúng ta sẽ dùng phương thức `filter`, vốn nhận một closure. Closure nhận một mục từ iterator và trả về `bool`. Nếu closure trả về `true`, giá trị đó sẽ được đưa vào iterator do `filter` tạo ra. Nếu closure trả về `false`, giá trị đó sẽ không được đưa vào.
 
-In Listing 13-16, we use `filter` with a closure that captures the `shoe_size`
-variable from its environment to iterate over a collection of `Shoe` struct
-instances. It will return only shoes that are the specified size.
+Trong Listing 13-16, chúng ta dùng `filter` với một closure capture biến `shoe_size` từ môi trường của nó để lặp qua một tập hợp các thực thể struct `Shoe`. Phương thức này chỉ trả về những chiếc giày có kích cỡ được chỉ định.
 
 <Listing number="13-16" file-name="src/lib.rs" caption="Using the `filter` method with a closure that captures `shoe_size`">
 
@@ -211,19 +134,10 @@ instances. It will return only shoes that are the specified size.
 
 </Listing>
 
-The `shoes_in_size` function takes ownership of a vector of shoes and a shoe
-size as parameters. It returns a vector containing only shoes of the specified
-size.
+Hàm `shoes_in_size` nhận một vector giày và kích cỡ giày làm tham số. Hàm trả về một vector chỉ chứa những chiếc giày có kích cỡ được chỉ định.
 
-In the body of `shoes_in_size`, we call `into_iter` to create an iterator that
-takes ownership of the vector. Then, we call `filter` to adapt that iterator
-into a new iterator that only contains elements for which the closure returns
-`true`.
+Trong phần thân của `shoes_in_size`, chúng ta gọi `into_iter` để tạo một iterator nhận quyền sở hữu vector. Sau đó, chúng ta gọi `filter` để chuyển đổi iterator đó thành một iterator mới chỉ chứa các phần tử mà closure trả về `true`.
 
-The closure captures the `shoe_size` parameter from the environment and
-compares the value with each shoe’s size, keeping only shoes of the size
-specified. Finally, calling `collect` gathers the values returned by the
-adapted iterator into a vector that’s returned by the function.
+Closure capture tham số `shoe_size` từ môi trường và so sánh giá trị này với kích cỡ của từng chiếc giày, chỉ giữ lại những chiếc có kích cỡ được chỉ định. Cuối cùng, việc gọi `collect` thu thập các giá trị do iterator đã chuyển đổi trả về vào một vector, rồi hàm trả về vector đó.
 
-The test shows that when we call `shoes_in_size`, we get back only shoes that
-have the same size as the value we specified.
+Bài kiểm tra cho thấy khi gọi `shoes_in_size`, chúng ta chỉ nhận lại những chiếc giày có kích cỡ trùng với giá trị đã chỉ định.

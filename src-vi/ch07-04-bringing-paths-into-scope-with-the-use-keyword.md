@@ -1,15 +1,13 @@
-## Bringing Paths into Scope with the `use` Keyword
+## Đưa các đường dẫn vào phạm vi bằng từ khóa `use`
 
-Having to write out the paths to call functions can feel inconvenient and
-repetitive. In Listing 7-7, whether we chose the absolute or relative path to
-the `add_to_waitlist` function, every time we wanted to call `add_to_waitlist`
-we had to specify `front_of_house` and `hosting` too. Fortunately, there’s a
-way to simplify this process: We can create a shortcut to a path with the `use`
-keyword once and then use the shorter name everywhere else in the scope.
+Việc phải viết đầy đủ đường dẫn để gọi hàm có thể gây bất tiện và lặp lại.
+Trong Ví dụ 7-7, dù chọn đường dẫn tuyệt đối hay tương đối đến hàm
+`add_to_waitlist`, mỗi lần muốn gọi `add_to_waitlist`, chúng ta đều phải chỉ định
+cả `front_of_house` và `hosting`. May thay, có một cách đơn giản hóa quy trình này: Chúng ta có thể tạo một lối tắt cho đường dẫn bằng từ khóa `use` một lần, rồi dùng tên ngắn hơn ở mọi nơi khác trong phạm vi.
 
-In Listing 7-11, we bring the `crate::front_of_house::hosting` module into the
-scope of the `eat_at_restaurant` function so that we only have to specify
-`hosting::add_to_waitlist` to call the `add_to_waitlist` function in
+Trong Ví dụ 7-11, chúng ta đưa module `crate::front_of_house::hosting` vào
+phạm vi của hàm `eat_at_restaurant` để chỉ cần chỉ định
+`hosting::add_to_waitlist` khi gọi hàm `add_to_waitlist` trong
 `eat_at_restaurant`.
 
 <Listing number="7-11" file-name="src/lib.rs" caption="Bringing a module into scope with `use`">
@@ -20,16 +18,10 @@ scope of the `eat_at_restaurant` function so that we only have to specify
 
 </Listing>
 
-Adding `use` and a path in a scope is similar to creating a symbolic link in
-the filesystem. By adding `use crate::front_of_house::hosting` in the crate
-root, `hosting` is now a valid name in that scope, just as though the `hosting`
-module had been defined in the crate root. Paths brought into scope with `use`
-also check privacy, like any other paths.
+Việc thêm `use` và một đường dẫn vào phạm vi tương tự như tạo một liên kết tượng trưng trong hệ thống tệp. Bằng cách thêm `use crate::front_of_house::hosting` vào thư mục gốc của crate,
+`hosting` giờ đây là một tên hợp lệ trong phạm vi đó, như thể module `hosting` được định nghĩa ngay trong thư mục gốc của crate. Các đường dẫn được đưa vào phạm vi bằng `use` cũng tuân theo quy tắc quyền riêng tư như mọi đường dẫn khác.
 
-Note that `use` only creates the shortcut for the particular scope in which the
-`use` occurs. Listing 7-12 moves the `eat_at_restaurant` function into a new
-child module named `customer`, which is then a different scope than the `use`
-statement, so the function body won’t compile.
+Lưu ý rằng `use` chỉ tạo lối tắt trong phạm vi cụ thể nơi xuất hiện `use`. Ví dụ 7-12 chuyển hàm `eat_at_restaurant` vào một module con mới tên là `customer`, vốn có phạm vi khác với câu lệnh `use`, nên phần thân hàm sẽ không biên dịch được.
 
 <Listing number="7-12" file-name="src/lib.rs" caption="A `use` statement only applies in the scope it’s in.">
 
@@ -39,24 +31,22 @@ statement, so the function body won’t compile.
 
 </Listing>
 
-The compiler error shows that the shortcut no longer applies within the
-`customer` module:
+Lỗi biên dịch cho thấy lối tắt không còn áp dụng bên trong module
+`customer`:
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-12/output.txt}}
 ```
 
-Notice there’s also a warning that the `use` is no longer used in its scope! To
-fix this problem, move the `use` within the `customer` module too, or reference
-the shortcut in the parent module with `super::hosting` within the child
-`customer` module.
+Lưu ý rằng cũng có cảnh báo cho biết `use` không còn được dùng trong phạm vi của nó! Để khắc phục vấn đề này, hãy chuyển `use` vào bên trong module `customer`, hoặc tham chiếu đến lối tắt trong module cha bằng `super::hosting` bên trong module con
+`customer`.
 
-### Creating Idiomatic `use` Paths
+### Tạo các đường dẫn `use` theo quy ước
 
-In Listing 7-11, you might have wondered why we specified `use
-crate::front_of_house::hosting` and then called `hosting::add_to_waitlist` in
-`eat_at_restaurant`, rather than specifying the `use` path all the way out to
-the `add_to_waitlist` function to achieve the same result, as in Listing 7-13.
+Trong Ví dụ 7-11, có thể bạn thắc mắc vì sao chúng ta chỉ định `use
+crate::front_of_house::hosting` and then called `hosting::add_to_waitlist` trong
+`eat_at_restaurant`, thay vì chỉ định đường dẫn `use` đầy đủ đến hàm
+`add_to_waitlist` để đạt được kết quả tương tự, như trong Ví dụ 7-13.
 
 <Listing number="7-13" file-name="src/lib.rs" caption="Bringing the `add_to_waitlist` function into scope with `use`, which is unidiomatic">
 
@@ -66,18 +56,9 @@ the `add_to_waitlist` function to achieve the same result, as in Listing 7-13.
 
 </Listing>
 
-Although both Listing 7-11 and Listing 7-13 accomplish the same task, Listing
-7-11 is the idiomatic way to bring a function into scope with `use`. Bringing
-the function’s parent module into scope with `use` means we have to specify the
-parent module when calling the function. Specifying the parent module when
-calling the function makes it clear that the function isn’t locally defined
-while still minimizing repetition of the full path. The code in Listing 7-13 is
-unclear as to where `add_to_waitlist` is defined.
+Dù Ví dụ 7-11 và Ví dụ 7-13 đều thực hiện cùng một việc, Ví dụ 7-11 là cách theo quy ước để đưa một hàm vào phạm vi bằng `use`. Việc đưa module cha của hàm vào phạm vi bằng `use` có nghĩa là khi gọi hàm, chúng ta phải chỉ định module cha. Việc chỉ định module cha khi gọi hàm giúp làm rõ rằng hàm không được định nghĩa cục bộ, đồng thời vẫn giảm thiểu việc lặp lại toàn bộ đường dẫn. Không rõ `add_to_waitlist` được định nghĩa ở đâu trong mã ở Ví dụ 7-13.
 
-On the other hand, when bringing in structs, enums, and other items with `use`,
-it’s idiomatic to specify the full path. Listing 7-14 shows the idiomatic way
-to bring the standard library’s `HashMap` struct into the scope of a binary
-crate.
+Mặt khác, khi đưa struct, enum và các mục khác vào phạm vi bằng `use`, cách theo quy ước là chỉ định đường dẫn đầy đủ. Ví dụ 7-14 cho thấy cách theo quy ước để đưa struct `HashMap` của thư viện chuẩn vào phạm vi của một crate nhị phân.
 
 <Listing number="7-14" file-name="src/main.rs" caption="Bringing `HashMap` into scope in an idiomatic way">
 
@@ -87,13 +68,9 @@ crate.
 
 </Listing>
 
-There’s no strong reason behind this idiom: It’s just the convention that has
-emerged, and folks have gotten used to reading and writing Rust code this way.
+Không có lý do đặc biệt nào cho quy ước này: Đây chỉ là quy ước đã hình thành, và mọi người đã quen với cách đọc và viết mã Rust như vậy.
 
-The exception to this idiom is if we’re bringing two items with the same name
-into scope with `use` statements, because Rust doesn’t allow that. Listing 7-15
-shows how to bring two `Result` types into scope that have the same name but
-different parent modules, and how to refer to them.
+Ngoại lệ của quy ước này là khi dùng các câu lệnh `use` để đưa hai mục trùng tên vào cùng phạm vi, vì Rust không cho phép điều đó. Ví dụ 7-15 cho thấy cách đưa hai kiểu `Result` có cùng tên nhưng thuộc các module cha khác nhau vào phạm vi, cũng như cách tham chiếu đến chúng.
 
 <Listing number="7-15" file-name="src/lib.rs" caption="Bringing two types with the same name into the same scope requires using their parent modules.">
 
@@ -103,17 +80,11 @@ different parent modules, and how to refer to them.
 
 </Listing>
 
-As you can see, using the parent modules distinguishes the two `Result` types.
-If instead we specified `use std::fmt::Result` and `use std::io::Result`, we’d
-have two `Result` types in the same scope, and Rust wouldn’t know which one we
-meant when we used `Result`.
+Như bạn thấy, dùng các module cha giúp phân biệt hai kiểu `Result`. Nếu thay vào đó, chúng ta chỉ định `use std::fmt::Result` và `use std::io::Result`, sẽ có hai kiểu `Result` trong cùng phạm vi, và Rust sẽ không biết chúng ta muốn dùng kiểu nào khi viết `Result`.
 
-### Providing New Names with the `as` Keyword
+### Đặt tên mới bằng từ khóa `as`
 
-There’s another solution to the problem of bringing two types of the same name
-into the same scope with `use`: After the path, we can specify `as` and a new
-local name, or _alias_, for the type. Listing 7-16 shows another way to write
-the code in Listing 7-15 by renaming one of the two `Result` types using `as`.
+Có một cách khác để giải quyết vấn đề đưa hai kiểu trùng tên vào cùng phạm vi bằng `use`: Sau đường dẫn, chúng ta có thể chỉ định `as` rồi đặt tên cục bộ mới, hay _bí danh_, cho kiểu đó. Ví dụ 7-16 cho thấy một cách khác để viết mã trong Ví dụ 7-15 bằng cách đổi tên một trong hai kiểu `Result` qua `as`.
 
 <Listing number="7-16" file-name="src/lib.rs" caption="Renaming a type when it’s brought into scope with the `as` keyword">
 
@@ -123,22 +94,13 @@ the code in Listing 7-15 by renaming one of the two `Result` types using `as`.
 
 </Listing>
 
-In the second `use` statement, we chose the new name `IoResult` for the
-`std::io::Result` type, which won’t conflict with the `Result` from `std::fmt`
-that we’ve also brought into scope. Listing 7-15 and Listing 7-16 are
-considered idiomatic, so the choice is up to you!
+Trong câu lệnh `use` thứ hai, chúng ta chọn tên mới `IoResult` cho kiểu `std::io::Result`, để không xung đột với `Result` từ `std::fmt` mà chúng ta cũng đã đưa vào phạm vi. Ví dụ 7-15 và Ví dụ 7-16 đều được xem là theo quy ước, vì vậy lựa chọn là tùy bạn!
 
-### Re-exporting Names with `pub use`
+### Tái xuất tên bằng `pub use`
 
-When we bring a name into scope with the `use` keyword, the name is private to
-the scope into which we imported it. To enable code outside that scope to refer
-to that name as if it had been defined in that scope, we can combine `pub` and
-`use`. This technique is called _re-exporting_ because we’re bringing an item
-into scope but also making that item available for others to bring into their
-scope.
+Khi đưa một tên vào phạm vi bằng từ khóa `use`, tên đó là riêng tư đối với phạm vi mà chúng ta đã nhập vào. Để cho phép mã bên ngoài phạm vi đó tham chiếu đến tên ấy như thể nó được định nghĩa trong phạm vi đó, chúng ta có thể kết hợp `pub` với `use`. Kỹ thuật này được gọi là _tái xuất_ vì chúng ta vừa đưa một mục vào phạm vi, vừa cung cấp mục đó để người khác đưa vào phạm vi của họ.
 
-Listing 7-17 shows the code in Listing 7-11 with `use` in the root module
-changed to `pub use`.
+Ví dụ 7-17 cho thấy mã trong Ví dụ 7-11, nhưng `use` trong module gốc được đổi thành `pub use`.
 
 <Listing number="7-17" file-name="src/lib.rs" caption="Making a name available for any code to use from a new scope with `pub use`">
 
@@ -148,29 +110,17 @@ changed to `pub use`.
 
 </Listing>
 
-Before this change, external code would have to call the `add_to_waitlist`
-function by using the path
-`restaurant::front_of_house::hosting::add_to_waitlist()`, which also would have
-required the `front_of_house` module to be marked as `pub`. Now that this `pub
-use` has re-exported the `hosting` module from the root module, external code
-can use the path `restaurant::hosting::add_to_waitlist()` instead.
+Trước thay đổi này, mã bên ngoài phải gọi hàm `add_to_waitlist` bằng đường dẫn
+`restaurant::front_of_house::hosting::add_to_waitlist()`, đồng thời cũng phải đánh dấu module `front_of_house` là `pub`. Giờ đây, khi chúng ta dùng `pub
+use` has re-exported the `hosting` trong module gốc, mã bên ngoài có thể dùng đường dẫn `restaurant::hosting::add_to_waitlist()`.
 
-Re-exporting is useful when the internal structure of your code is different
-from how programmers calling your code would think about the domain. For
-example, in this restaurant metaphor, the people running the restaurant think
-about “front of house” and “back of house.” But customers visiting a restaurant
-probably won’t think about the parts of the restaurant in those terms. With `pub
-use`, we can write our code with one structure but expose a different structure.
-Doing so makes our library well organized for programmers working on the library
-and programmers calling the library. We’ll look at another example of `pub use`
-and how it affects your crate’s documentation in [“Exporting a Convenient Public
-API”][ch14-pub-use]<!-- ignore --> in Chapter 14.
+Tái xuất hữu ích khi cấu trúc nội bộ của mã khác với cách các lập trình viên gọi mã của bạn hình dung về lĩnh vực đó. Ví dụ, trong phép ẩn dụ về nhà hàng này, những người điều hành nhà hàng nghĩ đến “khu vực phục vụ khách” và “khu vực hậu trường”. Nhưng khách đến nhà hàng có lẽ sẽ không nghĩ về các khu vực của nhà hàng theo cách đó. Với `pub
+use`, chúng ta có thể viết mã theo một cấu trúc nhưng đưa ra cấu trúc khác để người khác sử dụng.
+Nhờ đó, thư viện của chúng ta được tổ chức tốt cho cả lập trình viên làm việc trên thư viện lẫn lập trình viên gọi thư viện. Chúng ta sẽ xem thêm một ví dụ khác về `pub use` và ảnh hưởng của nó đến tài liệu crate trong mục [“Xuất API công khai tiện dụng”][ch14-pub-use]<!-- ignore --> ở Chương 14.
 
-### Using External Packages
+### Sử dụng các package bên ngoài
 
-In Chapter 2, we programmed a guessing game project that used an external
-package called `rand` to get random numbers. To use `rand` in our project, we
-added this line to _Cargo.toml_:
+Trong Chương 2, chúng ta lập trình một dự án trò chơi đoán số, sử dụng package bên ngoài có tên `rand` để tạo số ngẫu nhiên. Để dùng `rand` trong dự án, chúng ta đã thêm dòng sau vào _Cargo.toml_:
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -188,48 +138,32 @@ added this line to _Cargo.toml_:
 
 </Listing>
 
-Adding `rand` as a dependency in _Cargo.toml_ tells Cargo to download the
-`rand` package and any dependencies from [crates.io](https://crates.io/) and
-make `rand` available to our project.
+Thêm `rand` làm dependency trong _Cargo.toml_ cho Cargo biết cần tải package `rand` cùng mọi dependency từ [crates.io](https://crates.io/), rồi cung cấp `rand` cho dự án của chúng ta.
 
-Then, to bring `rand` definitions into the scope of our package, we added a
-`use` line starting with the name of the crate, `rand`, and listed the items we
-wanted to bring into scope. Recall that in [“Generating a Random
-Number”][rand]<!-- ignore --> in Chapter 2, we brought items in the
-`rand::prelude` module into scope and called the `rand::rng` function:
+Sau đó, để đưa các định nghĩa `rand` vào phạm vi của package, chúng ta đã thêm một dòng `use` bắt đầu bằng tên của crate, `rand`, rồi liệt kê các mục muốn đưa vào phạm vi. Hãy nhớ lại mục [“Tạo số ngẫu nhiên”][rand]<!-- ignore --> trong Chương 2, khi chúng ta đưa các mục trong module `rand::prelude` vào phạm vi và gọi hàm `rand::rng`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-03/src/main.rs:ch07-04}}
 ```
 
-Members of the Rust community have made many packages available at
-[crates.io](https://crates.io/), and pulling any of them into your package
-involves these same steps: listing them in your package’s _Cargo.toml_ file and
-using `use` to bring items from their crates into scope.
+Cộng đồng Rust đã cung cấp nhiều package tại
+[crates.io](https://crates.io/), và việc đưa bất kỳ package nào vào package của bạn đều gồm các bước tương tự: liệt kê chúng trong tệp _Cargo.toml_ của package rồi dùng `use` để đưa các mục từ crate của chúng vào phạm vi.
 
-Note that the standard `std` library is also a crate that’s external to our
-package. Because the standard library is shipped with the Rust language, we
-don’t need to change _Cargo.toml_ to include `std`. But we do need to refer to
-it with `use` to bring items from there into our package’s scope. For example,
-with `HashMap` we would use this line:
+Lưu ý rằng thư viện chuẩn `std` cũng là một crate bên ngoài package của chúng ta. Vì thư viện chuẩn được phân phối cùng ngôn ngữ Rust, chúng ta không cần sửa _Cargo.toml_ để thêm `std`. Nhưng chúng ta cần tham chiếu đến nó bằng `use` để đưa các mục từ đó vào phạm vi của package. Ví dụ, với `HashMap`, chúng ta sẽ dùng dòng sau:
 
 ```rust
 use std::collections::HashMap;
 ```
 
-This is an absolute path starting with `std`, the name of the standard library
-crate.
+Đây là đường dẫn tuyệt đối bắt đầu bằng `std`, tên của crate thư viện chuẩn.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-nested-paths-to-clean-up-large-use-lists"></a>
 
-### Using Nested Paths to Clean Up `use` Lists
+### Dùng đường dẫn lồng nhau để tinh gọn danh sách `use`
 
-If we’re using multiple items defined in the same crate or same module, listing
-each item on its own line can take up a lot of vertical space in our files. For
-example, these two `use` statements we had in the guessing game in Listing 2-4
-bring items from `std` into scope:
+Nếu dùng nhiều mục được định nghĩa trong cùng một crate hoặc module, việc liệt kê từng mục trên một dòng riêng có thể chiếm nhiều khoảng trống theo chiều dọc trong tệp. Ví dụ, hai câu lệnh `use` trong trò chơi đoán số ở Ví dụ 2-4 đưa các mục từ `std` vào phạm vi:
 
 <Listing file-name="src/main.rs">
 
@@ -239,10 +173,7 @@ bring items from `std` into scope:
 
 </Listing>
 
-Instead, we can use nested paths to bring the same items into scope in one
-line. We do this by specifying the common part of the path, followed by two
-colons, and then curly brackets around a list of the parts of the paths that
-differ, as shown in Listing 7-18.
+Thay vào đó, chúng ta có thể dùng các đường dẫn lồng nhau (nested paths) để đưa những mục đó vào phạm vi (scope) chỉ trên một dòng. Ta làm điều này bằng cách chỉ định phần chung của đường dẫn, theo sau là hai dấu hai chấm, rồi đặt danh sách các phần khác nhau của những đường dẫn trong dấu ngoặc nhọn, như minh họa trong Listing 7-18.
 
 <Listing number="7-18" file-name="src/main.rs" caption="Specifying a nested path to bring multiple items with the same prefix into scope">
 
@@ -252,14 +183,9 @@ differ, as shown in Listing 7-18.
 
 </Listing>
 
-In bigger programs, bringing many items into scope from the same crate or
-module using nested paths can reduce the number of separate `use` statements
-needed by a lot!
+Trong các chương trình lớn hơn, dùng đường dẫn lồng nhau để đưa nhiều mục từ cùng một crate hoặc module vào phạm vi có thể giảm đáng kể số câu lệnh `use` riêng biệt cần dùng!
 
-We can use a nested path at any level in a path, which is useful when combining
-two `use` statements that share a subpath. For example, Listing 7-19 shows two
-`use` statements: one that brings `std::io` into scope and one that brings
-`std::io::Write` into scope.
+Chúng ta có thể dùng đường dẫn lồng nhau ở bất kỳ cấp nào trong một đường dẫn; điều này hữu ích khi kết hợp hai câu lệnh `use` có chung một đường dẫn con. Ví dụ, Listing 7-19 cho thấy hai câu lệnh `use`: một câu lệnh đưa `std::io` vào phạm vi và một câu lệnh đưa `std::io::Write` vào phạm vi.
 
 <Listing number="7-19" file-name="src/lib.rs" caption="Two `use` statements where one is a subpath of the other">
 
@@ -269,9 +195,7 @@ two `use` statements that share a subpath. For example, Listing 7-19 shows two
 
 </Listing>
 
-The common part of these two paths is `std::io`, and that’s the complete first
-path. To merge these two paths into one `use` statement, we can use `self` in
-the nested path, as shown in Listing 7-20.
+Phần chung của hai đường dẫn này là `std::io`, và đó cũng là toàn bộ đường dẫn thứ nhất. Để gộp hai đường dẫn này thành một câu lệnh `use`, chúng ta có thể dùng `self` trong đường dẫn lồng nhau, như minh họa trong Listing 7-20.
 
 <Listing number="7-20" file-name="src/lib.rs" caption="Combining the paths in Listing 7-19 into one `use` statement">
 
@@ -281,35 +205,23 @@ the nested path, as shown in Listing 7-20.
 
 </Listing>
 
-This line brings `std::io` and `std::io::Write` into scope.
+Dòng này đưa `std::io` và `std::io::Write` vào phạm vi.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-glob-operator"></a>
 
-### Importing Items with the Glob Operator
+### Đưa các mục vào phạm vi bằng toán tử glob
 
-If we want to bring _all_ public items defined in a path into scope, we can
-specify that path followed by the `*` glob operator:
+Nếu muốn đưa _tất cả_ các mục công khai được định nghĩa trong một đường dẫn vào phạm vi, chúng ta có thể chỉ định đường dẫn đó, theo sau là toán tử glob `*`:
 
 ```rust
 use std::collections::*;
 ```
 
-This `use` statement brings all public items defined in `std::collections` into
-the current scope. Be careful when using the glob operator! Glob can make it
-harder to tell what names are in scope and where a name used in your program
-was defined. Additionally, if the dependency changes its definitions, what
-you’ve imported changes as well, which may lead to compiler errors when you
-upgrade the dependency if the dependency adds a definition with the same name
-as a definition of yours in the same scope, for example.
+Câu lệnh `use` này đưa tất cả các mục công khai được định nghĩa trong `std::collections` vào phạm vi hiện tại. Hãy cẩn thận khi dùng toán tử glob! Glob có thể khiến bạn khó xác định những tên nào đang nằm trong phạm vi và một tên được dùng trong chương trình của bạn được định nghĩa ở đâu. Ngoài ra, nếu dependency thay đổi các định nghĩa của nó, những gì bạn đã import cũng sẽ thay đổi. Điều này có thể dẫn đến lỗi compiler khi bạn nâng cấp dependency, chẳng hạn nếu dependency thêm một định nghĩa trùng tên với định nghĩa của bạn trong cùng phạm vi.
 
-The glob operator is often used when testing to bring everything under test into
-the `tests` module; we’ll talk about that in [“How to Write
-Tests”][writing-tests]<!-- ignore --> in Chapter 11. The glob operator is also
-sometimes used as part of the prelude pattern: See [the standard library
-documentation](../std/prelude/index.html#other-preludes)<!-- ignore --> for more
-information on that pattern.
+Toán tử glob thường được dùng khi kiểm thử để đưa mọi thứ đang được kiểm thử vào module `tests`; chúng ta sẽ nói về điều này trong phần [“Cách viết kiểm thử”][writing-tests]<!-- ignore --> ở Chương 11. Đôi khi, toán tử glob cũng được dùng như một phần của mẫu prelude: xem [tài liệu thư viện chuẩn](../std/prelude/index.html#other-preludes)<!-- ignore --> để biết thêm thông tin về mẫu này.
 
 [ch14-pub-use]: ch14-02-publishing-to-crates-io.html#exporting-a-convenient-public-api
 [rand]: ch02-00-guessing-game-tutorial.html#generating-a-random-number

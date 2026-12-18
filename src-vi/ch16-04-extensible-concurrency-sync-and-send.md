@@ -3,99 +3,50 @@
 <a id="extensible-concurrency-with-the-sync-and-send-traits"></a>
 <a id="extensible-concurrency-with-the-send-and-sync-traits"></a>
 
-## Extensible Concurrency with `Send` and `Sync`
+## Khả năng đồng thời mở rộng với `Send` và `Sync`
 
-Interestingly, almost every concurrency feature we’ve talked about so far in
-this chapter has been part of the standard library, not the language. Your
-options for handling concurrency are not limited to the language or the
-standard library; you can write your own concurrency features or use those
-written by others.
+Điều thú vị là gần như mọi tính năng về concurrency mà chúng ta đã đề cập đến trong chương này đều thuộc thư viện chuẩn, chứ không phải ngôn ngữ. Các lựa chọn xử lý concurrency của bạn không chỉ giới hạn ở ngôn ngữ hay thư viện chuẩn; bạn có thể tự viết các tính năng concurrency hoặc sử dụng những tính năng do người khác viết.
 
-However, among the key concurrency concepts that are embedded in the language
-rather than the standard library are the `std::marker` traits `Send` and `Sync`.
+Tuy nhiên, trong số các khái niệm cốt yếu về concurrency được tích hợp trong ngôn ngữ thay vì thư viện chuẩn có các trait `std::marker` `Send` và `Sync`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="allowing-transference-of-ownership-between-threads-with-send"></a>
 
-### Transferring Ownership Between Threads
+### Chuyển quyền sở hữu giữa các luồng
 
-The `Send` marker trait indicates that ownership of values of the type
-implementing `Send` can be transferred between threads. Almost every Rust type
-implements `Send`, but there are some exceptions, including `Rc<T>`: This
-cannot implement `Send` because if you cloned an `Rc<T>` value and tried to
-transfer ownership of the clone to another thread, both threads might update
-the reference count at the same time. For this reason, `Rc<T>` is implemented
-for use in single-threaded situations where you don’t want to pay the
-thread-safe performance penalty.
+Marker trait `Send` cho biết quyền sở hữu các giá trị thuộc kiểu triển khai `Send` có thể được chuyển giữa các luồng. Hầu hết mọi kiểu Rust đều triển khai `Send`, nhưng cũng có một số ngoại lệ, bao gồm `Rc<T>`: Kiểu này không thể triển khai `Send` vì nếu bạn clone một giá trị `Rc<T>` rồi thử chuyển quyền sở hữu bản clone đó sang một luồng khác, cả hai luồng có thể đồng thời cập nhật bộ đếm tham chiếu. Vì lý do này, `Rc<T>` được triển khai để dùng trong các tình huống đơn luồng khi bạn không muốn phải chịu mức giảm hiệu năng để đảm bảo an toàn cho luồng.
 
-Therefore, Rust’s type system and trait bounds ensure that you can never
-accidentally send an `Rc<T>` value across threads unsafely. When we tried to do
-this in Listing 16-14, we got the error `` the trait `Send` is not implemented
-for `Rc<Mutex<i32>>` ``. When we switched to `Arc<T>`, which does implement
-`Send`, the code compiled.
+Do đó, hệ thống kiểu và các ràng buộc trait của Rust đảm bảo bạn không bao giờ vô tình gửi một giá trị `Rc<T>` qua các luồng một cách không an toàn. Khi thử làm điều này trong Listing 16-14, chúng ta gặp lỗi `` the trait `Send` is not implemented for `Rc<Mutex<i32>>` ``. When we switched to `Arc<T>`, vốn có triển khai `Send`, thì mã đã biên dịch thành công.
 
-Any type composed entirely of `Send` types is automatically marked as `Send` as
-well. Almost all primitive types are `Send`, aside from raw pointers, which
-we’ll discuss in Chapter 20.
+Mọi kiểu được cấu thành hoàn toàn từ các kiểu `Send` cũng tự động được đánh dấu là `Send`. Hầu hết các kiểu nguyên thủy đều là `Send`, ngoại trừ con trỏ thô, mà chúng ta sẽ thảo luận trong Chương 20.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="allowing-access-from-multiple-threads-with-sync"></a>
 
-### Accessing from Multiple Threads
+### Truy cập từ nhiều luồng
 
-The `Sync` marker trait indicates that it is safe for the type implementing
-`Sync` to be referenced from multiple threads. In other words, any type `T`
-implements `Sync` if `&T` (an immutable reference to `T`) implements `Send`,
-meaning the reference can be sent safely to another thread. Similar to `Send`,
-primitive types all implement `Sync`, and types composed entirely of types that
-implement `Sync` also implement `Sync`.
+Marker trait `Sync` cho biết kiểu triển khai `Sync` có thể được tham chiếu an toàn từ nhiều luồng. Nói cách khác, một kiểu bất kỳ `T` triển khai `Sync` nếu `&T` (một tham chiếu bất biến đến `T`) triển khai `Send`, nghĩa là có thể gửi tham chiếu đó an toàn sang một luồng khác. Tương tự như `Send`, mọi kiểu nguyên thủy đều triển khai `Sync`, và các kiểu được cấu thành hoàn toàn từ những kiểu triển khai `Sync` cũng triển khai `Sync`.
 
-The smart pointer `Rc<T>` also doesn’t implement `Sync` for the same reasons
-that it doesn’t implement `Send`. The `RefCell<T>` type (which we talked about
-in Chapter 15) and the family of related `Cell<T>` types don’t implement
-`Sync`. The implementation of borrow checking that `RefCell<T>` does at runtime
-is not thread-safe. The smart pointer `Mutex<T>` implements `Sync` and can be
-used to share access with multiple threads, as you saw in [“Shared Access to
+Con trỏ thông minh `Rc<T>` cũng không triển khai `Sync` vì những lý do tương tự như khi nó không triển khai `Send`. Kiểu `RefCell<T>` (mà chúng ta đã đề cập trong Chương 15) và họ các kiểu `Cell<T>` liên quan cũng không triển khai `Sync`. Cách triển khai borrow checking mà `RefCell<T>` thực hiện trong runtime không an toàn cho luồng. Con trỏ thông minh `Mutex<T>` triển khai `Sync` và có thể được dùng để chia sẻ quyền truy cập giữa nhiều luồng, như bạn đã thấy trong [“Truy cập dùng chung vào
 `Mutex<T>`”][shared-access]<!-- ignore -->.
 
-### Implementing `Send` and `Sync` Manually Is Unsafe
+### Tự triển khai `Send` và `Sync` là không an toàn
 
-Because types composed entirely of other types that implement the `Send` and
-`Sync` traits also automatically implement `Send` and `Sync`, we don’t have to
-implement those traits manually. As marker traits, they don’t even have any
-methods to implement. They’re just useful for enforcing invariants related to
-concurrency.
+Vì các kiểu được cấu thành hoàn toàn từ những kiểu khác triển khai các trait `Send` và
+`Sync` cũng tự động triển khai `Send` và `Sync`, nên chúng ta không cần tự triển khai các trait đó. Là các marker trait, chúng thậm chí không có phương thức nào cần triển khai. Chúng chỉ hữu ích trong việc thực thi các bất biến liên quan đến concurrency.
 
-Manually implementing these traits involves implementing unsafe Rust code.
-We’ll talk about using unsafe Rust code in Chapter 20; for now, the important
-information is that building new concurrent types not made up of `Send` and
-`Sync` parts requires careful thought to uphold the safety guarantees. [“The
-Rustonomicon”][nomicon] has more information about these guarantees and how to
-uphold them.
+Việc tự triển khai các trait này đòi hỏi phải viết mã Rust không an toàn. Chúng ta sẽ thảo luận về việc sử dụng mã Rust không an toàn trong Chương 20; hiện tại, điều quan trọng cần biết là việc tạo các kiểu đồng thời mới không được cấu thành từ các thành phần `Send` và `Sync` đòi hỏi phải suy xét cẩn thận để duy trì các đảm bảo an toàn. [“The
+Rustonomicon”][nomicon] có thêm thông tin về những đảm bảo này và cách duy trì chúng.
 
-## Summary
+## Tóm tắt
 
-This isn’t the last you’ll see of concurrency in this book: The next chapter
-focuses on async programming, and the project in Chapter 21 will use the
-concepts in this chapter in a more realistic situation than the smaller
-examples discussed here.
+Đây chưa phải lần cuối bạn gặp chủ đề concurrency trong cuốn sách này: Chương tiếp theo tập trung vào lập trình async, còn dự án ở Chương 21 sẽ sử dụng các khái niệm trong chương này trong một tình huống thực tế hơn những ví dụ nhỏ đã thảo luận ở đây.
 
-As mentioned earlier, because very little of how Rust handles concurrency is
-part of the language, many concurrency solutions are implemented as crates.
-These evolve more quickly than the standard library, so be sure to search
-online for the current, state-of-the-art crates to use in multithreaded
-situations.
+Như đã đề cập trước đó, vì rất ít khía cạnh trong cách Rust xử lý concurrency thuộc về ngôn ngữ, nên nhiều giải pháp concurrency được triển khai dưới dạng crate. Chúng phát triển nhanh hơn thư viện chuẩn, vì vậy hãy nhớ tìm kiếm trên mạng các crate hiện đại nhất để dùng trong những tình huống đa luồng.
 
-The Rust standard library provides channels for message passing and smart
-pointer types, such as `Mutex<T>` and `Arc<T>`, that are safe to use in
-concurrent contexts. The type system and the borrow checker ensure that the
-code using these solutions won’t end up with data races or invalid references.
-Once you get your code to compile, you can rest assured that it will happily
-run on multiple threads without the kinds of hard-to-track-down bugs common in
-other languages. Concurrent programming is no longer a concept to be afraid of:
-Go forth and make your programs concurrent, fearlessly!
+Thư viện chuẩn của Rust cung cấp các channel để truyền thông điệp và các kiểu con trỏ thông minh, chẳng hạn như `Mutex<T>` và `Arc<T>`, vốn an toàn khi sử dụng trong ngữ cảnh đồng thời. Hệ thống kiểu và borrow checker đảm bảo mã sử dụng những giải pháp này sẽ không gặp data race hay tham chiếu không hợp lệ. Khi biên dịch được mã, bạn có thể yên tâm rằng mã sẽ chạy ổn định trên nhiều luồng mà không gặp những lỗi khó lần ra thường thấy ở các ngôn ngữ khác. Lập trình đồng thời không còn là khái niệm đáng sợ nữa: Hãy tự tin tạo các chương trình đồng thời!
 
 [shared-access]: ch16-03-shared-state.html#shared-access-to-mutext
 [nomicon]: ../nomicon/index.html

@@ -1,49 +1,16 @@
-# Fearless Concurrency
+# Đồng thời an toàn
 
-Handling concurrent programming safely and efficiently is another of Rust’s
-major goals. _Concurrent programming_, in which different parts of a program
-execute independently, and _parallel programming_, in which different parts of
-a program execute at the same time, are becoming increasingly important as more
-computers take advantage of their multiple processors. Historically,
-programming in these contexts has been difficult and error-prone. Rust hopes to
-change that.
+Xử lý lập trình đồng thời một cách an toàn và hiệu quả là một trong những mục tiêu lớn khác của Rust. _Lập trình đồng thời_ là kiểu lập trình trong đó các phần khác nhau của chương trình thực thi độc lập, còn _lập trình song song_ là kiểu lập trình trong đó các phần khác nhau của chương trình thực thi cùng lúc. Cả hai ngày càng trở nên quan trọng khi ngày càng nhiều máy tính tận dụng nhiều bộ xử lý. Trước đây, lập trình trong những bối cảnh này thường khó khăn và dễ phát sinh lỗi. Rust hy vọng sẽ thay đổi điều đó.
 
-Initially, the Rust team thought that ensuring memory safety and preventing
-concurrency problems were two separate challenges to be solved with different
-methods. Over time, the team discovered that the ownership and type systems are
-a powerful set of tools to help manage memory safety _and_ concurrency
-problems! By leveraging ownership and type checking, many concurrency errors
-are compile-time errors in Rust rather than runtime errors. Therefore, rather
-than making you spend lots of time trying to reproduce the exact circumstances
-under which a runtime concurrency bug occurs, incorrect code will refuse to
-compile and present an error explaining the problem. As a result, you can fix
-your code while you’re working on it rather than potentially after it has been
-shipped to production. We’ve nicknamed this aspect of Rust _fearless
-concurrency_. Fearless concurrency allows you to write code that is free of
-subtle bugs and is easy to refactor without introducing new bugs.
+Ban đầu, nhóm Rust cho rằng đảm bảo an toàn bộ nhớ và ngăn ngừa các vấn đề đồng thời là hai thách thức riêng biệt, cần được giải quyết bằng những phương pháp khác nhau. Theo thời gian, nhóm nhận ra rằng hệ thống ownership và kiểu là một bộ công cụ mạnh mẽ giúp quản lý cả an toàn bộ nhớ _lẫn_ các vấn đề đồng thời! Bằng cách tận dụng ownership và kiểm tra kiểu, nhiều lỗi đồng thời trở thành lỗi lúc biên dịch trong Rust thay vì lỗi lúc runtime. Vì vậy, thay vì phải mất nhiều thời gian cố gắng tái hiện chính xác các tình huống khiến lỗi đồng thời lúc runtime xảy ra, mã sai sẽ không biên dịch được và đưa ra thông báo giải thích vấn đề. Nhờ đó, bạn có thể sửa mã trong khi đang viết, thay vì phải chờ đến khi mã có thể đã được đưa vào môi trường production. Chúng tôi gọi khía cạnh này của Rust là _đồng thời an toàn_. Đồng thời an toàn cho phép bạn viết mã không có các lỗi khó phát hiện và dễ refactor mà không gây ra lỗi mới.
 
-> Note: For simplicity’s sake, we’ll refer to many of the problems as
-> _concurrent_ rather than being more precise by saying _concurrent and/or
-> parallel_. For this chapter, please mentally substitute _concurrent and/or
-> parallel_ whenever we use _concurrent_. In the next chapter, where the
-> distinction matters more, we’ll be more specific.
+> Lưu ý: Để đơn giản, chúng tôi sẽ gọi nhiều vấn đề là _đồng thời_ thay vì diễn đạt chính xác hơn là _đồng thời và/hoặc song song_. Trong chương này, mỗi khi chúng tôi dùng từ _đồng thời_, hãy hiểu trong đầu là _đồng thời và/hoặc song song_. Ở chương tiếp theo, khi sự khác biệt này quan trọng hơn, chúng tôi sẽ nói cụ thể hơn.
 
-Many languages are dogmatic about the solutions they offer for handling
-concurrent problems. For example, Erlang has elegant functionality for
-message-passing concurrency but has only obscure ways to share state between
-threads. Supporting only a subset of possible solutions is a reasonable
-strategy for higher-level languages because a higher-level language promises
-benefits from giving up some control to gain abstractions. However, lower-level
-languages are expected to provide the solution with the best performance in any
-given situation and have fewer abstractions over the hardware. Therefore, Rust
-offers a variety of tools for modeling problems in whatever way is appropriate
-for your situation and requirements.
+Nhiều ngôn ngữ áp đặt cứng nhắc các giải pháp mà chúng cung cấp để xử lý vấn đề đồng thời. Ví dụ, Erlang có chức năng thanh lịch để xử lý đồng thời bằng cách truyền thông điệp, nhưng chỉ có những cách ít được biết đến để chia sẻ trạng thái giữa các thread. Chỉ hỗ trợ một tập hợp con các giải pháp khả thi là một chiến lược hợp lý đối với các ngôn ngữ cấp cao hơn, vì ngôn ngữ cấp cao hơn hứa hẹn mang lại lợi ích bằng cách từ bỏ một phần quyền kiểm soát để có được các lớp trừu tượng. Tuy nhiên, các ngôn ngữ cấp thấp hơn được kỳ vọng sẽ cung cấp giải pháp có hiệu năng tốt nhất trong từng tình huống cụ thể và có ít lớp trừu tượng hơn so với phần cứng. Vì vậy, Rust cung cấp nhiều công cụ để mô hình hóa vấn đề theo cách phù hợp với tình huống và yêu cầu của bạn.
 
-Here are the topics we’ll cover in this chapter:
+Dưới đây là các chủ đề chúng ta sẽ tìm hiểu trong chương này:
 
-- How to create threads to run multiple pieces of code at the same time
-- _Message-passing_ concurrency, where channels send messages between threads
-- _Shared-state_ concurrency, where multiple threads have access to some piece
-  of data
-- The `Sync` and `Send` traits, which extend Rust’s concurrency guarantees to
-  user-defined types as well as types provided by the standard library
+- Cách tạo thread để chạy nhiều phần mã cùng lúc
+- Tính đồng thời bằng _truyền thông điệp_, trong đó các channel gửi thông điệp giữa các thread
+- Tính đồng thời bằng _trạng thái chia sẻ_, trong đó nhiều thread có quyền truy cập vào một phần dữ liệu
+- Các trait `Sync` và `Send`, giúp mở rộng các đảm bảo về tính đồng thời của Rust sang cả kiểu do người dùng định nghĩa lẫn kiểu do thư viện chuẩn cung cấp

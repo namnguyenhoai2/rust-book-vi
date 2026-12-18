@@ -1,46 +1,19 @@
-# Smart Pointers
+# Con trỏ thông minh
 
-A pointer is a general concept for a variable that contains an address in
-memory. This address refers to, or “points at,” some other data. The most
-common kind of pointer in Rust is a reference, which you learned about in
-Chapter 4. References are indicated by the `&` symbol and borrow the value they
-point to. They don’t have any special capabilities other than referring to
-data, and they have no overhead.
+Con trỏ là khái niệm chung chỉ một biến chứa địa chỉ trong bộ nhớ. Địa chỉ này tham chiếu đến, hay “trỏ tới”, một dữ liệu khác. Loại con trỏ phổ biến nhất trong Rust là tham chiếu, mà bạn đã tìm hiểu ở Chương 4. Tham chiếu được biểu thị bằng ký hiệu `&` và mượn giá trị mà chúng trỏ tới. Chúng không có khả năng đặc biệt nào ngoài việc tham chiếu đến dữ liệu và không gây thêm chi phí.
 
-_Smart pointers_, on the other hand, are data structures that act like a
-pointer but also have additional metadata and capabilities. The concept of
-smart pointers isn’t unique to Rust: Smart pointers originated in C++ and exist
-in other languages as well. Rust has a variety of smart pointers defined in the
-standard library that provide functionality beyond that provided by references.
-To explore the general concept, we’ll look at a couple of different examples of
-smart pointers, including a _reference counting_ smart pointer type. This
-pointer enables you to allow data to have multiple owners by keeping track of
-the number of owners and, when no owners remain, cleaning up the data.
+Ngược lại, _con trỏ thông minh_ là các cấu trúc dữ liệu hoạt động như con trỏ nhưng còn có thêm siêu dữ liệu và khả năng. Khái niệm con trỏ thông minh không chỉ có trong Rust: Con trỏ thông minh bắt nguồn từ C++ và cũng tồn tại trong các ngôn ngữ khác. Rust có nhiều loại con trỏ thông minh được định nghĩa trong thư viện chuẩn, cung cấp chức năng vượt ngoài những gì tham chiếu có thể làm. Để tìm hiểu khái niệm chung này, chúng ta sẽ xem qua một vài ví dụ khác nhau về con trỏ thông minh, trong đó có một kiểu con trỏ thông minh _đếm tham chiếu_. Con trỏ này cho phép dữ liệu có nhiều chủ sở hữu bằng cách theo dõi số lượng chủ sở hữu và dọn dẹp dữ liệu khi không còn chủ sở hữu nào.
 
-In Rust, with its concept of ownership and borrowing, there is an additional
-difference between references and smart pointers: While references only borrow
-data, in many cases smart pointers _own_ the data they point to.
+Trong Rust, với khái niệm quyền sở hữu và mượn, tham chiếu và con trỏ thông minh còn khác nhau ở một điểm: Trong khi tham chiếu chỉ mượn dữ liệu thì trong nhiều trường hợp, con trỏ thông minh _sở hữu_ dữ liệu mà chúng trỏ tới.
 
-Smart pointers are usually implemented using structs. Unlike an ordinary
-struct, smart pointers implement the `Deref` and `Drop` traits. The `Deref`
-trait allows an instance of the smart pointer struct to behave like a reference
-so that you can write your code to work with either references or smart
-pointers. The `Drop` trait allows you to customize the code that’s run when an
-instance of the smart pointer goes out of scope. In this chapter, we’ll discuss
-both of these traits and demonstrate why they’re important to smart pointers.
+Con trỏ thông minh thường được triển khai bằng struct. Khác với struct thông thường, con trỏ thông minh triển khai các trait `Deref` và `Drop`. Trait `Deref` cho phép một thực thể của struct con trỏ thông minh hoạt động như một tham chiếu, nhờ đó bạn có thể viết mã để dùng được với cả tham chiếu lẫn con trỏ thông minh. Trait `Drop` cho phép bạn tùy chỉnh đoạn mã chạy khi một thực thể của con trỏ thông minh ra khỏi phạm vi. Trong chương này, chúng ta sẽ tìm hiểu cả hai trait này và minh họa vì sao chúng quan trọng đối với con trỏ thông minh.
 
-Given that the smart pointer pattern is a general design pattern used
-frequently in Rust, this chapter won’t cover every existing smart pointer. Many
-libraries have their own smart pointers, and you can even write your own. We’ll
-cover the most common smart pointers in the standard library:
+Vì mẫu con trỏ thông minh là một mẫu thiết kế tổng quát thường được dùng trong Rust, chương này sẽ không đề cập đến mọi loại con trỏ thông minh hiện có. Nhiều thư viện có con trỏ thông minh riêng, và bạn thậm chí có thể tự viết con trỏ của mình. Chúng ta sẽ tìm hiểu những con trỏ thông minh phổ biến nhất trong thư viện chuẩn:
 
-- `Box<T>`, for allocating values on the heap
-- `Rc<T>`, a reference counting type that enables multiple ownership
-- `Ref<T>` and `RefMut<T>`, accessed through `RefCell<T>`, a type that enforces
-  the borrowing rules at runtime instead of compile time
+- `Box<T>`, dùng để cấp phát giá trị trên heap
+- `Rc<T>`, một kiểu đếm tham chiếu cho phép có nhiều chủ sở hữu
+- `Ref<T>` và `RefMut<T>`, được truy cập thông qua `RefCell<T>`, một kiểu thực thi các quy tắc mượn tại runtime thay vì lúc biên dịch
 
-In addition, we’ll cover the _interior mutability_ pattern where an immutable
-type exposes an API for mutating an interior value. We’ll also discuss
-reference cycles: how they can leak memory and how to prevent them.
+Ngoài ra, chúng ta sẽ tìm hiểu mẫu _tính khả biến bên trong_ (interior mutability), trong đó một kiểu bất biến cung cấp API để thay đổi giá trị bên trong. Chúng ta cũng sẽ thảo luận về các chu trình tham chiếu: cách chúng có thể gây rò rỉ bộ nhớ và cách ngăn chặn chúng.
 
-Let’s dive in!
+Hãy cùng bắt đầu!

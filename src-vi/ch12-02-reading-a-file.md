@@ -1,11 +1,6 @@
-## Reading a File
+## Đọc một tệp
 
-Now we’ll add functionality to read the file specified in the `file_path`
-argument. First, we need a sample file to test it with: We’ll use a file with a
-small amount of text over multiple lines with some repeated words. Listing 12-3
-has an Emily Dickinson poem that will work well! Create a file called
-_poem.txt_ at the root level of your project, and enter the poem “I’m Nobody!
-Who are you?”
+Giờ đây, chúng ta sẽ bổ sung chức năng đọc tệp được chỉ định trong đối số `file_path`. Trước tiên, chúng ta cần một tệp mẫu để thử nghiệm: Ta sẽ dùng một tệp có một đoạn văn ngắn, gồm nhiều dòng và có một số từ lặp lại. Listing 12-3 có một bài thơ của Emily Dickinson rất phù hợp! Tạo một tệp có tên _poem.txt_ ở thư mục gốc của dự án, rồi nhập bài thơ “I’m Nobody! Who are you?”
 
 <Listing number="12-3" file-name="poem.txt" caption="A poem by Emily Dickinson makes a good test case.">
 
@@ -15,8 +10,7 @@ Who are you?”
 
 </Listing>
 
-With the text in place, edit _src/main.rs_ and add code to read the file, as
-shown in Listing 12-4.
+Sau khi đã có nội dung trong tệp, hãy chỉnh sửa _src/main.rs_ và thêm mã để đọc tệp, như minh họa trong Listing 12-4.
 
 <Listing number="12-4" file-name="src/main.rs" caption="Reading the contents of the file specified by the second argument">
 
@@ -26,31 +20,16 @@ shown in Listing 12-4.
 
 </Listing>
 
-First, we bring in a relevant part of the standard library with a `use`
-statement: We need `std::fs` to handle files.
+Trước tiên, chúng ta đưa một phần phù hợp của thư viện chuẩn vào bằng câu lệnh `use`: Ta cần `std::fs` để xử lý tệp.
 
-In `main`, the new statement `fs::read_to_string` takes the `file_path`, opens
-that file, and returns a value of type `std::io::Result<String>` that contains
-the file’s contents.
+Trong `main`, câu lệnh mới `fs::read_to_string` nhận `file_path`, mở tệp đó và trả về một giá trị thuộc kiểu `std::io::Result<String>` chứa nội dung của tệp.
 
-After that, we again add a temporary `println!` statement that prints the value
-of `contents` after the file is read so that we can check that the program is
-working so far.
+Sau đó, chúng ta lại thêm một câu lệnh `println!` tạm thời để in giá trị của `contents` sau khi đọc tệp, nhờ đó có thể kiểm tra xem chương trình có hoạt động đúng cho đến thời điểm này hay không.
 
-Let’s run this code with any string as the first command line argument (because
-we haven’t implemented the searching part yet) and the _poem.txt_ file as the
-second argument:
+Hãy chạy đoạn mã này với một chuỗi bất kỳ làm đối số dòng lệnh thứ nhất (vì chúng ta chưa triển khai phần tìm kiếm) và tệp _poem.txt_ làm đối số thứ hai:
 
 ```console
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-04/output.txt}}
 ```
 
-Great! The code read and then printed the contents of the file. But the code
-has a few flaws. At the moment, the `main` function has multiple
-responsibilities: Generally, functions are clearer and easier to maintain if
-each function is responsible for only one idea. The other problem is that we’re
-not handling errors as well as we could. The program is still small, so these
-flaws aren’t a big problem, but as the program grows, it will be harder to fix
-them cleanly. It’s a good practice to begin refactoring early on when
-developing a program because it’s much easier to refactor smaller amounts of
-code. We’ll do that next.
+Tuyệt! Mã đã đọc rồi in nội dung của tệp. Tuy nhiên, đoạn mã này có một vài thiếu sót. Hiện tại, hàm `main` đảm nhiệm nhiều việc: Nhìn chung, các hàm sẽ dễ hiểu và dễ bảo trì hơn nếu mỗi hàm chỉ chịu trách nhiệm cho một ý tưởng. Vấn đề khác là chúng ta chưa xử lý lỗi tốt như có thể. Chương trình vẫn còn nhỏ nên những thiếu sót này chưa phải là vấn đề lớn, nhưng khi chương trình phát triển, việc khắc phục chúng một cách gọn gàng sẽ khó hơn. Khi phát triển chương trình, bạn nên bắt đầu refactor từ sớm vì refactor một lượng mã nhỏ sẽ dễ hơn nhiều. Tiếp theo, chúng ta sẽ làm việc đó.

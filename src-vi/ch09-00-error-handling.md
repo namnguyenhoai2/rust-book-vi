@@ -1,24 +1,7 @@
-# Error Handling
+# Xử lý lỗi
 
-Errors are a fact of life in software, so Rust has a number of features for
-handling situations in which something goes wrong. In many cases, Rust requires
-you to acknowledge the possibility of an error and take some action before your
-code will compile. This requirement makes your program more robust by ensuring
-that you’ll discover errors and handle them appropriately before deploying your
-code to production!
+Lỗi là điều không thể tránh khỏi trong phần mềm, vì vậy Rust có một số tính năng để xử lý các tình huống xảy ra sự cố. Trong nhiều trường hợp, Rust yêu cầu bạn thừa nhận khả năng xảy ra lỗi và thực hiện một hành động nào đó thì code mới biên dịch được. Yêu cầu này giúp chương trình của bạn đáng tin cậy hơn, vì nó đảm bảo bạn sẽ phát hiện lỗi và xử lý chúng phù hợp trước khi deploy code lên môi trường production!
 
-Rust groups errors into two major categories: recoverable and unrecoverable
-errors. For a _recoverable error_, such as a _file not found_ error, we most
-likely just want to report the problem to the user and retry the operation.
-_Unrecoverable errors_ are always symptoms of bugs, such as trying to access a
-location beyond the end of an array, and so we want to immediately stop the
-program.
+Rust chia lỗi thành hai nhóm chính: lỗi có thể khôi phục và lỗi không thể khôi phục. Với _lỗi có thể khôi phục_, chẳng hạn như lỗi _không tìm thấy tệp_, nhiều khả năng chúng ta chỉ cần thông báo vấn đề cho người dùng rồi thử lại thao tác. _Lỗi không thể khôi phục_ luôn là dấu hiệu của bug, chẳng hạn như cố truy cập vị trí nằm ngoài phạm vi của một mảng, vì vậy chúng ta muốn dừng chương trình ngay lập tức.
 
-Most languages don’t distinguish between these two kinds of errors and handle
-both in the same way, using mechanisms such as exceptions. Rust doesn’t have
-exceptions. Instead, it has the type `Result<T, E>` for recoverable errors and
-the `panic!` macro that stops execution when the program encounters an
-unrecoverable error. This chapter covers calling `panic!` first and then talks
-about returning `Result<T, E>` values. Additionally, we’ll explore
-considerations when deciding whether to try to recover from an error or to stop
-execution.
+Hầu hết các ngôn ngữ không phân biệt hai loại lỗi này và xử lý chúng theo cùng một cách, bằng các cơ chế như exception. Rust không có exception. Thay vào đó, Rust có kiểu `Result<T, E>` dành cho lỗi có thể khôi phục và macro `panic!` để dừng thực thi khi chương trình gặp lỗi không thể khôi phục. Chương này sẽ đề cập trước đến việc gọi `panic!`, sau đó nói về cách trả về các giá trị `Result<T, E>`. Ngoài ra, chúng ta sẽ tìm hiểu những điều cần cân nhắc khi quyết định nên cố khôi phục sau lỗi hay dừng thực thi.

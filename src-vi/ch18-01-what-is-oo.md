@@ -1,48 +1,20 @@
-## Characteristics of Object-Oriented Languages
+## Đặc điểm của ngôn ngữ hướng đối tượng
 
-There is no consensus in the programming community about what features a
-language must have to be considered object oriented. Rust is influenced by many
-programming paradigms, including OOP; for example, we explored the features
-that came from functional programming in Chapter 13. Arguably, OOP languages
-share certain common characteristics—namely, objects, encapsulation, and
-inheritance. Let’s look at what each of those characteristics means and whether
-Rust supports it.
+Trong cộng đồng lập trình, chưa có sự thống nhất về những tính năng mà một ngôn ngữ phải có để được xem là hướng đối tượng. Rust chịu ảnh hưởng của nhiều mô hình lập trình, trong đó có OOP; chẳng hạn, ở Chương 13, chúng ta đã tìm hiểu các tính năng có nguồn gốc từ lập trình hàm. Có thể nói rằng các ngôn ngữ OOP có chung một số đặc điểm nhất định—cụ thể là đối tượng, tính đóng gói và tính kế thừa. Hãy cùng tìm hiểu ý nghĩa của từng đặc điểm này và xem Rust có hỗ trợ chúng hay không.
 
-### Objects Contain Data and Behavior
+### Đối tượng chứa dữ liệu và hành vi
 
-The book _Design Patterns: Elements of Reusable Object-Oriented Software_ by
-Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides (Addison-Wesley,
-1994), colloquially referred to as _The Gang of Four_ book, is a catalog of
-object-oriented design patterns. It defines OOP in this way:
+Cuốn sách _Design Patterns: Elements of Reusable Object-Oriented Software_ của Erich Gamma, Richard Helm, Ralph Johnson và John Vlissides (Addison-Wesley, 1994), thường được gọi thân mật là cuốn sách _Gang of Four_, là tuyển tập các mẫu thiết kế hướng đối tượng. Cuốn sách định nghĩa OOP như sau:
 
-> Object-oriented programs are made up of objects. An **object** packages both
-> data and the procedures that operate on that data. The procedures are
-> typically called **methods** or **operations**.
+> Các chương trình hướng đối tượng được tạo thành từ những đối tượng. Một **đối tượng** gói gọn cả dữ liệu lẫn các thủ tục thao tác trên dữ liệu đó. Các thủ tục này thường được gọi là **phương thức** hoặc **thao tác**.
 
-Using this definition, Rust is object oriented: Structs and enums have data,
-and `impl` blocks provide methods on structs and enums. Even though structs and
-enums with methods aren’t _called_ objects, they provide the same
-functionality, according to the Gang of Four’s definition of objects.
+Theo định nghĩa này, Rust là ngôn ngữ hướng đối tượng: Struct và enum chứa dữ liệu, còn các khối `impl` cung cấp phương thức cho struct và enum. Dù struct và enum có phương thức không được _gọi là_ đối tượng, chúng vẫn cung cấp chức năng tương tự, theo định nghĩa về đối tượng của Gang of Four.
 
-### Encapsulation That Hides Implementation Details
+### Tính đóng gói che giấu chi tiết triển khai
 
-Another aspect commonly associated with OOP is the idea of _encapsulation_,
-which means that the implementation details of an object aren’t accessible to
-code using that object. Therefore, the only way to interact with an object is
-through its public API; code using the object shouldn’t be able to reach into
-the object’s internals and change data or behavior directly. This enables the
-programmer to change and refactor an object’s internals without needing to
-change the code that uses the object.
+Một khía cạnh khác thường gắn liền với OOP là ý tưởng về _tính đóng gói_, nghĩa là mã sử dụng một đối tượng không thể truy cập các chi tiết triển khai của đối tượng đó. Vì vậy, cách duy nhất để tương tác với đối tượng là thông qua API công khai của nó; mã sử dụng đối tượng không nên có khả năng can thiệp vào phần bên trong và trực tiếp thay đổi dữ liệu hoặc hành vi. Nhờ đó, lập trình viên có thể thay đổi và tái cấu trúc phần bên trong của đối tượng mà không cần sửa đổi mã sử dụng đối tượng đó.
 
-We discussed how to control encapsulation in Chapter 7: We can use the `pub`
-keyword to decide which modules, types, functions, and methods in our code
-should be public, and by default everything else is private. For example, we
-can define a struct `AveragedCollection` that has a field containing a vector
-of `i32` values. The struct can also have a field that contains the average of
-the values in the vector, meaning the average doesn’t have to be computed on
-demand whenever anyone needs it. In other words, `AveragedCollection` will
-cache the calculated average for us. Listing 18-1 has the definition of the
-`AveragedCollection` struct.
+Ở Chương 7, chúng ta đã thảo luận cách kiểm soát tính đóng gói: Có thể dùng từ khóa `pub` để quyết định những module, kiểu, hàm và phương thức nào trong mã nên được công khai; theo mặc định, mọi thứ khác đều là riêng tư. Chẳng hạn, chúng ta có thể định nghĩa một struct `AveragedCollection` có một trường chứa vector các giá trị `i32`. Struct này cũng có thể có một trường chứa giá trị trung bình của các giá trị trong vector, nhờ đó không cần tính lại giá trị trung bình mỗi khi có người cần đến. Nói cách khác, `AveragedCollection` sẽ lưu vào bộ nhớ đệm giá trị trung bình đã tính cho chúng ta. Listing 18-1 định nghĩa struct `AveragedCollection`.
 
 <Listing number="18-1" file-name="src/lib.rs" caption="An `AveragedCollection` struct that maintains a list of integers and the average of the items in the collection">
 
@@ -52,11 +24,7 @@ cache the calculated average for us. Listing 18-1 has the definition of the
 
 </Listing>
 
-The struct is marked `pub` so that other code can use it, but the fields within
-the struct remain private. This is important in this case because we want to
-ensure that whenever a value is added or removed from the list, the average is
-also updated. We do this by implementing `add`, `remove`, and `average` methods
-on the struct, as shown in Listing 18-2.
+Struct được đánh dấu là `pub` để mã khác có thể sử dụng, nhưng các trường bên trong struct vẫn là riêng tư. Điều này rất quan trọng trong trường hợp này vì chúng ta muốn đảm bảo rằng mỗi khi có giá trị được thêm vào hoặc xóa khỏi danh sách, giá trị trung bình cũng được cập nhật. Chúng ta làm điều này bằng cách triển khai các phương thức `add`, `remove` và `average` trên struct, như minh họa trong Listing 18-2.
 
 <Listing number="18-2" file-name="src/lib.rs" caption="Implementations of the public methods `add`, `remove`, and `average` on `AveragedCollection`">
 
@@ -66,84 +34,32 @@ on the struct, as shown in Listing 18-2.
 
 </Listing>
 
-The public methods `add`, `remove`, and `average` are the only ways to access
-or modify data in an instance of `AveragedCollection`. When an item is added to
-`list` using the `add` method or removed using the `remove` method, the
-implementations of each call the private `update_average` method that handles
-updating the `average` field as well.
+Các phương thức công khai `add`, `remove` và `average` là những cách duy nhất để truy cập hoặc sửa đổi dữ liệu trong một thực thể của `AveragedCollection`. Khi một phần tử được thêm vào `list` bằng phương thức `add` hoặc bị xóa bằng phương thức `remove`, phần triển khai của mỗi phương thức sẽ gọi phương thức riêng tư `update_average` để xử lý việc cập nhật cả trường `average`.
 
-We leave the `list` and `average` fields private so that there is no way for
-external code to add or remove items to or from the `list` field directly;
-otherwise, the `average` field might become out of sync when the `list`
-changes. The `average` method returns the value in the `average` field,
-allowing external code to read the `average` but not modify it.
+Chúng ta để các trường `list` và `average` ở trạng thái riêng tư để mã bên ngoài không thể trực tiếp thêm hoặc xóa phần tử khỏi trường `list`; nếu không, trường `average` có thể bị mất đồng bộ khi `list` thay đổi. Phương thức `average` trả về giá trị trong trường `average`, cho phép mã bên ngoài đọc `average` nhưng không sửa đổi nó.
 
-Because we’ve encapsulated the implementation details of the struct
-`AveragedCollection`, we can easily change aspects, such as the data structure,
-in the future. For instance, we could use a `HashSet<i32>` instead of a
-`Vec<i32>` for the `list` field. As long as the signatures of the `add`,
-`remove`, and `average` public methods stayed the same, code using
-`AveragedCollection` wouldn’t need to change. If we made `list` public instead,
-this wouldn’t necessarily be the case: `HashSet<i32>` and `Vec<i32>` have
-different methods for adding and removing items, so the external code would
-likely have to change if it were modifying `list` directly.
+Vì đã đóng gói các chi tiết triển khai của struct `AveragedCollection`, nên sau này chúng ta có thể dễ dàng thay đổi một số khía cạnh, chẳng hạn như cấu trúc dữ liệu. Ví dụ, chúng ta có thể dùng `HashSet<i32>` thay cho `Vec<i32>` cho trường `list`. Miễn là chữ ký của các phương thức công khai `add`, `remove` và `average` vẫn giữ nguyên, mã sử dụng `AveragedCollection` sẽ không cần thay đổi. Nếu thay vào đó, chúng ta công khai `list`, thì chưa chắc điều này còn đúng: `HashSet<i32>` và `Vec<i32>` có các phương thức thêm và xóa phần tử khác nhau, nên mã bên ngoài có thể sẽ phải thay đổi nếu trực tiếp thao tác với `list`.
 
-If encapsulation is a required aspect for a language to be considered object
-oriented, then Rust meets that requirement. The option to use `pub` or not for
-different parts of code enables encapsulation of implementation details.
+Nếu tính đóng gói là yêu cầu bắt buộc để một ngôn ngữ được xem là hướng đối tượng, thì Rust đáp ứng yêu cầu đó. Việc có thể chọn dùng `pub` hay không cho các phần khác nhau của mã cho phép đóng gói các chi tiết triển khai.
 
-### Inheritance as a Type System and as Code Sharing
+### Tính kế thừa trong hệ thống kiểu và chia sẻ mã
 
-_Inheritance_ is a mechanism whereby an object can inherit elements from
-another object’s definition, thus gaining the parent object’s data and behavior
-without you having to define them again.
+_Tính kế thừa_ là cơ chế cho phép một đối tượng kế thừa các thành phần từ định nghĩa của một đối tượng khác, nhờ đó có được dữ liệu và hành vi của đối tượng cha mà không cần định nghĩa lại chúng.
 
-If a language must have inheritance to be object oriented, then Rust is not
-such a language. There is no way to define a struct that inherits the parent
-struct’s fields and method implementations without using a macro.
+Nếu một ngôn ngữ phải có tính kế thừa mới được xem là hướng đối tượng, thì Rust không phải là ngôn ngữ như vậy. Không có cách nào định nghĩa một struct kế thừa các trường và phần triển khai phương thức của struct cha mà không dùng macro.
 
-However, if you’re used to having inheritance in your programming toolbox, you
-can use other solutions in Rust, depending on your reason for reaching for
-inheritance in the first place.
+Tuy nhiên, nếu bạn đã quen đưa tính kế thừa vào bộ công cụ lập trình của mình, thì tùy vào lý do ban đầu khiến bạn muốn dùng tính kế thừa, bạn có thể sử dụng các giải pháp khác trong Rust.
 
-You would choose inheritance for two main reasons. One is for reuse of code:
-You can implement particular behavior for one type, and inheritance enables you
-to reuse that implementation for a different type. You can do this in a limited
-way in Rust code using default trait method implementations, which you saw in
-Listing 10-14 when we added a default implementation of the `summarize` method
-on the `Summary` trait. Any type implementing the `Summary` trait would have
-the `summarize` method available on it without any further code. This is
-similar to a parent class having an implementation of a method and an
-inheriting child class also having the implementation of the method. We can
-also override the default implementation of the `summarize` method when we
-implement the `Summary` trait, which is similar to a child class overriding the
-implementation of a method inherited from a parent class.
+Có hai lý do chính để chọn tính kế thừa. Một là để tái sử dụng mã: Bạn có thể triển khai một hành vi cụ thể cho một kiểu, rồi dùng tính kế thừa để tái sử dụng phần triển khai đó cho một kiểu khác. Trong mã Rust, bạn có thể làm điều này ở mức độ hạn chế bằng cách dùng các phần triển khai phương thức mặc định của trait. Bạn đã thấy cách này trong Listing 10-14, khi chúng ta thêm phần triển khai mặc định cho phương thức `summarize` trên trait `Summary`. Bất kỳ kiểu nào triển khai trait `Summary` đều có thể dùng phương thức `summarize` mà không cần thêm mã nào khác. Cách này tương tự như khi một lớp cha có phần triển khai của một phương thức và lớp con kế thừa cũng có phần triển khai của phương thức đó. Khi triển khai trait `Summary`, chúng ta cũng có thể ghi đè phần triển khai mặc định của phương thức `summarize`, tương tự như lớp con ghi đè phần triển khai của một phương thức được kế thừa từ lớp cha.
 
-The other reason to use inheritance relates to the type system: to enable a
-child type to be used in the same places as the parent type. This is also
-called _polymorphism_, which means that you can substitute multiple objects for
-each other at runtime if they share certain characteristics.
+Lý do còn lại để dùng tính kế thừa liên quan đến hệ thống kiểu: cho phép kiểu con được dùng ở cùng những nơi với kiểu cha. Điều này còn được gọi là _tính đa hình_ (polymorphism), nghĩa là bạn có thể thay thế các đối tượng cho nhau trong lúc chạy nếu chúng có chung một số đặc điểm nhất định.
 
-> ### Polymorphism
+> ### Tính đa hình
 >
-> To many people, polymorphism is synonymous with inheritance. But it’s
-> actually a more general concept that refers to code that can work with data of
-> multiple types. For inheritance, those types are generally subclasses.
+> Với nhiều người, tính đa hình đồng nghĩa với tính kế thừa. Nhưng thực ra, đây là một khái niệm tổng quát hơn, chỉ mã có thể làm việc với dữ liệu thuộc nhiều kiểu khác nhau. Trong trường hợp kế thừa, các kiểu đó thường là lớp con.
 >
-> Rust instead uses generics to abstract over different possible types and
-> trait bounds to impose constraints on what those types must provide. This is
-> sometimes called _bounded parametric polymorphism_.
+> Thay vào đó, Rust dùng generics để trừu tượng hóa các kiểu có thể có khác nhau và dùng các ràng buộc trait để đặt ra điều kiện về những gì các kiểu đó phải cung cấp. Cách này đôi khi được gọi là _đa hình tham số có giới hạn_ (bounded parametric polymorphism).
 
-Rust has chosen a different set of trade-offs by not offering inheritance.
-Inheritance is often at risk of sharing more code than necessary. Subclasses
-shouldn’t always share all characteristics of their parent class but will do so
-with inheritance. This can make a program’s design less flexible. It also
-introduces the possibility of calling methods on subclasses that don’t make
-sense or that cause errors because the methods don’t apply to the subclass. In
-addition, some languages will only allow _single inheritance_ (meaning a
-subclass can only inherit from one class), further restricting the flexibility
-of a program’s design.
+Rust chọn một tập hợp đánh đổi khác khi không cung cấp tính kế thừa. Tính kế thừa thường có nguy cơ chia sẻ nhiều mã hơn mức cần thiết. Lớp con không phải lúc nào cũng nên chia sẻ mọi đặc điểm của lớp cha, nhưng tính kế thừa sẽ khiến chúng chia sẻ như vậy. Điều này có thể làm cho thiết kế chương trình kém linh hoạt hơn. Nó cũng tạo ra khả năng gọi các phương thức trên lớp con mà không hợp lý hoặc gây lỗi vì các phương thức đó không áp dụng cho lớp con. Ngoài ra, một số ngôn ngữ chỉ cho phép _kế thừa đơn_ (nghĩa là một lớp con chỉ có thể kế thừa từ một lớp), càng hạn chế tính linh hoạt trong thiết kế chương trình.
 
-For these reasons, Rust takes the different approach of using trait objects
-instead of inheritance to achieve polymorphism at runtime. Let’s look at how
-trait objects work.
+Vì những lý do này, Rust chọn cách tiếp cận khác: dùng trait object thay vì tính kế thừa để đạt được tính đa hình lúc chạy. Hãy cùng tìm hiểu cách trait object hoạt động.

@@ -2,25 +2,25 @@
 
 <a id="digging-into-the-traits-for-async"></a>
 
-## A Closer Look at the Traits for Async
+## Tìm hiểu kỹ hơn về các trait dành cho async
 
-Throughout the chapter, we’ve used the `Future`, `Stream`, and `StreamExt`
-traits in various ways. So far, though, we’ve avoided getting too far into the
-details of how they work or how they fit together, which is fine most of the
-time for your day-to-day Rust work. Sometimes, though, you’ll encounter
-situations where you’ll need to understand a few more of these traits’ details,
-along with the `Pin` type and the `Unpin` trait. In this section, we’ll dig in
-just enough to help in those scenarios, still leaving the _really_ deep dive
-for other documentation.
+Trong suốt chương này, chúng ta đã sử dụng các trait `Future`, `Stream` và `StreamExt`
+theo nhiều cách khác nhau. Tuy vậy, đến giờ chúng ta vẫn chưa tìm hiểu quá sâu về
+cách chúng hoạt động hay phối hợp với nhau, và điều đó thường không sao đối với
+công việc Rust hằng ngày của bạn. Nhưng đôi khi, bạn sẽ gặp những tình huống cần
+hiểu thêm một số chi tiết về các trait này, cùng với kiểu `Pin` và
+trait `Unpin`. Trong phần này, chúng ta sẽ tìm hiểu vừa đủ để giúp bạn xử lý
+những tình huống đó, còn phần tìm hiểu _thực sự_ chuyên sâu thì dành cho tài liệu
+khác.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="future"></a>
 
-### The `Future` Trait
+### Trait `Future`
 
-Let’s start by taking a closer look at how the `Future` trait works. Here’s how
-Rust defines it:
+Trước tiên, hãy tìm hiểu kỹ hơn về cách trait `Future` hoạt động. Rust định nghĩa trait
+này như sau:
 
 ```rust
 use std::pin::Pin;
@@ -33,15 +33,16 @@ pub trait Future {
 }
 ```
 
-That trait definition includes a bunch of new types and also some syntax we
-haven’t seen before, so let’s walk through the definition piece by piece.
+Định nghĩa trait này bao gồm một số kiểu mới và cả những cú pháp chúng ta chưa
+từng thấy, vậy nên hãy cùng tìm hiểu từng phần một.
 
-First, `Future`’s associated type `Output` says what the future resolves to.
-This is analogous to the `Item` associated type for the `Iterator` trait.
-Second, `Future` has the `poll` method, which takes a special `Pin` reference
-for its `self` parameter and a mutable reference to a `Context` type, and
-returns a `Poll<Self::Output>`. We’ll talk more about `Pin` and `Context` in a
-moment. For now, let’s focus on what the method returns, the `Poll` type:
+Đầu tiên, kiểu liên kết `Output` của `Future` cho biết future sẽ phân giải thành
+giá trị nào. Kiểu này tương tự như kiểu liên kết `Item` của trait
+`Iterator`. Thứ hai, `Future` có phương thức `poll`, nhận một tham chiếu đặc biệt
+`Pin` làm tham số `self` cùng với một tham chiếu mutable đến kiểu
+`Context`, rồi trả về một `Poll<Self::Output>`. Chúng ta sẽ nói thêm về `Pin` và
+`Context` sau ít phút nữa. Còn bây giờ, hãy tập trung vào kiểu mà phương thức
+trả về: kiểu `Poll`:
 
 ```rust
 pub enum Poll<T> {
@@ -50,23 +51,22 @@ pub enum Poll<T> {
 }
 ```
 
-This `Poll` type is similar to an `Option`. It has one variant that has a value,
-`Ready(T)`, and one that does not, `Pending`. `Poll` means something quite
-different from `Option`, though! The `Pending` variant indicates that the future
-still has work to do, so the caller will need to check again later. The `Ready`
-variant indicates that the `Future` has finished its work and the `T` value is
-available.
+Kiểu `Poll` này tương tự như một `Option`. Nó có một biến thể chứa giá trị,
+`Ready(T)`, và một biến thể không chứa giá trị, `Pending`. Tuy nhiên, `Poll` có ý nghĩa
+khá khác với `Option`! Biến thể `Pending` cho biết future vẫn còn việc cần làm,
+nên caller sẽ cần kiểm tra lại sau. Biến thể `Ready` cho biết `Future` đã hoàn
+thành công việc và giá trị `T` đã sẵn sàng.
 
-> Note: It’s rare to need to call `poll` directly, but if you do need to, keep
-> in mind that with most futures, the caller should not call `poll` again after
-> the future has returned `Ready`. Many futures will panic if polled again after
-> becoming ready. Futures that are safe to poll again will say so explicitly in
-> their documentation. This is similar to how `Iterator::next` behaves.
+> Lưu ý: Hiếm khi cần gọi trực tiếp `poll`, nhưng nếu cần, hãy nhớ rằng với hầu hết
+> các future, caller không nên gọi lại `poll` sau khi future trả về
+> `Ready`. Nhiều future sẽ panic nếu bị poll lại sau khi đã sẵn sàng. Tài liệu
+> của các future có thể được poll lại an toàn sẽ nêu rõ điều đó. Điều này tương tự với cách
+> `Iterator::next` hoạt động.
 
-When you see code that uses `await`, Rust compiles it under the hood to code
-that calls `poll`. If you look back at Listing 17-4, where we printed out the
-page title for a single URL once it resolved, Rust compiles it into something
-kind of (although not exactly) like this:
+Khi thấy đoạn code sử dụng `await`, Rust sẽ âm thầm biên dịch nó thành code
+gọi `poll`. Nếu xem lại Listing 17-4, nơi chúng ta in tiêu đề trang của một URL
+sau khi tiêu đề được phân giải, bạn sẽ thấy Rust biên dịch đoạn đó thành code
+đại khái (dù không hoàn toàn chính xác) như sau:
 
 ```rust,ignore
 match page_title(url).poll() {
@@ -80,9 +80,8 @@ match page_title(url).poll() {
 }
 ```
 
-What should we do when the future is still `Pending`? We need some way to try
-again, and again, and again, until the future is finally ready. In other words,
-we need a loop:
+Ta nên làm gì khi future vẫn còn `Pending`? Ta cần một cách để thử lại, rồi lại thử
+nữa, cho đến khi future cuối cùng sẵn sàng. Nói cách khác, ta cần một vòng lặp:
 
 ```rust,ignore
 let mut page_title_fut = page_title(url);
@@ -99,41 +98,41 @@ loop {
 }
 ```
 
-If Rust compiled it to exactly that code, though, every `await` would be
-blocking—exactly the opposite of what we were going for! Instead, Rust ensures
-that the loop can hand off control to something that can pause work on this
-future to work on other futures and then check this one again later. As we’ve
-seen, that something is an async runtime, and this scheduling and coordination
-work is one of its main jobs.
+Tuy nhiên, nếu Rust biên dịch chính xác thành đoạn code đó, mỗi `await` sẽ chặn
+(blocking)—hoàn toàn trái ngược với mục tiêu của chúng ta! Thay vào đó, Rust đảm bảo
+vòng lặp có thể chuyển quyền điều khiển cho một thứ có khả năng tạm dừng xử lý
+future này để xử lý các future khác, rồi kiểm tra lại future này sau. Như chúng ta
+đã thấy, thứ đó là async runtime; việc lập lịch và điều phối này là một trong
+những nhiệm vụ chính của runtime.
 
-In the [“Sending Data Between Two Tasks Using Message
-Passing”][message-passing]<!-- ignore --> section, we described waiting on
-`rx.recv`. The `recv` call returns a future, and awaiting the future polls it.
-We noted that a runtime will pause the future until it’s ready with either
-`Some(message)` or `None` when the channel closes. With our deeper
-understanding of the `Future` trait, and specifically `Future::poll`, we can
-see how that works. The runtime knows the future isn’t ready when it returns
-`Poll::Pending`. Conversely, the runtime knows the future _is_ ready and
-advances it when `poll` returns `Poll::Ready(Some(message))` or
+Trong phần [“Gửi dữ liệu giữa hai task bằng cách truyền
+message”][message-passing]<!-- ignore -->, chúng ta đã mô tả việc chờ
+`rx.recv`. Lệnh gọi `recv` trả về một future, và việc await future sẽ poll nó.
+Chúng ta đã lưu ý rằng runtime sẽ tạm dừng future cho đến khi future sẵn sàng, với
+`Some(message)` hoặc `None` khi channel đóng. Giờ đây, khi hiểu sâu hơn về
+trait `Future`, đặc biệt là `Future::poll`, chúng ta có thể thấy cách thức hoạt động
+của việc này. Runtime biết future chưa sẵn sàng khi nó trả về
+`Poll::Pending`. Ngược lại, runtime biết future _đã_ sẵn sàng và tiếp tục xử lý nó khi
+`poll` trả về `Poll::Ready(Some(message))` hoặc
 `Poll::Ready(None)`.
 
-The exact details of how a runtime does that are beyond the scope of this book,
-but the key is to see the basic mechanics of futures: a runtime _polls_ each
-future it is responsible for, putting the future back to sleep when it is not
-yet ready.
+Chi tiết chính xác về cách runtime thực hiện việc đó nằm ngoài phạm vi của cuốn sách
+này, nhưng điều cốt yếu là hiểu cơ chế cơ bản của future: runtime _poll_ từng
+future mà nó chịu trách nhiệm, rồi đưa future về trạng thái ngủ khi nó chưa sẵn
+sàng.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="pinning-and-the-pin-and-unpin-traits"></a>
 <a id="the-pin-and-unpin-traits"></a>
 
-### The `Pin` Type and the `Unpin` Trait
+### Kiểu `Pin` và trait `Unpin`
 
-Back in Listing 17-13, we used the `trpl::join!` macro to await three
-futures. However, it’s common to have a collection such as a vector containing
-some number of futures that won’t be known until runtime. Let’s change Listing
-17-13 to the code in Listing 17-23 that puts the three futures into a vector
-and calls the `trpl::join_all` function instead, which won’t compile yet.
+Trong Listing 17-13, chúng ta đã dùng macro `trpl::join!` để await ba
+future. Tuy nhiên, thường thì ta sẽ có một collection, chẳng hạn như vector, chứa
+một số lượng future chỉ được xác định khi runtime đang chạy. Hãy sửa Listing
+17-13 thành đoạn code trong Listing 17-23, đưa ba future vào một vector rồi gọi
+hàm `trpl::join_all` thay thế; đoạn code này hiện chưa biên dịch được.
 
 <Listing number="17-23" caption="Awaiting futures in a collection"  file-name="src/main.rs">
 
@@ -143,27 +142,27 @@ and calls the `trpl::join_all` function instead, which won’t compile yet.
 
 </Listing>
 
-We put each future within a `Box` to make them into _trait objects_, just as
-we did in the “Returning Errors from `run`” section in Chapter 12. (We’ll cover
-trait objects in detail in Chapter 18.) Using trait objects lets us treat each
-of the anonymous futures produced by these types as the same type, because all
-of them implement the `Future` trait.
+Chúng ta đặt mỗi future bên trong một `Box` để biến chúng thành _trait object_,
+giống như đã làm trong phần “Trả về lỗi từ `run`” ở Chương 12. (Chúng ta sẽ
+tìm hiểu chi tiết về trait object ở Chương 18.) Trait object cho phép ta xem mỗi
+future ẩn danh do các kiểu này tạo ra là cùng một kiểu, vì tất cả đều triển khai
+trait `Future`.
 
-This might be surprising. After all, none of the async blocks returns anything,
-so each one produces a `Future<Output = ()>`. Remember that `Future` is a
-trait, though, and that the compiler creates a unique enum for each async
-block, even when they have identical output types. Just as you can’t put two
-different handwritten structs in a `Vec`, you can’t mix compiler-generated
-enums.
+Điều này có thể khiến bạn ngạc nhiên. Xét cho cùng, không async block nào trả về giá
+trị, nên mỗi block tạo ra một `Future<Output = ()>`. Tuy nhiên, hãy nhớ rằng `Future` là
+một trait, và trình biên dịch tạo ra một enum riêng cho từng async block, kể cả khi
+chúng có cùng kiểu đầu ra. Cũng như bạn không thể đặt hai struct tự định nghĩa
+khác nhau vào cùng một `Vec`, bạn cũng không thể trộn các enum do trình biên dịch
+tạo ra với nhau.
 
-Then we pass the collection of futures to the `trpl::join_all` function and
-await the result. However, this doesn’t compile; here’s the relevant part of
-the error messages.
+Sau đó, chúng ta truyền collection future cho hàm `trpl::join_all` rồi await kết quả.
+Tuy nhiên, đoạn code này không biên dịch được; dưới đây là phần liên quan trong
+thông báo lỗi.
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-23
 cargo build
-copy *only* the final `error` block from the errors
+Chỉ sao chép block `error` cuối cùng từ các lỗi
 -->
 
 ```text
@@ -186,26 +185,27 @@ note: required by a bound in `futures_util::future::join_all::JoinAll`
    |        ^^^^^^ required by this bound in `JoinAll`
 ```
 
-The note in this error message tells us that we should use the `pin!` macro to
-_pin_ the values, which means putting them inside the `Pin` type that
-guarantees the values won’t be moved in memory. The error message says pinning
-is required because `dyn Future<Output = ()>` needs to implement the `Unpin`
-trait and it currently does not.
+Ghi chú trong thông báo lỗi này cho biết chúng ta nên dùng macro `pin!` để
+_pin_ các giá trị, tức là đặt chúng bên trong kiểu `Pin`, kiểu này đảm bảo
+các giá trị sẽ không bị di chuyển trong bộ nhớ. Thông báo lỗi cho biết cần pin vì
+`dyn Future<Output = ()>` phải triển khai trait `Unpin`, nhưng hiện tại nó chưa triển khai
+trait đó.
 
-The `trpl::join_all` function returns a struct called `JoinAll`. That struct is
-generic over a type `F`, which is constrained to implement the `Future` trait.
-Directly awaiting a future with `await` pins the future implicitly. That’s why
-we don’t need to use `pin!` everywhere we want to await futures.
+Hàm `trpl::join_all` trả về một struct có tên `JoinAll`. Struct này có tham số kiểu
+`F`, với ràng buộc là phải triển khai trait `Future`.
+Await trực tiếp một future bằng `await` sẽ ngầm pin future đó. Vì vậy,
+chúng ta không cần dùng `pin!` ở mọi nơi muốn await future.
 
-However, we’re not directly awaiting a future here. Instead, we construct a new
-future, JoinAll, by passing a collection of futures to the `join_all` function.
-The signature for `join_all` requires that the types of the items in the
-collection all implement the `Future` trait, and `Box<T>` implements `Future`
-only if the `T` it wraps is a future that implements the `Unpin` trait.
+Tuy nhiên, ở đây chúng ta không await trực tiếp một future. Thay vào đó, chúng ta
+tạo một future mới, JoinAll, bằng cách truyền một collection future cho hàm
+`join_all`. Chữ ký của `join_all` yêu cầu kiểu của tất cả các phần tử trong
+collection phải triển khai trait `Future`, và `Box<T>` chỉ triển khai
+`Future` nếu `T` mà nó bao bọc là một future triển khai trait
+`Unpin`.
 
-That’s a lot to absorb! To really understand it, let’s dive a little further
-into how the `Future` trait actually works, in particular around pinning. Look
-again at the definition of the `Future` trait:
+Có rất nhiều điều cần tiếp thu! Để hiểu rõ hơn, hãy tìm hiểu thêm một chút về cách
+trait `Future` thực sự hoạt động, đặc biệt là vấn đề pinning. Hãy xem lại định
+nghĩa của trait `Future`:
 
 ```rust
 use std::pin::Pin;
@@ -214,198 +214,194 @@ use std::task::{Context, Poll};
 pub trait Future {
     type Output;
 
-    // Required method
+    // Phương thức bắt buộc
     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 }
 ```
 
-The `cx` parameter and its `Context` type are the key to how a runtime actually
-knows when to check any given future while still being lazy. Again, the details
-of how that works are beyond the scope of this chapter, and you generally only
-need to think about this when writing a custom `Future` implementation. We’ll
-focus instead on the type for `self`, as this is the first time we’ve seen a
-method where `self` has a type annotation. A type annotation for `self` works
-like type annotations for other function parameters but with two key
-differences:
+Tham số `cx` và kiểu `Context` của nó là chìa khóa giúp runtime thực sự
+biết khi nào cần kiểm tra một future bất kỳ mà vẫn giữ được tính lazy. Một lần nữa,
+chi tiết về cách thức hoạt động nằm ngoài phạm vi của chương này; nhìn chung, bạn
+chỉ cần nghĩ đến điều đó khi viết một phần triển khai `Future` tùy chỉnh. Thay vào
+đó, chúng ta sẽ tập trung vào kiểu của `self`, vì đây là lần đầu tiên chúng ta
+thấy một phương thức có chú thích kiểu cho `self`. Chú thích kiểu cho
+`self` hoạt động giống như chú thích kiểu cho các tham số hàm khác, nhưng có hai
+điểm khác biệt chính:
 
-- It tells Rust what type `self` must be for the method to be called.
-- It can’t be just any type. It’s restricted to the type on which the method is
-  implemented, a reference or smart pointer to that type, or a `Pin` wrapping a
-  reference to that type.
+- Nó cho Rust biết `self` phải có kiểu nào để có thể gọi phương thức.
+- Nó không thể là kiểu bất kỳ. Kiểu này bị giới hạn ở kiểu mà phương thức được
+  triển khai cho, một tham chiếu hoặc smart pointer tới kiểu đó, hoặc một
+  `Pin` bao bọc tham chiếu tới kiểu đó.
 
-We’ll see more on this syntax in [Chapter 18][ch-18]<!-- ignore -->. For now,
-it’s enough to know that if we want to poll a future to check whether it is
-`Pending` or `Ready(Output)`, we need a `Pin`-wrapped mutable reference to the
-type.
+Chúng ta sẽ tìm hiểu thêm về cú pháp này ở [Chương 18][ch-18]<!-- ignore -->. Còn bây giờ,
+chỉ cần biết rằng nếu muốn poll một future để kiểm tra xem nó đã
+`Pending` hay `Ready(Output)`, ta cần một tham chiếu mutable được bọc trong
+`Pin` tới kiểu đó.
 
-`Pin` is a wrapper for pointer-like types such as `&`, `&mut`, `Box`, and `Rc`.
-(Technically, `Pin` works with types that implement the `Deref` or `DerefMut`
-traits, but this is effectively equivalent to working only with references and
-smart pointers.) `Pin` is not a pointer itself and doesn’t have any behavior of
-its own like `Rc` and `Arc` do with reference counting; it’s purely a tool the
-compiler can use to enforce constraints on pointer usage.
+`Pin` là wrapper cho các kiểu giống con trỏ như `&`, `&mut`, `Box` và `Rc`.
+(Về mặt kỹ thuật, `Pin` hoạt động với các kiểu triển khai trait `Deref` hoặc `DerefMut`,
+nhưng trên thực tế, điều này tương đương với việc chỉ hoạt động với tham chiếu và
+con trỏ thông minh.) `Pin` bản thân nó không phải là con trỏ và không có hành vi
+riêng như `Rc` và `Arc` với cơ chế đếm tham chiếu; nó chỉ đơn thuần là công cụ
+mà compiler có thể dùng để áp đặt các ràng buộc về cách sử dụng con trỏ.
 
-Recalling that `await` is implemented in terms of calls to `poll` starts to
-explain the error message we saw earlier, but that was in terms of `Unpin`, not
-`Pin`. So how exactly does `Pin` relate to `Unpin`, and why does `Future` need
-`self` to be in a `Pin` type to call `poll`?
+Nhớ lại rằng `await` được triển khai bằng cách gọi `poll` sẽ giúp giải thích
+thông báo lỗi ta đã thấy trước đó, nhưng phần giải thích đó liên quan đến `Unpin`, chứ không phải
+`Pin`. Vậy chính xác thì `Pin` liên quan thế nào đến `Unpin`, và vì sao `Future` cần
+`self` nằm trong kiểu `Pin` để gọi `poll`?
 
-Remember from earlier in this chapter that a series of await points in a future
-get compiled into a state machine, and the compiler makes sure that state
-machine follows all of Rust’s normal rules around safety, including borrowing
-and ownership. To make that work, Rust looks at what data is needed between one
-await point and either the next await point or the end of the async block. It
-then creates a corresponding variant in the compiled state machine. Each
-variant gets the access it needs to the data that will be used in that section
-of the source code, whether by taking ownership of that data or by getting a
-mutable or immutable reference to it.
+Hãy nhớ lại phần đầu chương này: một chuỗi điểm await trong một future
+được biên dịch thành một máy trạng thái, và compiler đảm bảo máy trạng thái đó
+tuân theo mọi quy tắc thông thường của Rust về tính an toàn, bao gồm quy tắc về mượn
+và quyền sở hữu. Để làm được điều đó, Rust xem xét dữ liệu nào cần thiết giữa một
+điểm await với điểm await tiếp theo hoặc phần cuối của khối async. Sau đó, nó
+tạo một biến thể tương ứng trong máy trạng thái đã biên dịch. Mỗi biến thể
+được cấp quyền truy cập cần thiết vào dữ liệu sẽ được dùng trong phần đó của mã
+nguồn, bằng cách nhận quyền sở hữu dữ liệu hoặc lấy tham chiếu có thể thay đổi
+hay tham chiếu bất biến đến dữ liệu.
 
-So far, so good: if we get anything wrong about the ownership or references in
-a given async block, the borrow checker will tell us. When we want to move
-around the future that corresponds to that block—like moving it into a `Vec` to
-pass to `join_all`—things get trickier.
+Cho đến đây thì mọi thứ đều ổn: nếu ta mắc lỗi về quyền sở hữu hoặc tham chiếu trong
+một khối async, borrow checker sẽ báo cho ta biết. Nhưng khi muốn di chuyển
+future tương ứng với khối đó—chẳng hạn như đưa nó vào một `Vec` để
+truyền cho `join_all`—mọi thứ trở nên phức tạp hơn.
 
-When we move a future—whether by pushing it into a data structure to use as an
-iterator with `join_all` or by returning it from a function—that actually means
-moving the state machine Rust creates for us. And unlike most other types in
-Rust, the futures Rust creates for async blocks can end up with references to
-themselves in the fields of any given variant, as shown in the simplified illustration in Figure 17-4.
+Khi di chuyển một future—dù là đẩy nó vào một cấu trúc dữ liệu để dùng làm
+iterator với `join_all`, hay trả về nó từ một hàm—thực chất là ta đang di chuyển
+máy trạng thái mà Rust tạo ra cho mình. Không giống như hầu hết các kiểu khác trong
+Rust, các future mà Rust tạo ra cho khối async có thể chứa tham chiếu đến
+chính chúng trong các trường của bất kỳ biến thể nào, như minh họa đơn giản trong Hình 17-4.
 
 <figure>
 
 <img alt="A single-column, three-row table representing a future, fut1, which has data values 0 and 1 in the first two rows and an arrow pointing from the third row back to the second row, representing an internal reference within the future." src="img/trpl17-04.svg" class="center" />
 
-<figcaption>Figure 17-4: A self-referential data type</figcaption>
+<figcaption>Hình 17-4: Một kiểu dữ liệu tự tham chiếu</figcaption>
 
 </figure>
 
-By default, though, any object that has a reference to itself is unsafe to move,
-because references always point to the actual memory address of whatever they
-refer to (see Figure 17-5). If you move the data structure itself, those
-internal references will be left pointing to the old location. However, that
-memory location is now invalid. For one thing, its value will not be updated
-when you make changes to the data structure. For another—more important—thing,
-the computer is now free to reuse that memory for other purposes! You could end
-up reading completely unrelated data later.
+Tuy nhiên, theo mặc định, mọi đối tượng có tham chiếu đến chính nó đều không an toàn khi di chuyển,
+vì tham chiếu luôn trỏ đến địa chỉ bộ nhớ thực tế của đối tượng mà chúng tham chiếu
+(xem Hình 17-5). Nếu bạn di chuyển chính cấu trúc dữ liệu đó, các tham chiếu
+nội bộ sẽ vẫn trỏ đến vị trí cũ. Nhưng vị trí bộ nhớ đó giờ không còn hợp lệ nữa.
+Trước hết, giá trị ở đó sẽ không được cập nhật khi bạn thay đổi cấu trúc dữ liệu.
+Quan trọng hơn, máy tính giờ được tự do sử dụng lại vùng nhớ đó cho mục đích khác!
+Sau này, bạn có thể đọc phải dữ liệu hoàn toàn không liên quan.
 
 <figure>
 
 <img alt="Two tables, depicting two futures, fut1 and fut2, each of which has one column and three rows, representing the result of having moved a future out of fut1 into fut2. The first, fut1, is grayed out, with a question mark in each index, representing unknown memory. The second, fut2, has 0 and 1 in the first and second rows and an arrow pointing from its third row back to the second row of fut1, representing a pointer that is referencing the old location in memory of the future before it was moved." src="img/trpl17-05.svg" class="center" />
 
-<figcaption>Figure 17-5: The unsafe result of moving a self-referential data type</figcaption>
+<figcaption>Hình 17-5: Hậu quả không an toàn khi di chuyển một kiểu dữ liệu tự tham chiếu</figcaption>
 
 </figure>
 
-Theoretically, the Rust compiler could try to update every reference to an
-object whenever it gets moved, but that could add a lot of performance overhead,
-especially if a whole web of references needs updating. If we could instead make
-sure the data structure in question _doesn’t move in memory_, we wouldn’t have
-to update any references. This is exactly what Rust’s borrow checker is for:
-in safe code, it prevents you from moving any item with an active reference to
-it.
+Về lý thuyết, Rust compiler có thể cố cập nhật mọi tham chiếu đến một đối tượng
+mỗi khi đối tượng đó được di chuyển, nhưng việc này có thể gây ra nhiều chi phí hiệu năng,
+đặc biệt nếu cần cập nhật cả một mạng lưới tham chiếu. Thay vào đó, nếu có thể
+đảm bảo cấu trúc dữ liệu đang xét _không di chuyển trong bộ nhớ_, ta sẽ không cần
+cập nhật bất kỳ tham chiếu nào. Đây chính xác là mục đích của borrow checker trong Rust:
+trong mã an toàn, nó ngăn bạn di chuyển bất kỳ mục nào đang được tham chiếu.
 
-`Pin` builds on that to give us the exact guarantee we need. When we _pin_ a
-value by wrapping a pointer to that value in `Pin`, it can no longer move. Thus,
-if you have `Pin<Box<SomeType>>`, you actually pin the `SomeType` value, _not_
-the `Box` pointer. Figure 17-6 illustrates this process.
+`Pin` dựa trên cơ chế đó để cung cấp cho ta chính xác bảo đảm cần thiết. Khi ta _pin_
+một giá trị bằng cách bọc con trỏ trỏ đến giá trị đó trong `Pin`, giá trị ấy sẽ không thể di chuyển. Vì vậy,
+nếu bạn có `Pin<Box<SomeType>>`, thì thực chất bạn đang pin giá trị `SomeType`, _chứ không phải_
+con trỏ `Box`. Hình 17-6 minh họa quá trình này.
 
 <figure>
 
 <img alt="Three boxes laid out side by side. The first is labeled “Pin”, the second “b1”, and the third “pinned”. Within “pinned” is a table labeled “fut”, with a single column; it represents a future with cells for each part of the data structure. Its first cell has the value “0”, its second cell has an arrow coming out of it and pointing to the fourth and final cell, which has the value “1” in it, and the third cell has dashed lines and an ellipsis to indicate there may be other parts to the data structure. All together, the “fut” table represents a future which is self-referential. An arrow leaves the box labeled “Pin”, goes through the box labeled “b1” and terminates inside the “pinned” box at the “fut” table." src="img/trpl17-06.svg" class="center" />
 
-<figcaption>Figure 17-6: Pinning a `Box` that points to a self-referential future type</figcaption>
+<figcaption>Hình 17-6: Pin một `Box` trỏ đến kiểu future tự tham chiếu</figcaption>
 
 </figure>
 
-In fact, the `Box` pointer can still move around freely. Remember: we care about
-making sure the data ultimately being referenced stays in place. If a pointer
-moves around, _but the data it points to_ is in the same place, as in Figure
-17-7, there’s no potential problem. (As an independent exercise, look at the docs
-for the types as well as the `std::pin` module and try to work out how you’d do
-this with a `Pin` wrapping a `Box`.) The key is that the self-referential type
-itself cannot move, because it is still pinned.
+Thực ra, con trỏ `Box` vẫn có thể di chuyển tự do. Hãy nhớ: điều ta cần
+là đảm bảo dữ liệu được tham chiếu cuối cùng vẫn ở nguyên vị trí. Nếu con trỏ
+di chuyển, _nhưng dữ liệu mà nó trỏ đến_ vẫn ở nguyên vị trí như trong Hình 17-7,
+thì sẽ không có vấn đề tiềm ẩn nào. (Hãy thử một bài tập độc lập: xem tài liệu
+của các kiểu cũng như module `std::pin`, rồi tìm hiểu cách thực hiện
+việc này với một `Pin` bọc một `Box`.) Điều cốt yếu là bản thân kiểu tự tham chiếu
+không thể di chuyển, vì nó vẫn đang được pin.
 
 <figure>
 
 <img alt="Four boxes laid out in three rough columns, identical to the previous diagram with a change to the second column. Now there are two boxes in the second column, labeled “b1” and “b2”, “b1” is grayed out, and the arrow from “Pin” goes through “b2” instead of “b1”, indicating that the pointer has moved from “b1” to “b2”, but the data in “pinned” has not moved." src="img/trpl17-07.svg" class="center" />
 
-<figcaption>Figure 17-7: Moving a `Box` which points to a self-referential future type</figcaption>
+<figcaption>Hình 17-7: Di chuyển một `Box` trỏ đến kiểu future tự tham chiếu</figcaption>
 
 </figure>
 
-However, most types are perfectly safe to move around, even if they happen to be
-behind a `Pin` pointer. We only need to think about pinning when items have
-internal references. Primitive values such as numbers and Booleans are safe
-because they obviously don’t have any internal references.
-Neither do most types you normally work with in Rust. You can move around
-a `Vec`, for example, without worrying. Given what we have seen so far, if
-you have a `Pin<Vec<String>>`, you’d have to do everything via the safe but
-restrictive APIs provided by `Pin`, even though a `Vec<String>` is always safe
-to move if there are no other references to it. We need a way to tell the
-compiler that it’s fine to move items around in cases like this—and that’s
-where `Unpin` comes into play.
+Tuy nhiên, hầu hết các kiểu đều hoàn toàn an toàn khi di chuyển, ngay cả khi chúng nằm sau một con trỏ
+`Pin`. Ta chỉ cần quan tâm đến việc pin khi các mục có tham chiếu nội bộ. Các giá trị nguyên thủy như số và giá trị Boolean đều an toàn,
+vì rõ ràng chúng không có tham chiếu nội bộ nào.
+Hầu hết các kiểu bạn thường dùng trong Rust cũng vậy. Chẳng hạn, bạn có thể di chuyển
+một `Vec` mà không cần lo lắng. Dựa trên những gì đã tìm hiểu đến đây, nếu
+có một `Pin<Vec<String>>`, bạn sẽ phải thực hiện mọi thao tác thông qua các API an toàn nhưng
+hạn chế do `Pin` cung cấp, dù `Vec<String>` luôn an toàn
+khi di chuyển nếu không có tham chiếu nào khác đến nó. Ta cần một cách để báo cho
+compiler biết rằng có thể di chuyển các mục trong những trường hợp như vậy—và đó là lúc
+`Unpin` phát huy tác dụng.
 
-`Unpin` is a marker trait, similar to the `Send` and `Sync` traits we saw in
-Chapter 16, and thus has no functionality of its own. Marker traits exist only
-to tell the compiler it’s safe to use the type implementing a given trait in a
-particular context. `Unpin` informs the compiler that a given type does _not_
-need to uphold any guarantees about whether the value in question can be safely
-moved.
+`Unpin` là một marker trait, tương tự như các trait `Send` và `Sync` mà ta đã tìm hiểu ở
+Chương 16, nên bản thân nó không có chức năng nào. Marker trait chỉ tồn tại
+để báo cho compiler biết rằng có thể dùng kiểu triển khai một trait nhất định trong
+một ngữ cảnh cụ thể một cách an toàn. `Unpin` thông báo cho compiler rằng một kiểu nhất định _không_
+cần đảm bảo giá trị đang xét có thể được di chuyển an toàn hay không.
 
 <!--
-  The inline `<code>` in the next block is to allow the inline `<em>` inside it,
-  matching what NoStarch does style-wise, and emphasizing within the text here
-  that it is something distinct from a normal type.
+  `<code>` nội dòng trong khối tiếp theo nhằm cho phép `<em>` nội dòng bên trong,
+  theo phong cách của NoStarch, đồng thời nhấn mạnh trong phần văn bản ở đây
+  rằng đó là một thứ khác biệt với kiểu thông thường.
 -->
 
-Just as with `Send` and `Sync`, the compiler implements `Unpin` automatically
-for all types where it can prove it is safe. A special case, again similar to
-`Send` and `Sync`, is where `Unpin` is _not_ implemented for a type. The
-notation for this is <code>impl !Unpin for <em>SomeType</em></code>, where
-<code><em>SomeType</em></code> is the name of a type that _does_ need to uphold
-those guarantees to be safe whenever a pointer to that type is used in a `Pin`.
+Cũng như với `Send` và `Sync`, compiler tự động triển khai `Unpin`
+cho mọi kiểu mà nó có thể chứng minh là an toàn. Một trường hợp đặc biệt, cũng tương tự như
+`Send` và `Sync`, là khi `Unpin` _không_ được triển khai cho một kiểu. Ký hiệu
+cho trường hợp này là <code>impl !Unpin for <em>SomeType</em></code>, trong đó
+<code><em>SomeType</em></code> là tên của một kiểu _cần_ duy trì
+các bảo đảm đó để an toàn bất cứ khi nào con trỏ đến kiểu ấy được dùng trong một `Pin`.
 
-In other words, there are two things to keep in mind about the relationship
-between `Pin` and `Unpin`. First, `Unpin` is the “normal” case, and `!Unpin` is
-the special case. Second, whether a type implements `Unpin` or `!Unpin` _only_
-matters when you’re using a pinned pointer to that type like <code>Pin<&mut
+Nói cách khác, có hai điều cần ghi nhớ về mối quan hệ giữa
+`Pin` và `Unpin`. Thứ nhất, `Unpin` là trường hợp “thông thường”, còn `!Unpin` là
+trường hợp đặc biệt. Thứ hai, việc một kiểu triển khai `Unpin` hay `!Unpin` _chỉ_
+quan trọng khi bạn dùng con trỏ đã pin đến kiểu đó, chẳng hạn như <code>Pin<&mut
 <em>SomeType</em>></code>.
 
-To make that concrete, think about a `String`: it has a length and the Unicode
-characters that make it up. We can wrap a `String` in `Pin`, as seen in Figure
-17-8. However, `String` automatically implements `Unpin`, as do most other types
-in Rust.
+Để hiểu rõ hơn, hãy nghĩ đến một `String`: nó có độ dài và các ký tự Unicode
+tạo nên nó. Ta có thể bọc một `String` trong `Pin`, như minh họa trong Hình
+17-8. Tuy nhiên, `String` tự động triển khai `Unpin`, giống như hầu hết các kiểu khác
+trong Rust.
 
 <figure>
 
 <img alt="A box labeled “Pin” on the left with an arrow going from it to a box labeled “String” on the right. The “String” box contains the data 5usize, representing the length of the string, and the letters “h”, “e”, “l”, “l”, and “o” representing the characters of the string “hello” stored in this String instance. A dotted rectangle surrounds the “String” box and its label, but not the “Pin” box." src="img/trpl17-08.svg" class="center" />
 
-<figcaption>Figure 17-8: Pinning a `String`; the dotted line indicates that the `String` implements the `Unpin` trait and thus is not pinned</figcaption>
+<figcaption>Hình 17-8: Pin một `String`; đường nét đứt cho biết `String` triển khai trait `Unpin` nên không được pin</figcaption>
 
 </figure>
 
-As a result, we can do things that would be illegal if `String` implemented
-`!Unpin` instead, such as replacing one string with another at the exact same
-location in memory as in Figure 17-9. This doesn’t violate the `Pin` contract,
-because `String` has no internal references that make it unsafe to move around.
-That is precisely why it implements `Unpin` rather than `!Unpin`.
+Do đó, ta có thể thực hiện những việc sẽ bị xem là bất hợp lệ nếu `String` triển khai
+`!Unpin` thay vào đó, chẳng hạn như thay một chuỗi bằng chuỗi khác ngay tại cùng một
+vị trí trong bộ nhớ như trong Hình 17-9. Việc này không vi phạm hợp đồng của `Pin`,
+vì `String` không có tham chiếu nội bộ nào khiến việc di chuyển nó trở nên không an toàn.
+Đó chính là lý do nó triển khai `Unpin` thay vì `!Unpin`.
 
 <figure>
 
 <img alt="The same “hello” string data from the previous example, now labeled “s1” and grayed out. The “Pin” box from the previous example now points to a different String instance, one that is labeled “s2”, is valid, has a length of 7usize, and contains the characters of the string “goodbye”. s2 is surrounded by a dotted rectangle because it, too, implements the Unpin trait." src="img/trpl17-09.svg" class="center" />
 
-<figcaption>Figure 17-9: Replacing the `String` with an entirely different `String` in memory</figcaption>
+<figcaption>Hình 17-9: Thay `String` bằng một `String` hoàn toàn khác trong bộ nhớ</figcaption>
 
 </figure>
 
-Now we know enough to understand the errors reported for that `join_all` call
-from back in Listing 17-23. We originally tried to move the futures produced by
-async blocks into a `Vec<Box<dyn Future<Output = ()>>>`, but as we’ve seen,
-those futures may have internal references, so they don’t automatically
-implement `Unpin`. Once we pin them, we can pass the resulting `Pin` type into
-the `Vec`, confident that the underlying data in the futures will _not_ be
-moved. Listing 17-24 shows how to fix the code by calling the `pin!` macro
-where each of the three futures are defined and adjusting the trait object type.
+Giờ đây, chúng ta đã biết đủ để hiểu các lỗi được báo cáo cho lệnh gọi `join_all` đó
+ở Listing 17-23. Ban đầu, chúng ta thử chuyển các future do
+các khối async tạo ra vào một `Vec<Box<dyn Future<Output = ()>>>`, nhưng như đã thấy,
+các future đó có thể chứa tham chiếu nội bộ, nên chúng không tự động
+triển khai `Unpin`. Sau khi pin chúng, ta có thể truyền kiểu `Pin` thu được vào
+`Vec`, với sự đảm bảo rằng dữ liệu bên dưới trong các future sẽ _không_ bị
+di chuyển. Listing 17-24 cho biết cách sửa mã bằng cách gọi macro `pin!`
+tại nơi định nghĩa từng future trong số ba future, đồng thời điều chỉnh kiểu trait object.
 
 <Listing number="17-24" caption="Pinning the futures to enable moving them into the vector">
 
@@ -415,45 +411,45 @@ where each of the three futures are defined and adjusting the trait object type.
 
 </Listing>
 
-This example now compiles and runs, and we could add or remove futures from the
-vector at runtime and join them all.
+Ví dụ này giờ đã biên dịch và chạy được; khi chương trình đang chạy, ta có thể thêm hoặc xóa future khỏi
+vector rồi join tất cả chúng.
 
-`Pin` and `Unpin` are mostly important for building lower-level libraries, or
-when you’re building a runtime itself, rather than for day-to-day Rust code.
-When you see these traits in error messages, though, now you’ll have a better
-idea of how to fix your code!
+`Pin` và `Unpin` chủ yếu quan trọng khi xây dựng các thư viện cấp thấp hoặc
+khi tự xây dựng runtime, chứ không thường dùng trong công việc Rust hằng ngày.
+Tuy nhiên, khi gặp các trait này trong thông báo lỗi, giờ bạn sẽ hiểu rõ hơn
+cách sửa mã của mình!
 
-> Note: This combination of `Pin` and `Unpin` makes it possible to safely
-> implement a whole class of complex types in Rust that would otherwise prove
-> challenging because they’re self-referential. Types that require `Pin` show up
-> most commonly in async Rust today, but every once in a while, you might see
-> them in other contexts, too.
+> Lưu ý: Sự kết hợp giữa `Pin` và `Unpin` giúp ta có thể
+> triển khai an toàn cả một nhóm kiểu phức tạp trong Rust vốn khó xử lý
+> vì chúng tự tham chiếu (self-referential). Các kiểu cần đến `Pin` thường xuất hiện
+> nhất trong Rust async hiện nay, nhưng đôi khi bạn cũng có thể gặp chúng
+> trong những ngữ cảnh khác.
 >
-> The specifics of how `Pin` and `Unpin` work, and the rules they’re required
-> to uphold, are covered extensively in the API documentation for `std::pin`, so
-> if you’re interested in learning more, that’s a great place to start.
+> Cách `Pin` và `Unpin` hoạt động cụ thể, cũng như các quy tắc mà chúng phải
+> tuân thủ, được trình bày rất đầy đủ trong tài liệu API của `std::pin`, vì vậy
+> nếu muốn tìm hiểu thêm, đó là một nơi tuyệt vời để bắt đầu.
 >
-> If you want to understand how things work under the hood in even more detail,
-> see Chapters [2][under-the-hood]<!-- ignore --> and
-> [4][pinning]<!-- ignore --> of
+> Nếu muốn hiểu chi tiết hơn nữa về cách mọi thứ hoạt động bên trong,
+> hãy xem Chương [2][under-the-hood]<!-- ignore --> và
+> [4][pinning]<!-- ignore --> trong
 > [_Asynchronous Programming in Rust_][async-book].
 
-### The `Stream` Trait
+### Trait `Stream`
 
-Now that you have a deeper grasp on the `Future`, `Pin`, and `Unpin` traits, we
-can turn our attention to the `Stream` trait. As you learned earlier in the
-chapter, streams are similar to asynchronous iterators. Unlike `Iterator` and
-`Future`, however, `Stream` has no definition in the standard library as of
-this writing, but there _is_ a very common definition from the `futures` crate
-used throughout the ecosystem.
+Giờ đây, khi đã hiểu sâu hơn về các trait `Future`, `Pin` và `Unpin`, chúng ta
+có thể chuyển sang tìm hiểu trait `Stream`. Như đã học ở phần trước của
+chương này, stream tương tự như iterator bất đồng bộ. Tuy nhiên, không như `Iterator` và
+`Future`, tính đến thời điểm viết sách, `Stream` chưa được định nghĩa trong thư viện chuẩn,
+nhưng có một định nghĩa rất phổ biến từ crate `futures`
+được sử dụng rộng rãi trong hệ sinh thái.
 
-Let’s review the definitions of the `Iterator` and `Future` traits before
-looking at how a `Stream` trait might merge them together. From `Iterator`, we
-have the idea of a sequence: its `next` method provides an
-`Option<Self::Item>`. From `Future`, we have the idea of readiness over time:
-its `poll` method provides a `Poll<Self::Output>`. To represent a sequence of
-items that become ready over time, we define a `Stream` trait that puts those
-features together:
+Hãy cùng xem lại định nghĩa của các trait `Iterator` và `Future` trước khi
+tìm hiểu cách trait `Stream` có thể kết hợp chúng. Từ `Iterator`, ta
+có khái niệm về một chuỗi: phương thức `next` cung cấp một
+`Option<Self::Item>`. Từ `Future`, ta có khái niệm về trạng thái sẵn sàng theo thời gian:
+phương thức `poll` cung cấp một `Poll<Self::Output>`. Để biểu diễn một chuỗi
+các mục lần lượt trở nên sẵn sàng theo thời gian, ta định nghĩa trait `Stream` kết hợp các
+đặc điểm đó:
 
 ```rust
 use std::pin::Pin;
@@ -469,68 +465,65 @@ trait Stream {
 }
 ```
 
-The `Stream` trait defines an associated type called `Item` for the type of the
-items produced by the stream. This is similar to `Iterator`, where there may be
-zero to many items, and unlike `Future`, where there is always a single
-`Output`, even if it’s the unit type `()`.
+Trait `Stream` định nghĩa một kiểu liên kết có tên là `Item` để chỉ kiểu của các
+mục do stream tạo ra. Điều này tương tự `Iterator`, nơi có thể có từ
+không đến nhiều mục; và khác với `Future`, nơi luôn có một
+`Output` duy nhất, kể cả khi đó là kiểu đơn vị `()`.
 
-`Stream` also defines a method to get those items. We call it `poll_next`, to
-make it clear that it polls in the same way `Future::poll` does and produces a
-sequence of items in the same way `Iterator::next` does. Its return type
-combines `Poll` with `Option`. The outer type is `Poll`, because it has to be
-checked for readiness, just as a future does. The inner type is `Option`,
-because it needs to signal whether there are more messages, just as an iterator
-does.
+`Stream` cũng định nghĩa một phương thức để lấy các mục đó. Ta gọi phương thức này là `poll_next` để
+nói rõ rằng nó thăm dò theo cách giống như `Future::poll` và tạo ra một
+chuỗi các mục theo cách giống như `Iterator::next`. Kiểu trả về của phương thức
+kết hợp `Poll` với `Option`. Kiểu bên ngoài là `Poll`, vì cần
+kiểm tra xem nó đã sẵn sàng hay chưa, giống như với future. Kiểu bên trong là `Option`,
+vì cần báo hiệu liệu còn tin nhắn nào nữa hay không, giống như với iterator.
 
-Something very similar to this definition will likely end up as part of Rust’s
-standard library. In the meantime, it’s part of the toolkit of most runtimes,
-so you can rely on it, and everything we cover next should generally apply!
+Một định nghĩa rất tương tự có thể sẽ trở thành một phần của thư viện chuẩn Rust.
+Trong thời gian chờ đợi, nó là một phần trong bộ công cụ của hầu hết các runtime,
+nên bạn có thể yên tâm sử dụng; nhìn chung, mọi điều chúng ta tìm hiểu tiếp theo cũng sẽ áp dụng được!
 
-In the examples we saw in the [“Streams: Futures in Sequence”][streams]<!--
-ignore --> section, though, we didn’t use `poll_next` _or_ `Stream`, but
-instead used `next` and `StreamExt`. We _could_ work directly in terms of the
-`poll_next` API by hand-writing our own `Stream` state machines, of course,
-just as we _could_ work with futures directly via their `poll` method. Using
-`await` is much nicer, though, and the `StreamExt` trait supplies the `next`
-method so we can do just that:
+Tuy nhiên, trong các ví dụ ở phần [“Streams: Futures in Sequence”][streams]<!--
+ignore -->, chúng ta không dùng `poll_next` _hay_ `Stream`, mà
+thay vào đó dùng `next` và `StreamExt`. Dĩ nhiên, ta _có thể_ làm việc trực tiếp với
+API `poll_next` bằng cách tự viết các máy trạng thái `Stream`,
+giống như ta _có thể_ làm việc trực tiếp với future thông qua phương thức `poll`. Tuy nhiên, dùng
+`await` tiện hơn nhiều, và trait `StreamExt` cung cấp phương thức `next`
+để ta làm đúng như vậy:
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/no-listing-stream-ext/src/lib.rs:here}}
 ```
 
 <!--
-TODO: update this if/when tokio/etc. update their MSRV and switch to using async functions
-in traits, since the lack thereof is the reason they do not yet have this.
+TODO: cập nhật phần này nếu/khi tokio và các thư viện tương tự cập nhật MSRV và chuyển sang dùng async function
+trong trait, vì việc chưa hỗ trợ điều đó là lý do chúng hiện chưa có tính năng này.
 -->
 
-> Note: The actual definition we used earlier in the chapter looks slightly
-> different than this, because it supports versions of Rust that did not yet
-> support using async functions in traits. As a result, it looks like this:
+> Lưu ý: Định nghĩa thực tế mà chúng ta dùng ở phần trước của chương này trông hơi
+> khác với định nghĩa này, vì nó hỗ trợ các phiên bản Rust chưa hỗ trợ dùng async function trong trait.
+> Do đó, định nghĩa đó trông như sau:
 >
 > ```rust,ignore
 > fn next(&mut self) -> Next<'_, Self> where Self: Unpin;
 > ```
 >
-> That `Next` type is a `struct` that implements `Future` and allows us to name
-> the lifetime of the reference to `self` with `Next<'_, Self>`, so that `await`
-> can work with this method.
+> Kiểu `Next` là một `struct` triển khai `Future` và cho phép ta đặt tên
+> cho lifetime của tham chiếu đến `self` bằng `Next<'_, Self>`, để `await`
+> có thể làm việc với phương thức này.
 
-The `StreamExt` trait is also the home of all the interesting methods available
-to use with streams. `StreamExt` is automatically implemented for every type
-that implements `Stream`, but these traits are defined separately to enable the
-community to iterate on convenience APIs without affecting the foundational
-trait.
+Trait `StreamExt` cũng là nơi chứa tất cả các phương thức hữu ích có thể
+dùng với stream. `StreamExt` được tự động triển khai cho mọi kiểu
+triển khai `Stream`, nhưng các trait này được định nghĩa riêng để cộng đồng có thể
+tiếp tục cải tiến các API tiện ích mà không ảnh hưởng đến trait nền tảng.
 
-In the version of `StreamExt` used in the `trpl` crate, the trait not only
-defines the `next` method but also supplies a default implementation of `next`
-that correctly handles the details of calling `Stream::poll_next`. This means
-that even when you need to write your own streaming data type, you _only_ have
-to implement `Stream`, and then anyone who uses your data type can use
-`StreamExt` and its methods with it automatically.
+Trong phiên bản `StreamExt` được dùng trong crate `trpl`, trait này không chỉ
+định nghĩa phương thức `next` mà còn cung cấp một cách triển khai mặc định cho `next`
+để xử lý chính xác các chi tiết khi gọi `Stream::poll_next`. Điều này có nghĩa là
+ngay cả khi cần tự viết một kiểu dữ liệu dạng stream, bạn _chỉ_ cần
+triển khai `Stream`; sau đó, bất kỳ ai dùng kiểu dữ liệu của bạn đều có thể dùng
+`StreamExt` và các phương thức của nó ngay lập tức.
 
-That’s all we’re going to cover for the lower-level details on these traits. To
-wrap up, let’s consider how futures (including streams), tasks, and threads all
-fit together!
+Đó là tất cả những gì chúng ta sẽ tìm hiểu về các chi tiết cấp thấp của những trait này. Để
+kết thúc, hãy cùng xem future (bao gồm cả stream), task và thread kết hợp với nhau như thế nào!
 
 [message-passing]: ch17-02-concurrency-with-async.md#sending-data-between-two-tasks-using-message-passing
 [ch-18]: ch18-00-oop.html

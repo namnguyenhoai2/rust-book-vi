@@ -1,14 +1,11 @@
-# More About Cargo and Crates.io
+# Tìm hiểu thêm về Cargo và Crates.io
 
-So far, we’ve used only the most basic features of Cargo to build, run, and
-test our code, but it can do a lot more. In this chapter, we’ll discuss some of
-its other, more advanced features to show you how to do the following:
+Cho đến nay, chúng ta mới chỉ sử dụng những tính năng cơ bản nhất của Cargo để build, chạy và kiểm thử mã, nhưng Cargo còn có thể làm được nhiều hơn thế. Trong chương này, chúng ta sẽ tìm hiểu một số tính năng nâng cao khác để hướng dẫn bạn cách thực hiện những việc sau:
 
-- Customize your build through release profiles.
-- Publish libraries on [crates.io](https://crates.io/)<!-- ignore -->.
-- Organize large projects with workspaces.
-- Install binaries from [crates.io](https://crates.io/)<!-- ignore -->.
-- Extend Cargo using custom commands.
+- Tùy chỉnh bản build thông qua các profile phát hành.
+- Phát hành thư viện trên [crates.io](https://crates.io/)<!-- ignore -->.
+- Tổ chức các dự án lớn bằng workspace.
+- Cài đặt binary từ [crates.io](https://crates.io/)<!-- ignore -->.
+- Mở rộng Cargo bằng các lệnh tùy chỉnh.
 
-Cargo can do even more than the functionality we cover in this chapter, so for
-a full explanation of all its features, see [its documentation](https://doc.rust-lang.org/cargo/).
+Cargo còn có thể làm được nhiều hơn những gì chúng ta đề cập trong chương này, vì vậy, để tìm hiểu đầy đủ về mọi tính năng của Cargo, hãy xem [tài liệu của Cargo](https://doc.rust-lang.org/cargo/).
