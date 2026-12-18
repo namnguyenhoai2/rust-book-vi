@@ -88,3 +88,8 @@ bash scripts/book.sh version
 
 CI upstream đang ghim mdBook 0.5.1. mdBook 0.5.4 hiện đã build thành công trên
 máy này, nhưng dùng cùng phiên bản CI sẽ cho kết quả tái lập tốt nhất.
+
+
+####
+
+./scripts/book.sh build
